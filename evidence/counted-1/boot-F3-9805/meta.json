@@ -1,0 +1,9 @@
+{
+ "image": "boot",
+ "row": "F3",
+ "record": "9805.bin",
+ "verdict": "PASS",
+ "attempt": 1,
+ "same_incident_after_reset": true,
+ "incidents": 1
+}

@@ -1,0 +1,7 @@
+state:        DELIVERED
+incident:     0792210f01658bdd5d8fb4a4f72fa3e1 (seq 1)
+trigger:      automatic, delta-V 8 km/h within 150 ms
+attempts:     3 across 2 boot(s); same incident
+journal:      /dev/hd1, record present
+desk:         200 OK, MSD acknowledged
+sensor:       0 blocks, 0 refused

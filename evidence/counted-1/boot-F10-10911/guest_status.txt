@@ -1,0 +1,4 @@
+state:        ARMED
+journal:      /dev/hd1
+desk:         no acknowledgement yet
+sensor:       0 blocks, 40 refused  FAULT: damaged frames from the sensor

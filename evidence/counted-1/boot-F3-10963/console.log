@@ -1,0 +1,113 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+---> Mounting file systems
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+ target=1 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+ecalld: armed no open incident
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:29
+Startup complete
+QNX bystander 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+ifconfig vtnet0; echo bx''1done
+vtnet0: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
+	options=880028<VLAN_MTU,JUMBO_MTU,LINKSTATE,HWSTATS>
+	ether 52:54:00:12:34:56
+	inet6 fe80::5054:ff:fe12:3456%vtnet0 prefixlen 64 scopeid 0x5
+	inet6 fec0::215f:2ab4:3ef2:8464 prefixlen 64 autoconf
+	media: Ethernet autoselect (10Gbase-T <full-duplex>)
+	status: active
+	nd6 options=1<PERFORMNUD>
+bx1done
+# ifconfig vtnet0; echo bx''2done
+vtnet0: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
+	options=880028<VLAN_MTU,JUMBO_MTU,LINKSTATE,HWSTATS>
+	ether 52:54:00:12:34:56
+	inet6 fe80::5054:ff:fe12:3456%vtnet0 prefixlen 64 scopeid 0x5
+	inet6 fec0::215f:2ab4:3ef2:8464 prefixlen 64 autoconf
+	media: Ethernet autoselect (10Gbase-T <full-duplex>)
+	status: active
+	nd6 options=1<PERFORMNUD>
+bx2done
+# ifconfig vtnet0; echo bx''3done
+vtnet0: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
+	options=880028<VLAN_MTU,JUMBO_MTU,LINKSTATE,HWSTATS>
+	ether 52:54:00:12:34:56
+	inet6 fe80::5054:ff:fe12:3456%vtnet0 prefixlen 64 scopeid 0x5
+	inet6 fec0::215f:2ab4:3ef2:8464 prefixlen 64 autoconf
+	media: Ethernet autoselect (10Gbase-T <full-duplex>)
+	status: active
+	nd6 options=1<PERFORMNUD>
+bx3done
+# ifconfig vtnet0; echo bx''4done
+vtnet0: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
+	options=880028<VLAN_MTU,JUMBO_MTU,LINKSTATE,HWSTATS>
+	ether 52:54:00:12:34:56
+	inet6 fe80::5054:ff:fe12:3456%vtnet0 prefixlen 64 scopeid 0x5
+	inet6 fec0::215f:2ab4:3ef2:8464 prefixlen 64 autoconf
+	inet 10.0.2.15 netmask 0xffffff00 broadcast 10.0.2.255
+	media: Ethernet autoselect (10Gbase-T <full-duplex>)
+	status: active
+	nd6 options=1<PERFORMNUD>
+bx4done
+# ecallctl replay 10963.bin ; echo bx''5done
+bx5done
+# ecalld: journalled 608335c2bdb21c3980db59852f525815
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+ target=1 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - ---> Mounting file systems
+Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+ecalld: resumed 608335c2bdb21c3980db59852f525815
+ecalld: invite_send_failed attempt 1
+---> Starting Networking
+ecalld: invite_send_failed attempt 2
+ecalld: invite_send_failed attempt 3
+---> Starting sshd
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:29
+Startup complete
+QNX bystander 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+ecalld: invite_send_failed attempt 4
+ecalld: invite_send_failed attempt 5
+ecalld: invite_sent attempt 6
+ecalld: delivered 200 OK, MSD acknowledged
+cat /dev/ecall/status; echo bx''6done
+state:        DELIVERED
+incident:     608335c2bdb21c3980db59852f525815 (seq 1)
+trigger:      automatic, delta-V 8 km/h within 150 ms
+attempts:     6 across 2 boot(s); same incident
+journal:      /dev/hd1, record present
+desk:         200 OK, MSD acknowledged
+sensor:       0 blocks, 0 refused
+bx6done
+# 

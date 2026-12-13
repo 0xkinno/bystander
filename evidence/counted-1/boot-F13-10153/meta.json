@@ -1,0 +1,11 @@
+{
+ "image": "boot",
+ "row": "F13",
+ "record": "10153.bin",
+ "verdict": "PASS",
+ "attempt": 1,
+ "message_ids": [
+  1,
+  2
+ ]
+}

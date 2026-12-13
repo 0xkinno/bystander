@@ -1,0 +1,63 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+---> Mounting file systems
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+ target=1 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+ecalld: armed no open incident
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:29
+Startup complete
+QNX bystander 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+ifconfig vtnet0; echo bx''1done
+vtnet0: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
+	options=880028<VLAN_MTU,JUMBO_MTU,LINKSTATE,HWSTATS>
+	ether 52:54:00:12:34:56
+	inet6 fe80::5054:ff:fe12:3456%vtnet0 prefixlen 64 scopeid 0x5
+	inet6 fec0::786e:6784:9dc1:ba7e prefixlen 64 autoconf
+	media: Ethernet autoselect (10Gbase-T <full-duplex>)
+	status: active
+	nd6 options=1<PERFORMNUD>
+bx1done
+# ifconfig vtnet0; echo bx''2done
+vtnet0: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
+	options=880028<VLAN_MTU,JUMBO_MTU,LINKSTATE,HWSTATS>
+	ether 52:54:00:12:34:56
+	inet6 fe80::5054:ff:fe12:3456%vtnet0 prefixlen 64 scopeid 0x5
+	inet6 fec0::786e:6784:9dc1:ba7e prefixlen 64 autoconf
+	inet 10.0.2.15 netmask 0xffffff00 broadcast 10.0.2.255
+	media: Ethernet autoselect (10Gbase-T <full-duplex>)
+	status: active
+	nd6 options=1<PERFORMNUD>
+bx2done
+# ecallctl replay 10911.bin ; echo bx''3done
+bx3done
+# ecalld: journalled 1e6810f723edfc0c80f938b6f96f33de
+ecalld: invite_sent attempt 1
+ecalld: delivered 200 OK, MSD acknowledged
+cat /dev/ecall/status; echo bx''4done
+state:        DELIVERED
+incident:     1e6810f723edfc0c80f938b6f96f33de (seq 1)
+trigger:      automatic, delta-V 8 km/h within 150 ms
+attempts:     1 across 1 boot(s); same incident
+delta-v:      x 0 km/h, y 102 km/h over 250 ms
+journal:      OFF (this build has none)
+desk:         200 OK, MSD acknowledged
+sensor:       40 blocks, 0 refused
+bx4done
+# 

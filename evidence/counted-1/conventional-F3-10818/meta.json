@@ -1,0 +1,9 @@
+{
+ "image": "conventional",
+ "row": "F3",
+ "record": "10818.bin",
+ "verdict": "FAIL",
+ "attempt": 1,
+ "same_incident_after_reset": false,
+ "incidents": 0
+}

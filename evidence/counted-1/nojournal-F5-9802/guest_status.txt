@@ -1,0 +1,4 @@
+state:        ARMED
+journal:      OFF (this build has none)
+desk:         no acknowledgement yet
+sensor:       0 blocks, 0 refused

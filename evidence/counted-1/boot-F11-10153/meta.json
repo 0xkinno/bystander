@@ -1,0 +1,8 @@
+{
+ "image": "boot",
+ "row": "F11",
+ "record": "10153.bin",
+ "verdict": "PASS",
+ "attempt": 1,
+ "guest_said": "ivisim: forged calls: 100 tried, 100 refused, 0 sent (last error: Permission denied)"
+}
