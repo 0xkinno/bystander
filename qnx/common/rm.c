@@ -1,4 +1,5 @@
 /* See rm.h. SPDX-License-Identifier: Apache-2.0 */
+#include <devctl.h>
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -134,7 +135,7 @@ int rm_add(const char *path, mode_t mode, rm_text_fn text, rm_devctl_fn devctl)
     iofunc_attr_init(&node->attr, S_IFCHR | mode, NULL, NULL);
     node->text = text;
     node->devctl = devctl;
-    return resmgr_attach(dpp, &attr, path, _FTYPE_ANY, 0, &connect_funcs, &io_funcs, &node->attr) == -1
+    return resmgr_attach(dpp, &attr, path, _FTYPE_ANY, 0, &connect_funcs, &io_funcs, node) == -1
                ? -1 : 0;
 }
 

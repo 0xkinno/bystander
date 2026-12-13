@@ -29,7 +29,7 @@ static const char *journal_path = "/dev/hd1";
 static int journal_fd = -1;
 static int modem_fd = -1, gnss_fd = -1;
 static uint64_t refine_at;
-static unsigned long bad_blocks, blocks, policy_refusals;
+static unsigned long bad_blocks, blocks;
 static uint32_t last_sequence;
 static double injury_p;
 static int have_estimate;
@@ -288,7 +288,7 @@ int main(int argc, char **argv)
         else if (opt == 'u') uid = atoi(optarg);
     }
     if (journal) {
-        journal_fd = open_wait(journal_path, O_RDWR, 10);
+        journal_fd = open_wait(journal_path, O_RDWR, 60);
         if (journal_fd == -1) {
             /* Calling without a journal is better than not calling, and it is
              * said out loud: status shows OFF. */
@@ -309,7 +309,7 @@ int main(int argc, char **argv)
         perror("ecalld: attach");
         return 1;
     }
-    modem_fd = open_wait(PATH_MODEM, O_RDWR, 10);
+    modem_fd = open(PATH_MODEM, O_RDWR); /* never wait: a crash must be taken at once */
     gnss_fd = open_wait(PATH_GNSS, O_RDWR, 2);
 
     bx_fsm_boot(&fsm, now_ms()); /* an unfinished call comes back first */

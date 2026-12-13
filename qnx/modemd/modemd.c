@@ -86,7 +86,7 @@ int main(int argc, char **argv)
         return 1;
     }
     /* The network stack may still be coming up this early in the boot. */
-    for (int i = 0; i < 1000 && sock == -1; i++) {
+    for (int i = 0; i < 6000 && sock == -1; i++) {
         int s = socket(AF_INET, SOCK_DGRAM, 0);
         if (s != -1 && bind(s, (struct sockaddr *)&me, sizeof me) == 0) {
             sock = s;

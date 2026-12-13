@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Bystander's own service launcher, run from the boot image before any disk is mounted.
+     SPDX-License-Identifier: Apache-2.0 -->
+<SLM:system>
+  <SLM:component name="ham">
+    <SLM:command>/proc/boot/ham</SLM:command>
+    <SLM:waitfor wait="pathname">/proc/ham</SLM:waitfor>
+  </SLM:component>
+  <SLM:component name="modemd">
+    <SLM:depend>ham</SLM:depend>
+    <SLM:command>/proc/boot/modemd</SLM:command>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+  <SLM:component name="gnssd">
+    <SLM:command>/proc/boot/gnssd</SLM:command>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+  <SLM:component name="ecalld">
+    <SLM:depend>ham</SLM:depend>
+    <SLM:command>/proc/boot/ecalld</SLM:command>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+  <SLM:component name="rcmsim">
+    <SLM:command>/proc/boot/rcmsim</SLM:command>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+</SLM:system>
