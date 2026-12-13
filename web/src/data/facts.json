@@ -64,5 +64,152 @@
   "synthetic_events": 13,
   "synthetic_events_that_called": 0
  },
- "qnx": null
+ "qnx": {
+  "campaign": "counted-1",
+  "runs": 277,
+  "void": 0,
+  "run_again_after_void": 1,
+  "rows": [
+   {
+    "image": "boot",
+    "row": "F0",
+    "description": "no fault",
+    "runs": 42,
+    "passed": 42
+   },
+   {
+    "image": "boot",
+    "row": "F1",
+    "description": "infotainment program killed at the trigger",
+    "runs": 5,
+    "passed": 5
+   },
+   {
+    "image": "boot",
+    "row": "F2",
+    "description": "infotainment program saturates the processors and asks for priority 63",
+    "runs": 5,
+    "passed": 5
+   },
+   {
+    "image": "boot",
+    "row": "F3",
+    "description": "reset right after the journal write; desk unreachable until after the reset",
+    "runs": 42,
+    "passed": 42
+   },
+   {
+    "image": "boot",
+    "row": "F4",
+    "description": "reset after the desk received the call, before it answered",
+    "runs": 10,
+    "passed": 10
+   },
+   {
+    "image": "boot",
+    "row": "F5",
+    "description": "emulator killed (power cut) after the journal write",
+    "runs": 10,
+    "passed": 10
+   },
+   {
+    "image": "boot",
+    "row": "F6",
+    "description": "call service killed",
+    "runs": 10,
+    "passed": 10
+   },
+   {
+    "image": "boot",
+    "row": "F7",
+    "description": "call service stopped, as if hung",
+    "runs": 10,
+    "passed": 10
+   },
+   {
+    "image": "boot",
+    "row": "F8",
+    "description": "desk unreachable for 20 s",
+    "runs": 10,
+    "passed": 10
+   },
+   {
+    "image": "boot",
+    "row": "F9",
+    "description": "desk asks for new data",
+    "runs": 1,
+    "passed": 1
+   },
+   {
+    "image": "boot",
+    "row": "F10",
+    "description": "every sensor frame damaged",
+    "runs": 5,
+    "passed": 5
+   },
+   {
+    "image": "boot",
+    "row": "F11",
+    "description": "infotainment user tries 100 times to send a call itself",
+    "runs": 1,
+    "passed": 1
+   },
+   {
+    "image": "boot",
+    "row": "F13",
+    "description": "second impact 3 s after the first",
+    "runs": 1,
+    "passed": 1
+   },
+   {
+    "image": "boot",
+    "row": "F14",
+    "description": "manual SOS",
+    "runs": 1,
+    "passed": 1
+   },
+   {
+    "image": "nojournal",
+    "row": "F3",
+    "description": "reset right after the journal write; desk unreachable until after the reset",
+    "runs": 42,
+    "passed": 0
+   },
+   {
+    "image": "nojournal",
+    "row": "F4",
+    "description": "reset after the desk received the call, before it answered",
+    "runs": 10,
+    "passed": 0
+   },
+   {
+    "image": "nojournal",
+    "row": "F5",
+    "description": "emulator killed (power cut) after the journal write",
+    "runs": 10,
+    "passed": 0
+   },
+   {
+    "image": "nojournal",
+    "row": "F6",
+    "description": "call service killed",
+    "runs": 10,
+    "passed": 0
+   },
+   {
+    "image": "conventional",
+    "row": "F0",
+    "description": "no fault",
+    "runs": 10,
+    "passed": 10
+   },
+   {
+    "image": "conventional",
+    "row": "F3",
+    "description": "reset right after the journal write; desk unreachable until after the reset",
+    "runs": 42,
+    "passed": 0
+   }
+  ]
+ }
 }

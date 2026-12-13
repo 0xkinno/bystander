@@ -13,9 +13,9 @@ A driver alone leaves the road at 01:40 and cannot reach a phone. The car has to
 same crash has just disturbed. Bystander writes the call to disk before it sends it, starts the call service from
 the QNX boot image after a reset, and finishes the same call.
 
-> **Where this stands.** The trigger, message encoder, journal, call state machine and 112 desk are tested on a
-> computer and run in your browser. The QNX 8.0 services are written and have not yet been compiled or run on a QNX
-> guest. Every result below says which of the two it comes from.
+> **Where this stands.** The six services run on a QNX 8.0 guest under QEMU software emulation, and 277 fault runs
+> are recorded in [evidence/counted-1](evidence/counted-1). Sensor, modem, position and 112 desk are stand-ins.
+> Nothing here has run on vehicle hardware.
 
 | | |
 |---|---|
@@ -87,7 +87,7 @@ flowchart LR
     gnss[gnssd<br/>position stand-in] --> ecalld
     ecalld <--> journal[(two-slot journal)]
     ecalld -->|message pass| modem[modemd<br/>modem stand-in]
-    ivi[ivisim<br/>hostile neighbour] -. refused by policy .-x modem
+    ivi[ivisim<br/>hostile neighbour] -. refused by file permissions .-x modem
     tech[ecallctl<br/>technician] --> ecalld
   end
   modem <-->|SIP, RFC 8147| desk[112 desk stand-in]
@@ -110,7 +110,7 @@ sequenceDiagram
 
 ## Evidence of QNX use
 
-Written for SDP 8.0; not yet verified on a guest.
+Compiled with SDP 8.0 and run on a guest. Kernel trace events are emitted but the campaign does not read them.
 
 | QNX feature | Where | What breaks without it |
 |---|---|---|
@@ -118,13 +118,50 @@ Written for SDP 8.0; not yet verified on a guest.
 | High availability manager client and heartbeat | [qnx/ecalld/ecalld.c](qnx/ecalld/ecalld.c) | A hung call service is never restarted |
 | Raw block journal with `fsync` | [qnx/ecalld/ecalld.c](qnx/ecalld/ecalld.c) | A reset erases the call |
 | `TraceEvent` user events | [qnx/ecalld/ecalld.c](qnx/ecalld/ecalld.c) | The order of events cannot be checked from the kernel log |
+| Boot image services, restarted by SLM | [qnx/image/build.py](qnx/image/build.py) | The call waits for the rest of the system |
+| Kernel priority cap (`procnto -P`) | [qnx/image/build.py](qnx/image/build.py) | Other software can take the top priorities |
 | Real-time priority on the sensor path | [qnx/rcmsim/rcmsim.c](qnx/rcmsim/rcmsim.c) | Load can delay the crash pulse |
-| Neighbour that attacks the security boundary | [qnx/ivisim/ivisim.c](qnx/ivisim/ivisim.c) | Refusals are claimed and never attempted |
+| Neighbour that attacks: forged calls, priority grab | [qnx/ivisim/ivisim.c](qnx/ivisim/ivisim.c) | Refusals are claimed and never attempted |
 
 ## Measured
 
-All from a computer build of [core/](core/) with a simulated car, network and desk. No QNX result is claimed here,
-and no QNX timing is published. Numbers come from [docs/FACTS.json](docs/FACTS.json).
+Numbers come from [docs/FACTS.json](docs/FACTS.json), generated from committed result files. No QNX timing is
+published.
+
+### On a QNX 8.0 guest
+
+Each run is a fresh emulator. Pass rules were written down before the first run in [docs/PREREG.md](docs/PREREG.md).
+No run is void; one was void at first and run again.
+
+| Image | Row | What is done | Passed |
+|---|---|---|---|
+| Bystander | F0 | no fault | 42 of 42 |
+| Bystander | F1 | infotainment program killed at the trigger | 5 of 5 |
+| Bystander | F2 | infotainment program saturates the processors and asks for priority 63 | 5 of 5 |
+| Bystander | F3 | reset right after the journal write; desk unreachable until after the reset | 42 of 42 |
+| Bystander | F4 | reset after the desk received the call, before it answered | 10 of 10 |
+| Bystander | F5 | emulator killed (power cut) after the journal write | 10 of 10 |
+| Bystander | F6 | call service killed | 10 of 10 |
+| Bystander | F7 | call service stopped, as if hung | 10 of 10 |
+| Bystander | F8 | desk unreachable for 20 s | 10 of 10 |
+| Bystander | F9 | desk asks for new data | 1 of 1 |
+| Bystander | F10 | every sensor frame damaged | 5 of 5 |
+| Bystander | F11 | infotainment user tries 100 times to send a call itself | 1 of 1 |
+| Bystander | F13 | second impact 3 s after the first | 1 of 1 |
+| Bystander | F14 | manual SOS | 1 of 1 |
+| Journal removed | F3 | reset right after the journal write; desk unreachable until after the reset | 0 of 42 |
+| Journal removed | F4 | reset after the desk received the call, before it answered | 0 of 10 |
+| Journal removed | F5 | emulator killed (power cut) after the journal write | 0 of 10 |
+| Journal removed | F6 | call service killed | 0 of 10 |
+| Ordinary layout | F0 | no fault | 10 of 10 |
+| Ordinary layout | F3 | reset right after the journal write; desk unreachable until after the reset | 0 of 42 |
+
+The ordinary layout also has no journal, so its 0 of 42 shows what the journal does, not what the boot image does.
+No kernel security policy is enabled; the forged calls are refused by file permissions.
+
+### On a computer
+
+A build of [core/](core/) with a simulated car, network and desk.
 
 **Faults, across 42 real crash recordings**
 
@@ -162,7 +199,7 @@ computer resets before the crash is detected.
 | SIP and the eCall data format | Real messages, checked against an independent decoder |
 | Crash accelerometer data | Real NHTSA recordings, replayed |
 | Satellite position, modem, 112 desk, crash sensor | Stand-ins |
-| QNX services | Written, not yet run on QNX |
+| QNX services | Real code, run on a QNX 8.0 guest under QEMU emulation |
 
 ## Judging criteria
 
@@ -184,7 +221,15 @@ source ~/qnx800/qnxsdp-env.sh
 make -C qnx
 ```
 
-Binaries land in `qnx/build/x86_64`. The boot image recipe is not in the repository yet.
+Binaries land in `qnx/build/x86_64`. To build the three guest images and run the campaign (Windows, SDP in
+`~/qnx800`, QEMU in `~/qemu`, HAM package installed):
+
+```bash
+python qnx/image/build.py --out ~/bxwork/boot
+python qnx/image/build.py --out ~/bxwork/nojournal --journal off
+python qnx/image/build.py --out ~/bxwork/conventional --layout conventional --journal off
+python bench/run_matrix.py --set my-run
+```
 
 ## Repository map
 
@@ -194,6 +239,7 @@ Binaries land in `qnx/build/x86_64`. The boot image recipe is not in the reposit
 | `qnx/` | QNX services and the technician tool |
 | `psap/` | 112 desk stand-in |
 | `bench/` | Data fetch, fault runs, fact generation |
+| `evidence/` | Console log, desk log and verdict of every counted QNX run |
 | `data/` | Crash recordings, driving events, position track |
 | `web/` | Site |
 | `docs/` | Rules, standards, findings, judge walk-through |

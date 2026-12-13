@@ -11,11 +11,12 @@ just disturbed.
 1. *Written before it is made.* Two slots, a sequence number and a checksum. A write that is cut short leaves the
    previous record intact.
 2. *First back after a reset.* The call service is part of the QNX boot image.
-3. *Nothing delays it or fakes it.* Message passing carries priority along the call path, and a security policy
-   decides which program may reach the modem.
+3. *Nothing delays it or fakes it.* Message passing carries priority along the call path, the kernel caps the
+   priorities other software can ask for, and the infotainment user is refused at the modem by file permissions.
 
-Mechanism 1 is tested on a computer. Mechanisms 2 and 3 are design and code that still have to be proven on a QNX
-8.0 guest.
+Mechanism 1 is tested on a computer and on a QNX 8.0 guest. Mechanism 2 is built and run on the guest, without a
+timing comparison. Mechanism 3 is run on the guest for the priority cap and the refusal; no kernel security policy is
+enabled.
 
 **Where judgement sits.** Deterministic C decides whether to call, what to send and whether the call arrived. A
 published injury model only informs the person at the desk. That person decides dispatch.

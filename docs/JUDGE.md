@@ -16,5 +16,6 @@
 3. Read `core/src/journal.c`, then `core/src/fsm.c`, then `qnx/ecalld/ecalld.c`.
 
 ## What is and is not proven
-The QNX services have not yet been compiled or run on a guest. Every number published comes from a computer build and
-says so.
+The services run on a QNX 8.0 guest under software emulation; every counted run is in `evidence/counted-1`, with the
+pass rules in `docs/PREREG.md`. Other numbers come from a computer build and say so. Nothing has run on vehicle
+hardware, no kernel security policy is enabled, and no QNX timing is published.

@@ -9,7 +9,7 @@ const QNX_USE = [
   ['Raw block journal with fsync', 'qnx/ecalld/ecalld.c', 'A reset erases the call'],
   ['Kernel trace user events', 'qnx/ecalld/ecalld.c', 'The order of events cannot be checked from the kernel log'],
   ['Real-time priority for the sensor path', 'qnx/rcmsim/rcmsim.c', 'Load can delay the crash pulse'],
-  ['Hostile neighbour for the security tests', 'qnx/ivisim/ivisim.c', 'Refusals are claimed but never attempted'],
+  ['Hostile neighbour for the confinement tests', 'qnx/ivisim/ivisim.c', 'Refusals are claimed but never attempted'],
 ]
 
 export default function Judges({ onTour }: { onTour: () => void }) {
@@ -31,7 +31,7 @@ export default function Judges({ onTour }: { onTour: () => void }) {
           </tbody>
         </table>
       </div>
-      <p className="dim">These files are written and not yet compiled or run on a QNX guest.</p>
+      <p className="dim">Compiled for and run on a QNX 8.0 guest under software emulation; results are on the <Link to="/evidence">Evidence page</Link>. Kernel trace events are emitted but the campaign does not read them.</p>
     </div>
   )
 }

@@ -24,6 +24,39 @@ export function ProofTable() {
   )
 }
 
+const IMAGE_TEXT: Record<string, string> = {
+  boot: 'Bystander image: call service in the boot image, journal on',
+  nojournal: 'Journal removed (same image otherwise)',
+  conventional: 'Ordinary layout: programs on the system disk, no journal, no priority cap',
+}
+
+function QnxTables() {
+  const q = facts.qnx
+  return (
+    <>
+      <p>{q.runs} runs on a QNX 8.0 guest under software emulation, each in a fresh emulator. The pass rules were <a href={`${REPO}/docs/PREREG.md`}>written down before the first run</a>. Void runs: {q.void}. Void at first and run again: {q.run_again_after_void}. No QNX timing is published.</p>
+      {Object.entries(IMAGE_TEXT).map(([image, title]) => (
+        <div key={image}>
+          <h3 className="h3" style={{ marginTop: '2rem' }}>{title}</h3>
+          <div className="tablewrap" tabIndex={0} role="region" aria-label={title}>
+            <table>
+              <thead><tr><th>Row</th><th>What is done</th><th>Passed</th></tr></thead>
+              <tbody>
+                {q.rows.filter((r) => r.image === image).map((r) => (
+                  <tr key={r.row} className={r.passed < r.runs ? 'ablation' : ''}>
+                    <th scope="row">{r.row}</th><td>{r.description}</td><td className="num">{r.passed}/{r.runs}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+      <p className="dim">The ordinary layout also has no journal, so its failures show what the journal does, not what the boot image does.</p>
+    </>
+  )
+}
+
 export default function Evidence() {
   const n = facts.noncrash
   return (
@@ -32,7 +65,10 @@ export default function Evidence() {
       <h1 className="page">What has been run, and what has not</h1>
       <p className="lede">The numbers on this site are generated from result files in the repository.</p>
 
-      <h2>Faults</h2>
+      <h2>Faults on QNX</h2>
+      <QnxTables />
+
+      <h2>Faults on a computer</h2>
       <ProofTable />
 
       <h2>It should not call, and did not</h2>
@@ -46,16 +82,16 @@ export default function Evidence() {
       <h2>Crash recordings</h2>
       <p>{facts.crash_records} recordings from the <a href="https://www.nhtsa.gov/research-data">NHTSA Vehicle Crash Test Database</a>, each from an accelerometer on a real car: {Object.entries(facts.crash_families).map(([k, v]) => `${v} ${k.replace('_', ' ')}`).join(', ')}. No rear-impact tests are included, because the rear tests checked carry no usable accelerometer signal.</p>
 
-      <h2>Not yet run</h2>
+      <h2>Not shown</h2>
       <ul className="plain">
-        <li>No run on a QNX 8.0 guest has been recorded. The fault results above are from a computer build.</li>
-        <li>The kernel security policy has not been tested on a guest.</li>
+        <li>No run on vehicle hardware, with a real modem or against a real emergency centre.</li>
+        <li>No kernel security policy is enabled. The forged calls in F11 are refused by file permissions.</li>
         <li>The injury estimate uses published coefficients (Kononen, Flannagan and Wang, 2011) and has not been checked against held-out crash data here.</li>
       </ul>
 
       <h2>Raw files</h2>
       <ul className="plain">
-        {['docs/results/host_matrix.json', 'docs/results/noncrash.json', 'data/nhtsa/manifest.json', 'docs/FACTS.json'].map((f) => <li key={f}><a href={`${REPO}/${f}`}>{f}</a></li>)}
+        {['evidence/counted-1', 'docs/PREREG.md', 'docs/results/host_matrix.json', 'docs/results/noncrash.json', 'data/nhtsa/manifest.json', 'docs/FACTS.json'].map((f) => <li key={f}><a href={`${REPO}/${f}`}>{f}</a></li>)}
       </ul>
     </div>
   )

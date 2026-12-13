@@ -16,7 +16,7 @@ const MOMENT = [
 const PROMISES = [
   ['1', 'Written before it is made', 'The data a rescuer needs is on disk before the first attempt. A reset at any instant leaves either the old call or the new one, never half of one.'],
   ['2', 'First back after a reset', 'The call service lives in the QNX boot image. It does not wait for the screen, the file system or the infotainment to come back.'],
-  ['3', 'Nothing delays it or fakes it', 'The call runs above the busy work, and the kernel security policy is written so that other software cannot pose as the crash sensor.'],
+  ['3', 'Nothing delays it or fakes it', 'The call runs above the busy work, and the infotainment user is refused when it tries to send a call of its own.'],
 ]
 
 const WHY = [
@@ -98,7 +98,7 @@ export default function Home({ onTour }: { onTour: () => void }) {
           <ul className="why">
             {WHY.map(([what, stops, file]) => (<li key={what}><h3>{what}</h3><p>{stops}</p><code>{file}</code></li>))}
           </ul>
-          <p className="dim">The QNX programs are written; runs on a QNX 8.0 guest have not been recorded yet. The Evidence page lists only what has been run.</p>
+          <p className="dim">Run on a QNX 8.0 guest under software emulation, not on vehicle hardware. The Evidence page lists what was run.</p>
         </div>
       </section>
 

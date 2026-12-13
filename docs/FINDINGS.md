@@ -14,3 +14,11 @@ Things learned while building. Computer build unless stated.
    pulse. The crash lab shows this when the reset is set to 0 ms.
 6. **The eCall additional data is not byte aligned** inside the message, so it must be checked as bits, not by
    searching the message for its bytes.
+7. **QNX: a watchdog heartbeat shorter than one second is refused.** `ham_attach_self` with 250 ms returned
+   `EINVAL`; `HAMHBEATMIN` is the floor.
+8. **QNX: the priority cap was silently missing.** The `procnto -P 22` option was lost to quoting on the way through
+   `mkqnximage`, and a development run saw priority 63 granted to the infotainment program. The F2 row checks the
+   refusal itself for this reason.
+9. **QNX: `mkqnximage` kept an old image** when the output directory existed. The build script removes it first.
+10. **The ordinary-layout comparison is weaker than it looks.** It also lacks the journal, so it does not isolate
+    what starting from the boot image changes, and without published timings this campaign cannot.
