@@ -10,6 +10,7 @@ web/test-results/
 *.vmdk
 *.bin
 !data/**/*.bin
+!web/public/pulses/*.bin
 .env
 .env.*
 !.env.example
