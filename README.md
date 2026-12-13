@@ -19,6 +19,7 @@ the QNX boot image after a reset, and finishes the same call.
 
 | | |
 |---|---|
+| Live site | [bystander-nine.vercel.app](https://bystander-nine.vercel.app) · [desk](https://bystander-nine.vercel.app/desk) · [crash lab](https://bystander-nine.vercel.app/lab) |
 | Category | Automotive and Mobility |
 | Built with | C on QNX SDP 8.0 targets, Python (desk and checks), React and WebAssembly (site) |
 | Licence | Apache-2.0 |
@@ -60,7 +61,7 @@ serious injury. They can ask the car for fresh data. They decide what to send; t
 
 ## Try it in two minutes
 
-Run the site locally:
+Open the [crash lab](https://bystander-nine.vercel.app/lab), or run the site locally:
 
 ```bash
 cd web && npm install && npm run dev
