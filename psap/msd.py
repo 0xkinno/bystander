@@ -40,7 +40,7 @@ def decode(data: bytes) -> dict:
         "triggering_incident": None,
     }
     extra = message["msd"].get("optionalAdditionalData")
-    if extra and extra["oid"] == "8.1":
+    if extra and extra["oid"] == b"\x08\x01":
         info = _SPEC.decode("INCINFO", extra["data"])
         out["triggering_incident"] = {
             "impact": info["locationOfImpact"],

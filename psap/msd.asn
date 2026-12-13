@@ -84,7 +84,9 @@ VehicleLocationDelta ::= SEQUENCE {
 }
 
 AdditionalData ::= SEQUENCE {
-    oid RELATIVE-OID,
+    -- RELATIVE-OID. asn1tools lacks the type; in PER its encoding is a length
+    -- and the same content octets as an OCTET STRING, so it is read as one.
+    oid OCTET STRING,
     data OCTET STRING
 }
 

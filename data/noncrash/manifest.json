@@ -1,0 +1,1385 @@
+{
+ "source": "Driving Events Dataset, https://zenodo.org/records/6570972",
+ "licence": "CC BY 4.0",
+ "scale_ms2": 0.01,
+ "whole_trips": [
+  {
+   "trip": 1,
+   "minutes": 25.7,
+   "fs_hz": 400.34,
+   "axis_pairs_that_called": 0,
+   "peak_delta_v_150ms_kmh": 5.94,
+   "source_sha256": "fb9870817079b7bf89f8c8cc52eff4d202c5f3d602fefe98dbeec8ca5db0948a"
+  },
+  {
+   "trip": 2,
+   "minutes": 10.8,
+   "fs_hz": 400.33,
+   "axis_pairs_that_called": 0,
+   "peak_delta_v_150ms_kmh": 3.54,
+   "source_sha256": "2fe100c7c2a67c288d6cfa4dc28fc91225513f3b6ea1c38c16ebc6a5aa8476d6"
+  },
+  {
+   "trip": 3,
+   "minutes": 25.9,
+   "fs_hz": 400.28,
+   "axis_pairs_that_called": 0,
+   "peak_delta_v_150ms_kmh": 4.01,
+   "source_sha256": "2699cd71b95196220ea6d54bb577029f2a8c982dcb13d826d88e1ca18a51bfe6"
+  }
+ ],
+ "events": [
+  {
+   "file": "events/t1e000.bin",
+   "trip": 1,
+   "label": "aggressive right-turn",
+   "samples": 2786,
+   "fs_hz": 400.34,
+   "sha256": "120128f6e45dae245853cb601663d6252829f833dd50310adb5bfefd14f5a218"
+  },
+  {
+   "file": "events/t1e001.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 2456,
+   "fs_hz": 400.34,
+   "sha256": "50a4567bc42d47ee2d1fa9a0517b78e5e934fc4860eb9e511dffd614cac2097d"
+  },
+  {
+   "file": "events/t1e002.bin",
+   "trip": 1,
+   "label": "non-aggressive event",
+   "samples": 3027,
+   "fs_hz": 400.34,
+   "sha256": "a5e348341a96ae2b0fb32776e0aa4d3a0e8fc4d158180473f77eb24405b0bcbf"
+  },
+  {
+   "file": "events/t1e003.bin",
+   "trip": 1,
+   "label": "aggressive braking",
+   "samples": 1627,
+   "fs_hz": 400.34,
+   "sha256": "9645f6cc763e8488b95ca055d2659a0d56787d414bdf61115309f0c5c506fbf2"
+  },
+  {
+   "file": "events/t1e004.bin",
+   "trip": 1,
+   "label": "aggressive braking",
+   "samples": 1815,
+   "fs_hz": 400.34,
+   "sha256": "5f1757761bbd757b384030daf343e361baed19b0cfcd9b115a90cd9933788e1c"
+  },
+  {
+   "file": "events/t1e005.bin",
+   "trip": 1,
+   "label": "aggressive right-turn",
+   "samples": 3290,
+   "fs_hz": 400.34,
+   "sha256": "afd6f804c5c8183815358f17438613d0fb505962ffe7627d2dba9f01c08fb40a"
+  },
+  {
+   "file": "events/t1e006.bin",
+   "trip": 1,
+   "label": "non-aggressive event",
+   "samples": 2765,
+   "fs_hz": 400.34,
+   "sha256": "d0a4638d6d34d132826dcd343ead5c33e3459c890f9cfda48e3501806710c4ab"
+  },
+  {
+   "file": "events/t1e007.bin",
+   "trip": 1,
+   "label": "aggressive right-turn",
+   "samples": 2772,
+   "fs_hz": 400.34,
+   "sha256": "465a89fb6bc1689b9d37172c9e094ff5b2f57307cd9bd34e74c13a668be69505"
+  },
+  {
+   "file": "events/t1e008.bin",
+   "trip": 1,
+   "label": "non-aggressive event",
+   "samples": 2379,
+   "fs_hz": 400.34,
+   "sha256": "a4c5dca987fe47c5d8d2b50c47d9189adcec339cce34f253d5142e44a04d722f"
+  },
+  {
+   "file": "events/t1e009.bin",
+   "trip": 1,
+   "label": "aggressive braking",
+   "samples": 1710,
+   "fs_hz": 400.34,
+   "sha256": "32e43ba6cd1a0014de2f845af52e646c82a1e2e25436b1ee61ecd262b8a5267a"
+  },
+  {
+   "file": "events/t1e010.bin",
+   "trip": 1,
+   "label": "aggressive acceleration",
+   "samples": 3682,
+   "fs_hz": 400.34,
+   "sha256": "3d8c75cf029e058087bca03b383571e163f86c9eda9fe3bdf7557fc8389c26f6"
+  },
+  {
+   "file": "events/t1e011.bin",
+   "trip": 1,
+   "label": "aggressive acceleration",
+   "samples": 3290,
+   "fs_hz": 400.34,
+   "sha256": "76d200ceb583ea0b88ec9cd9ac334c737558b65bb0cd94b8623de439b2351643"
+  },
+  {
+   "file": "events/t1e012.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 3296,
+   "fs_hz": 400.34,
+   "sha256": "f0fc65a831efdfad071c07bdd5dfc01040ba165a0b79a0e76ace92e1cd08934d"
+  },
+  {
+   "file": "events/t1e013.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 2896,
+   "fs_hz": 400.34,
+   "sha256": "7878f97f126fff949fd5ebdf7d54f8d0209682e489f7b8996774dff9b1f863dc"
+  },
+  {
+   "file": "events/t1e014.bin",
+   "trip": 1,
+   "label": "aggressive braking",
+   "samples": 2110,
+   "fs_hz": 400.34,
+   "sha256": "ca285e3421fc90ec9be5d8ea4b30d8dd2e14f144df2d2c60a7a5146875839828"
+  },
+  {
+   "file": "events/t1e015.bin",
+   "trip": 1,
+   "label": "aggressive acceleration",
+   "samples": 3170,
+   "fs_hz": 400.34,
+   "sha256": "689a1489bd0cced73579312c79429c02b3beee9f68ae82406df909000af5da31"
+  },
+  {
+   "file": "events/t1e016.bin",
+   "trip": 1,
+   "label": "aggressive acceleration",
+   "samples": 2766,
+   "fs_hz": 400.34,
+   "sha256": "7b5972b4ae3e5e58a0fa2511fbf796b3ce5142bfcde3d3cadccbe1b577bab6ae"
+  },
+  {
+   "file": "events/t1e017.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 3559,
+   "fs_hz": 400.34,
+   "sha256": "a063eb571a9d508ae82e11970a51a4e1e6b307109d20cb933a8b89ac37421e57"
+  },
+  {
+   "file": "events/t1e018.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 3172,
+   "fs_hz": 400.34,
+   "sha256": "02a4056c1ddcfb61b4074c30e05e53689e94771fa0412f6304aef76181d9c5bc"
+  },
+  {
+   "file": "events/t1e019.bin",
+   "trip": 1,
+   "label": "aggressive braking",
+   "samples": 2242,
+   "fs_hz": 400.34,
+   "sha256": "6a57670f47806247cd7d3f7f61adffbf204a3282586d54ee1d058044c29d372f"
+  },
+  {
+   "file": "events/t1e020.bin",
+   "trip": 1,
+   "label": "aggressive acceleration",
+   "samples": 3813,
+   "fs_hz": 400.34,
+   "sha256": "8b5ab214e75d69f5cae93e6b574286e23bf88841076653bfa57c70cf2e8535d5"
+  },
+  {
+   "file": "events/t1e021.bin",
+   "trip": 1,
+   "label": "aggressive braking",
+   "samples": 1849,
+   "fs_hz": 400.34,
+   "sha256": "a33214a31c1bb18b225a17f8b7e9fbe979578d131b553eacdace9afe570b1585"
+  },
+  {
+   "file": "events/t1e022.bin",
+   "trip": 1,
+   "label": "non-aggressive event",
+   "samples": 3813,
+   "fs_hz": 400.34,
+   "sha256": "4dabcb5e393dce206c474929de2096f8f25db05e9166e388953f0b079e85bcc3"
+  },
+  {
+   "file": "events/t1e023.bin",
+   "trip": 1,
+   "label": "aggressive right-turn",
+   "samples": 3035,
+   "fs_hz": 400.34,
+   "sha256": "abe07ab7483dc8a1e916b2ba9f6d51604ad88f2b8cc281e8bf5f5b442b9e3842"
+  },
+  {
+   "file": "events/t1e024.bin",
+   "trip": 1,
+   "label": "aggressive right-turn",
+   "samples": 3944,
+   "fs_hz": 400.34,
+   "sha256": "9f52904dc2bf1acce1cf01f9fea2a7578f37dacb00f7cdba9104b31e8742ce1f"
+  },
+  {
+   "file": "events/t1e025.bin",
+   "trip": 1,
+   "label": "non-aggressive event",
+   "samples": 4337,
+   "fs_hz": 400.34,
+   "sha256": "9fb1227b961905fa80ac941cef6b1be7d7767443ac598e8a93285c3152f3739d"
+  },
+  {
+   "file": "events/t1e026.bin",
+   "trip": 1,
+   "label": "aggressive braking",
+   "samples": 2110,
+   "fs_hz": 400.34,
+   "sha256": "5367395e297da8af7121daae1df9397556bc0af232ecf56aeefe033d72f2e103"
+  },
+  {
+   "file": "events/t1e027.bin",
+   "trip": 1,
+   "label": "non-aggressive event",
+   "samples": 2766,
+   "fs_hz": 400.34,
+   "sha256": "7a9823ae95dc0fd803f214e5820515531cf0122c6dbd5662afa4cff41560f5ac"
+  },
+  {
+   "file": "events/t1e028.bin",
+   "trip": 1,
+   "label": "aggressive right-turn",
+   "samples": 2784,
+   "fs_hz": 400.34,
+   "sha256": "a9633c87e273be98ea2b51ace1540b191ebd58a89ddb64e5dacdd5ad770dce52"
+  },
+  {
+   "file": "events/t1e029.bin",
+   "trip": 1,
+   "label": "aggressive right-turn",
+   "samples": 3181,
+   "fs_hz": 400.34,
+   "sha256": "266202f010116332c0ddcb567d0abb0d3a04bcf0878ea353138ca557c28ab407"
+  },
+  {
+   "file": "events/t1e030.bin",
+   "trip": 1,
+   "label": "aggressive braking",
+   "samples": 1848,
+   "fs_hz": 400.34,
+   "sha256": "a85568759554aae6a6e6b8dc9d6c1d3cf2113db9d273e9021f8842c72d1fc43b"
+  },
+  {
+   "file": "events/t1e031.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 3034,
+   "fs_hz": 400.34,
+   "sha256": "0a2685e87633982bb98b0825bb9002c4fdceb1a0cfb9b55c4b1927f8a900ddfa"
+  },
+  {
+   "file": "events/t1e032.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 2642,
+   "fs_hz": 400.34,
+   "sha256": "cf0c8a900a11d17c5308c19dbf8bdaf5a866fe1ceb37925dc35538dc2e659679"
+  },
+  {
+   "file": "events/t1e033.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 3034,
+   "fs_hz": 400.34,
+   "sha256": "eab62f2fee3a73aee3a8116d59f4f28c255465cac297c3d4bb912a5f8ff6cbed"
+  },
+  {
+   "file": "events/t1e034.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 2773,
+   "fs_hz": 400.34,
+   "sha256": "2e859fb075e73fcf01e817f2476a83b7bfe3f989e525d1357a4e84a351cd00d9"
+  },
+  {
+   "file": "events/t1e035.bin",
+   "trip": 1,
+   "label": "aggressive braking",
+   "samples": 1448,
+   "fs_hz": 400.34,
+   "sha256": "508b74d78118711ea1f3b92c5846c9bed296451fd36d16e61760374d9d89268f"
+  },
+  {
+   "file": "events/t1e036.bin",
+   "trip": 1,
+   "label": "aggressive acceleration",
+   "samples": 3943,
+   "fs_hz": 400.34,
+   "sha256": "27189d382772c07abca99c21b0c514a25c8f8b2b7303874d75ccc867bed5519c"
+  },
+  {
+   "file": "events/t1e037.bin",
+   "trip": 1,
+   "label": "aggressive right-turn",
+   "samples": 2896,
+   "fs_hz": 400.34,
+   "sha256": "b9c42662fefa11270d14454669d50859fa5548ed38f83490c8dad25ab040b0e8"
+  },
+  {
+   "file": "events/t1e038.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 3035,
+   "fs_hz": 400.34,
+   "sha256": "06496a898a4a84cb0fee21dd7225070744a01c3dc54aa4fd461411aed331dcaa"
+  },
+  {
+   "file": "events/t1e039.bin",
+   "trip": 1,
+   "label": "aggressive right-turn",
+   "samples": 2379,
+   "fs_hz": 400.34,
+   "sha256": "e7a560e2c6dcac4336ed0b3275b91297cc9480475ef15d61cb5d18bdf045e98c"
+  },
+  {
+   "file": "events/t1e040.bin",
+   "trip": 1,
+   "label": "aggressive braking",
+   "samples": 2002,
+   "fs_hz": 400.34,
+   "sha256": "6ce216af676e22cb5f42a37ea729793acc40b29220822f1a5b8aa8acc66b0c07"
+  },
+  {
+   "file": "events/t1e041.bin",
+   "trip": 1,
+   "label": "non-aggressive event",
+   "samples": 3828,
+   "fs_hz": 400.34,
+   "sha256": "9467813c7d541ae2eac074630f8f774dcb6c71ef46cd27aa63f607f35383c6e2"
+  },
+  {
+   "file": "events/t1e042.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 2783,
+   "fs_hz": 400.34,
+   "sha256": "0339dcad9ea9770e239224178b45aae2106452d99d41df5752883c826158ca72"
+  },
+  {
+   "file": "events/t1e043.bin",
+   "trip": 1,
+   "label": "aggressive braking",
+   "samples": 1786,
+   "fs_hz": 400.34,
+   "sha256": "bc4d9a3d496441f91876f7c261d9624b1f2927833e32b8ae45d469ba542aba45"
+  },
+  {
+   "file": "events/t1e044.bin",
+   "trip": 1,
+   "label": "aggressive lane change to the left",
+   "samples": 3028,
+   "fs_hz": 400.34,
+   "sha256": "530fd8c15a5628bf6b6a37771fbe5fa8fd5aba489b1f1a4b6b3270b7b4bd4391"
+  },
+  {
+   "file": "events/t1e045.bin",
+   "trip": 1,
+   "label": "aggressive lane change to the right",
+   "samples": 2773,
+   "fs_hz": 400.34,
+   "sha256": "a14ab3e985be6c3d35e068fc257bd602d1ab17ec0ec9f156472926c444dab1cd"
+  },
+  {
+   "file": "events/t1e046.bin",
+   "trip": 1,
+   "label": "non-aggressive event",
+   "samples": 2241,
+   "fs_hz": 400.34,
+   "sha256": "7c995e9227b1d1ddaf8a82ef79cb16164327df4e96b6cc94e263580ee91022a2"
+  },
+  {
+   "file": "events/t1e047.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 4482,
+   "fs_hz": 400.34,
+   "sha256": "c26f8a41edb428138901f45541b77812607f3b021caa776e3f252af0b55b374c"
+  },
+  {
+   "file": "events/t1e048.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 2510,
+   "fs_hz": 400.34,
+   "sha256": "572e65a34eba954bde77b8081bb4ea43276450a630f01f5e03d246460452c622"
+  },
+  {
+   "file": "events/t1e049.bin",
+   "trip": 1,
+   "label": "non-aggressive event",
+   "samples": 3682,
+   "fs_hz": 400.34,
+   "sha256": "643802a2ca2e00ac50737697f815caf37eeef8a8e3b11f51ad26c68ec678da4c"
+  },
+  {
+   "file": "events/t1e050.bin",
+   "trip": 1,
+   "label": "aggressive lane change to the left",
+   "samples": 2720,
+   "fs_hz": 400.34,
+   "sha256": "29ddbd46f0e603f9f1787a407be6fe1e352b772d365783cf0c026ac23cba44d2"
+  },
+  {
+   "file": "events/t1e051.bin",
+   "trip": 1,
+   "label": "aggressive lane change to the right",
+   "samples": 3041,
+   "fs_hz": 400.34,
+   "sha256": "5280043a5d689c0220130915ff158d9f42f51c1800c2444ca59c694b0babdb02"
+  },
+  {
+   "file": "events/t1e052.bin",
+   "trip": 1,
+   "label": "aggressive braking",
+   "samples": 1842,
+   "fs_hz": 400.34,
+   "sha256": "0c87c7e3110ea7da0e4393c032a2fa34e2f7a6f4c286c6625cb0b3aeeaef4ab4"
+  },
+  {
+   "file": "events/t1e053.bin",
+   "trip": 1,
+   "label": "aggressive right-turn",
+   "samples": 2110,
+   "fs_hz": 400.34,
+   "sha256": "5edaa8deec1a84f81cd11ce59941379ff7396f6fe5918ce5a2350f2c3b61cc89"
+  },
+  {
+   "file": "events/t1e054.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 2765,
+   "fs_hz": 400.34,
+   "sha256": "2c6366428d023d233489f9d80a725c4e27bb0d82fbf6eb435b0c88cb5726e96d"
+  },
+  {
+   "file": "events/t1e055.bin",
+   "trip": 1,
+   "label": "aggressive lane change to the right",
+   "samples": 2641,
+   "fs_hz": 400.34,
+   "sha256": "785c28958d9584f97fa72951b65f7d55e3e7048a3e68aaffbdcf526a2c2fb265"
+  },
+  {
+   "file": "events/t1e056.bin",
+   "trip": 1,
+   "label": "aggressive acceleration",
+   "samples": 3550,
+   "fs_hz": 400.34,
+   "sha256": "bc8700d878953941b58d5ab55c309f8cdf3b31e03810ee258d0b5982085f3538"
+  },
+  {
+   "file": "events/t1e057.bin",
+   "trip": 1,
+   "label": "aggressive lane change to the left",
+   "samples": 2634,
+   "fs_hz": 400.34,
+   "sha256": "839a85047e78c19fdeb4cf3f528e4fb5ecb5e06a1c0d46d9a26356ab066281d9"
+  },
+  {
+   "file": "events/t1e058.bin",
+   "trip": 1,
+   "label": "aggressive braking",
+   "samples": 1586,
+   "fs_hz": 400.34,
+   "sha256": "859d0e5b33f19db0ca7d94c518374ba380f571cf86e72f71f79652c6a337927d"
+  },
+  {
+   "file": "events/t1e059.bin",
+   "trip": 1,
+   "label": "aggressive acceleration",
+   "samples": 3419,
+   "fs_hz": 400.34,
+   "sha256": "fea7e1deea83407ab782ade26f410ccc991c66513d55d314ad7c14c34cdb6bbf"
+  },
+  {
+   "file": "events/t1e060.bin",
+   "trip": 1,
+   "label": "aggressive lane change to the right",
+   "samples": 2372,
+   "fs_hz": 400.34,
+   "sha256": "7b8d6c5610c78194565f4749cac2333a0d42ee2200ee416ba23347a1b15e71d7"
+  },
+  {
+   "file": "events/t1e061.bin",
+   "trip": 1,
+   "label": "non-aggressive event",
+   "samples": 2634,
+   "fs_hz": 400.34,
+   "sha256": "42c3aad3bf62f1e3029710b364e221e6f60d095f0cfc3c6b1b490af48b22070c"
+  },
+  {
+   "file": "events/t1e062.bin",
+   "trip": 1,
+   "label": "aggressive braking",
+   "samples": 1506,
+   "fs_hz": 400.34,
+   "sha256": "f2c045c215e220baafce56cf31ccac2719ccbeeac889d9502016e837d7121051"
+  },
+  {
+   "file": "events/t1e063.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 4075,
+   "fs_hz": 400.34,
+   "sha256": "cf6fc68413300187e8a89a138ea8200189a14be3e8c2fc6996f41769088f1de4"
+  },
+  {
+   "file": "events/t1e064.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 2772,
+   "fs_hz": 400.34,
+   "sha256": "4e7f9c051e25583235831515220e2edeffe103e755e70a24cc18e05bd97d711b"
+  },
+  {
+   "file": "events/t1e065.bin",
+   "trip": 1,
+   "label": "non-aggressive event",
+   "samples": 2503,
+   "fs_hz": 400.34,
+   "sha256": "893e3a3911c6c2b28921ddbbb251742b0ddb8d9d5a4e79499e9b43442649fe87"
+  },
+  {
+   "file": "events/t1e066.bin",
+   "trip": 1,
+   "label": "aggressive acceleration",
+   "samples": 3158,
+   "fs_hz": 400.34,
+   "sha256": "4b183e0c43ca3e2ae6fdcfa01c342764c7ada2e08ad2dabe4aff48a7fd146214"
+  },
+  {
+   "file": "events/t1e067.bin",
+   "trip": 1,
+   "label": "aggressive lane change to the right",
+   "samples": 2641,
+   "fs_hz": 400.34,
+   "sha256": "9f3c64ffe9cacef5e53c9543754ad104b1953513d57874d3aa985d06ed2d9981"
+  },
+  {
+   "file": "events/t1e068.bin",
+   "trip": 1,
+   "label": "aggressive braking",
+   "samples": 1521,
+   "fs_hz": 400.34,
+   "sha256": "51bc4c4c542968d817367022658cb933c06071871a1183625456ac7c19e1ab0a"
+  },
+  {
+   "file": "events/t1e069.bin",
+   "trip": 1,
+   "label": "aggressive right-turn",
+   "samples": 2380,
+   "fs_hz": 400.34,
+   "sha256": "99574dc2b49378aa522c60385a168bd1f47a3136d8426942d8abd859091af025"
+  },
+  {
+   "file": "events/t1e070.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 2896,
+   "fs_hz": 400.34,
+   "sha256": "7df810b570e1646077406011365bff9118bcae776d3ef6618ff2410ae4bf6240"
+  },
+  {
+   "file": "events/t1e071.bin",
+   "trip": 1,
+   "label": "non-aggressive event",
+   "samples": 3289,
+   "fs_hz": 400.34,
+   "sha256": "1b609263422b6ff7c6c77d04bfb3f267465b404a63f5212b89a58df1faaad879"
+  },
+  {
+   "file": "events/t1e072.bin",
+   "trip": 1,
+   "label": "aggressive left-turn",
+   "samples": 3681,
+   "fs_hz": 400.34,
+   "sha256": "56b41db764cb444bd12f82ae2438bcf195fd0378b004bb0a3ae3b3164a409f9f"
+  },
+  {
+   "file": "events/t2e000.bin",
+   "trip": 2,
+   "label": "aggressive right-turn",
+   "samples": 2767,
+   "fs_hz": 400.33,
+   "sha256": "e9fbfb260647e880cf96674e7fd0d81989aa700d5160a15efe0ed8f1a444b66d"
+  },
+  {
+   "file": "events/t2e001.bin",
+   "trip": 2,
+   "label": "aggressive left-turn",
+   "samples": 2797,
+   "fs_hz": 400.33,
+   "sha256": "2d794c7f3becb4f474fc1e3e60912b4f5acfdea89100b1790c6b160630ae9923"
+  },
+  {
+   "file": "events/t2e002.bin",
+   "trip": 2,
+   "label": "aggressive braking",
+   "samples": 1631,
+   "fs_hz": 400.33,
+   "sha256": "ef3195f606926f463c9537ea3c231527de84ea2883b784a41559b4b660edf377"
+  },
+  {
+   "file": "events/t2e003.bin",
+   "trip": 2,
+   "label": "aggressive left-turn",
+   "samples": 2416,
+   "fs_hz": 400.33,
+   "sha256": "e15bc2f4f0b57cac77e523e1bb357a9d2e4348a8afc1dbdf701ac1d3605faf43"
+  },
+  {
+   "file": "events/t2e004.bin",
+   "trip": 2,
+   "label": "aggressive lane change to the right ",
+   "samples": 2301,
+   "fs_hz": 400.33,
+   "sha256": "105cf6b395b071fea70da3de0be44ef1a5adf9cfacccd41de3e0bc9f63d23bce"
+  },
+  {
+   "file": "events/t2e005.bin",
+   "trip": 2,
+   "label": "aggressive acceleration",
+   "samples": 3277,
+   "fs_hz": 400.33,
+   "sha256": "37a20d6469c56b323f3286ddd082cf69acd64adccc1e59a74792052cebfc1f6b"
+  },
+  {
+   "file": "events/t2e006.bin",
+   "trip": 2,
+   "label": "aggressive lane change to the left",
+   "samples": 2177,
+   "fs_hz": 400.33,
+   "sha256": "be43e23448ef19447502a2c4a76b83bcd7b904f13534cc6f7ced590e9cd9be75"
+  },
+  {
+   "file": "events/t2e007.bin",
+   "trip": 2,
+   "label": "aggressive lane change to the right ",
+   "samples": 2576,
+   "fs_hz": 400.33,
+   "sha256": "7ff1f6d72c1f497e1e378ece8c867648947e440577f7b42830e5710c9ec7acb2"
+  },
+  {
+   "file": "events/t2e008.bin",
+   "trip": 2,
+   "label": "aggressive lane change to the left",
+   "samples": 1557,
+   "fs_hz": 400.33,
+   "sha256": "9e242e67f5b18c56070f1bce3eedba679642af71df231b450f997963b2fc1938"
+  },
+  {
+   "file": "events/t2e009.bin",
+   "trip": 2,
+   "label": "aggressive lane change to the right ",
+   "samples": 2631,
+   "fs_hz": 400.33,
+   "sha256": "9981665691149a04aba1195db6f4c24884be903a831aff44d7ee1bd245f3bb93"
+  },
+  {
+   "file": "events/t2e010.bin",
+   "trip": 2,
+   "label": "aggressive left-turn",
+   "samples": 4573,
+   "fs_hz": 400.33,
+   "sha256": "0d705ae27dabb21dbd486e735eec7cc23ce040e826b6f87a10323bd115005fa0"
+  },
+  {
+   "file": "events/t2e011.bin",
+   "trip": 2,
+   "label": "aggressive left-turn",
+   "samples": 2394,
+   "fs_hz": 400.33,
+   "sha256": "fbd829d8e036261b8336e5ef1eec83182f5e4574f5f05ba38c10cf9cd02d16c7"
+  },
+  {
+   "file": "events/t2e012.bin",
+   "trip": 2,
+   "label": "non-aggressive event",
+   "samples": 2066,
+   "fs_hz": 400.33,
+   "sha256": "f4d8267399efe564df1564dab4a7e516c7105271b58bc7a311b8d8d4263f792f"
+  },
+  {
+   "file": "events/t2e013.bin",
+   "trip": 2,
+   "label": "aggressive lane change to the left",
+   "samples": 4463,
+   "fs_hz": 400.33,
+   "sha256": "4fc130193bd7d7037222367467951e185f8401de4ac1d24155499cc2caeede4f"
+  },
+  {
+   "file": "events/t2e014.bin",
+   "trip": 2,
+   "label": "aggressive acceleration",
+   "samples": 2287,
+   "fs_hz": 400.33,
+   "sha256": "0334c76fad04e3f45c48156fc8edaa732fc18ccf2db72e1aae11de2ee86b3402"
+  },
+  {
+   "file": "events/t2e015.bin",
+   "trip": 2,
+   "label": "aggressive lane change to the right ",
+   "samples": 2812,
+   "fs_hz": 400.33,
+   "sha256": "27ac5577bedcf20b3bb484bd7121540ca827ea20f09fb0d518ae9f39ef69a6c7"
+  },
+  {
+   "file": "events/t2e016.bin",
+   "trip": 2,
+   "label": "aggressive lane change to the left",
+   "samples": 2132,
+   "fs_hz": 400.33,
+   "sha256": "4073c881edc7daffaf4e6aa718a6993bd27c17d66296a3afa2bd16bcdb60e6d2"
+  },
+  {
+   "file": "events/t2e017.bin",
+   "trip": 2,
+   "label": "aggressive lane change to the right ",
+   "samples": 2356,
+   "fs_hz": 400.33,
+   "sha256": "67875ecffcdcaf7bbc6095de2e242223544f25b8ec5d295dde411479a172832e"
+  },
+  {
+   "file": "events/t2e018.bin",
+   "trip": 2,
+   "label": "aggressive right-turn",
+   "samples": 1956,
+   "fs_hz": 400.33,
+   "sha256": "1c844b89d8bcf452012fd502d9f78be36d4f8f6cbd54d1be5def8ba46b7d8c24"
+  },
+  {
+   "file": "events/t2e019.bin",
+   "trip": 2,
+   "label": "aggressive right-turn",
+   "samples": 2561,
+   "fs_hz": 400.33,
+   "sha256": "c0508a3eb42a78b2b188a28a5b1c750c1aed2adea7b7b3d32b49e4df24d70b0d"
+  },
+  {
+   "file": "events/t2e020.bin",
+   "trip": 2,
+   "label": "aggressive braking",
+   "samples": 1534,
+   "fs_hz": 400.33,
+   "sha256": "92b8ea2f96f7aa44c2bc1833c7f98e981c22fc86ecef06087edda9198b67e9be"
+  },
+  {
+   "file": "events/t2e021.bin",
+   "trip": 2,
+   "label": "aggressive acceleration",
+   "samples": 3937,
+   "fs_hz": 400.33,
+   "sha256": "9d677508a6ee8968bcb60d28abb8d65a8ce6ce8368a6fbe75a31f5f1443872fb"
+  },
+  {
+   "file": "events/t2e022.bin",
+   "trip": 2,
+   "label": "non-aggressive event",
+   "samples": 2231,
+   "fs_hz": 400.33,
+   "sha256": "5dfce99a7a2097c1bcce511c493d508bfdaa87ad59f2ec6d96f31283f50b9a19"
+  },
+  {
+   "file": "events/t2e023.bin",
+   "trip": 2,
+   "label": "non-aggressive event",
+   "samples": 2506,
+   "fs_hz": 400.33,
+   "sha256": "2d1f0b9113b04be6150a85ca950bba0ce3e532c2c48e569aed4f149e75e32a4c"
+  },
+  {
+   "file": "events/t2e024.bin",
+   "trip": 2,
+   "label": "aggressive right-turn",
+   "samples": 2782,
+   "fs_hz": 400.33,
+   "sha256": "9923dea6102460997d53558b2207758139b68450ea11125acbc4312a619523bf"
+  },
+  {
+   "file": "events/t2e025.bin",
+   "trip": 2,
+   "label": "aggressive braking",
+   "samples": 1336,
+   "fs_hz": 400.33,
+   "sha256": "7aae26978e24ee9cec1e73462b823796162ad102f4dea559c8ae84945fdb3e5b"
+  },
+  {
+   "file": "events/t2e026.bin",
+   "trip": 2,
+   "label": "aggressive right-turn",
+   "samples": 2851,
+   "fs_hz": 400.33,
+   "sha256": "5aeea876b154bb9cd9f0fdf0e5bb9ae29b0c4458c435f09ff1d47439f19c607b"
+  },
+  {
+   "file": "events/t2e027.bin",
+   "trip": 2,
+   "label": "aggressive acceleration",
+   "samples": 3112,
+   "fs_hz": 400.33,
+   "sha256": "064dace28944e0c4c6670e48711daf675ef00f08ddf9b4aa51294a29f9e82c1a"
+  },
+  {
+   "file": "events/t2e028.bin",
+   "trip": 2,
+   "label": "aggressive braking",
+   "samples": 1528,
+   "fs_hz": 400.33,
+   "sha256": "9afbd40eea4e6e4da227feab70a24aff6aac77cd535736ab816417b59a92a6b0"
+  },
+  {
+   "file": "events/t2e029.bin",
+   "trip": 2,
+   "label": "evento n\u00c3\u00a3o agressivo",
+   "samples": 3457,
+   "fs_hz": 400.33,
+   "sha256": "5875d765ec45de3784e337a290a68f665b468231b42f014954d3db190510841d"
+  },
+  {
+   "file": "events/t2e030.bin",
+   "trip": 2,
+   "label": "aggressive braking",
+   "samples": 1599,
+   "fs_hz": 400.33,
+   "sha256": "5589c18e48b0ef76b9680c72c6e6b24f1cd254f58b6db728d2053cedcae4cc8a"
+  },
+  {
+   "file": "events/t2e031.bin",
+   "trip": 2,
+   "label": "aggressive acceleration",
+   "samples": 2121,
+   "fs_hz": 400.33,
+   "sha256": "eaebe6aaba103a0409be4bc227fbd5facc8d84cafae2b317bc88aee17fa64198"
+  },
+  {
+   "file": "events/t2e032.bin",
+   "trip": 2,
+   "label": "aggressive braking",
+   "samples": 1403,
+   "fs_hz": 400.33,
+   "sha256": "6f996c5f5212d1822c9285c3359772fd4f0dd4b4371089f58093bd03234b2798"
+  },
+  {
+   "file": "events/t2e033.bin",
+   "trip": 2,
+   "label": "aggressive acceleration",
+   "samples": 3057,
+   "fs_hz": 400.33,
+   "sha256": "c08be78c857496f9d212daa865e732dee1375daf3d332358b3a22dcfaa84b150"
+  },
+  {
+   "file": "events/t2e034.bin",
+   "trip": 2,
+   "label": "aggressive braking",
+   "samples": 1597,
+   "fs_hz": 400.33,
+   "sha256": "3d09f32fb1b86c440fcac141d9203562bc69f2caec5c11b0ffe0b4c44fffbbd0"
+  },
+  {
+   "file": "events/t2e035.bin",
+   "trip": 2,
+   "label": "aggressive left-turn",
+   "samples": 2556,
+   "fs_hz": 400.33,
+   "sha256": "2d224cb9d575f1cffbf1569c4acaf83d630fe6d34df453238a18afa72a9f5616"
+  },
+  {
+   "file": "events/t2e036.bin",
+   "trip": 2,
+   "label": "aggressive right-turn",
+   "samples": 2287,
+   "fs_hz": 400.33,
+   "sha256": "f0b47bc9c1d22487c6df669c4c318ec06dd6b1e9fe1702ab3d90524c95a10515"
+  },
+  {
+   "file": "events/t2e037.bin",
+   "trip": 2,
+   "label": "aggressive lane change to the right ",
+   "samples": 2302,
+   "fs_hz": 400.33,
+   "sha256": "314160df2409145a95c0469d806365e140e92f89ea162e08223c6a117895fac9"
+  },
+  {
+   "file": "events/t3e000.bin",
+   "trip": 3,
+   "label": "non-aggressive event",
+   "samples": 2788,
+   "fs_hz": 400.28,
+   "sha256": "079da31d15c4673c31d39f30dea40e02e84cccd78a985cce671493b733bab18a"
+  },
+  {
+   "file": "events/t3e001.bin",
+   "trip": 3,
+   "label": "aggressive right-turn",
+   "samples": 2613,
+   "fs_hz": 400.28,
+   "sha256": "35fddbb996de3ca181fd686301744efbc63130a0408c5cb2983d4f2b32f7c69a"
+  },
+  {
+   "file": "events/t3e002.bin",
+   "trip": 3,
+   "label": "non-aggressive event",
+   "samples": 2591,
+   "fs_hz": 400.28,
+   "sha256": "d0c0e3325ca58f2f7b7e62fe54e46a37055ea2ad8bc6c774d9f5a13c7a75f2f9"
+  },
+  {
+   "file": "events/t3e003.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 2422,
+   "fs_hz": 400.28,
+   "sha256": "42a66e634ca4e6fd10b59bf4beb6b92d54d9ff9de6be1ccaf975be2511e3b2ee"
+  },
+  {
+   "file": "events/t3e004.bin",
+   "trip": 3,
+   "label": "aggressive acceleration",
+   "samples": 2984,
+   "fs_hz": 400.28,
+   "sha256": "f70649ee4e6842eb685285656baa8fdca4fc7c6b03573921a75114c22ced10cf"
+  },
+  {
+   "file": "events/t3e005.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the left",
+   "samples": 2005,
+   "fs_hz": 400.28,
+   "sha256": "2706da29268fc4d71f877c008a86960c41b73a54f29fdec428e78e6cf5303443"
+  },
+  {
+   "file": "events/t3e006.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 2275,
+   "fs_hz": 400.28,
+   "sha256": "e03c2f9da433b7c9353a4723ff7bdf876ae2cc62f4df0c178cd7426696be0681"
+  },
+  {
+   "file": "events/t3e007.bin",
+   "trip": 3,
+   "label": "non-aggressive event",
+   "samples": 2015,
+   "fs_hz": 400.28,
+   "sha256": "f362b25557a7ae7249627d111eec28595abbb3c498233995133db6c24acc8b8d"
+  },
+  {
+   "file": "events/t3e008.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 2378,
+   "fs_hz": 400.28,
+   "sha256": "b95aab8db80f79cd23281a636b6b889c73de73930e5282e0976f176f91759549"
+  },
+  {
+   "file": "events/t3e009.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the left",
+   "samples": 2190,
+   "fs_hz": 400.28,
+   "sha256": "2ac751ca6e8d845cd478312839a7235b73570a291d32ceef25be23ee1f5b2d06"
+  },
+  {
+   "file": "events/t3e010.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the left",
+   "samples": 2652,
+   "fs_hz": 400.28,
+   "sha256": "547e08547c8c4b4112440260c8138302defc80aa9faab9619587b9c4d166d27b"
+  },
+  {
+   "file": "events/t3e011.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 2701,
+   "fs_hz": 400.28,
+   "sha256": "5c0a997cbdaf05f11e4c4a74ec534162bcc77d41f5d30b6eca1a599cf80d7c54"
+  },
+  {
+   "file": "events/t3e012.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 2186,
+   "fs_hz": 400.28,
+   "sha256": "bca6b25038d2a4f577f92715a42ea6f09b06064752840f842e980f192c851765"
+  },
+  {
+   "file": "events/t3e013.bin",
+   "trip": 3,
+   "label": "non-aggressive event",
+   "samples": 2245,
+   "fs_hz": 400.28,
+   "sha256": "c5fc860fbbb42cbdde673f0a888f58c88bbd09711a1b418364e4ad919919128b"
+  },
+  {
+   "file": "events/t3e014.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the left",
+   "samples": 2311,
+   "fs_hz": 400.28,
+   "sha256": "2d6663ff0d3f706e7b0ed0262d659f08b5d6a4b868119f5905a188eca9bc02dd"
+  },
+  {
+   "file": "events/t3e015.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 2301,
+   "fs_hz": 400.28,
+   "sha256": "a535a6a09996a3912c2503b8ab9f596ef7a61e30fbde63953f2caab9fe4e34ce"
+  },
+  {
+   "file": "events/t3e016.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the left",
+   "samples": 2045,
+   "fs_hz": 400.28,
+   "sha256": "fc42ca78fb549cbf6da859c02b3170a0eb2a9b7207f4aeb2f3880830071aca25"
+  },
+  {
+   "file": "events/t3e017.bin",
+   "trip": 3,
+   "label": "aggressive acceleration",
+   "samples": 2565,
+   "fs_hz": 400.28,
+   "sha256": "b7a5204f39a3c046f0a6c9f0c4d662e34abec3c56c2e17a2c97740892521a2f1"
+  },
+  {
+   "file": "events/t3e018.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the left",
+   "samples": 2376,
+   "fs_hz": 400.28,
+   "sha256": "a3bdc60a8eb9b12592b52d3a091dd20d861888effe5f520b361bb2f6e3a69219"
+  },
+  {
+   "file": "events/t3e019.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 2120,
+   "fs_hz": 400.28,
+   "sha256": "8db96c088e62acf998dcb8e2278846b7f8165f12e29b0f93da5795384f01871e"
+  },
+  {
+   "file": "events/t3e020.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the left",
+   "samples": 2092,
+   "fs_hz": 400.28,
+   "sha256": "e8cd368f384f3101c185212b697164f5f169904c33cab7f7540e31607ad2ebd1"
+  },
+  {
+   "file": "events/t3e021.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 2132,
+   "fs_hz": 400.28,
+   "sha256": "71f5e62095ae624bec41b199a99275a3c2d214082f33b258cf56c3e166806d65"
+  },
+  {
+   "file": "events/t3e022.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 2251,
+   "fs_hz": 400.28,
+   "sha256": "4a6b38bfdcbaf1b4aff96c28481df6372c76cf59f171694a94e07980aca85207"
+  },
+  {
+   "file": "events/t3e023.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 1872,
+   "fs_hz": 400.28,
+   "sha256": "69ff9521459b7390d2ab65638d65d26f02109bd86eb7288977bafff8f700f374"
+  },
+  {
+   "file": "events/t3e024.bin",
+   "trip": 3,
+   "label": "aggressive right-turn",
+   "samples": 2997,
+   "fs_hz": 400.28,
+   "sha256": "3b9411e03c65b58dcf79f85d25b32298532dab7e53eeec293a0f4f1dbe6337cc"
+  },
+  {
+   "file": "events/t3e025.bin",
+   "trip": 3,
+   "label": "aggressive right-turn",
+   "samples": 3292,
+   "fs_hz": 400.28,
+   "sha256": "4ddb60790804efd6d379ab3aa0a8af49806b61ed773e18818b88c262764d846d"
+  },
+  {
+   "file": "events/t3e026.bin",
+   "trip": 3,
+   "label": "aggressive right-turn",
+   "samples": 2294,
+   "fs_hz": 400.28,
+   "sha256": "0f153046290b70bf09b0407d42fc5c52f3a1d36da05258e7cf706f27565dc4ae"
+  },
+  {
+   "file": "events/t3e027.bin",
+   "trip": 3,
+   "label": "aggressive acceleration",
+   "samples": 2721,
+   "fs_hz": 400.28,
+   "sha256": "7c2a45d06c9f438e36ed6d7645cad1d0a96fb537dbd40f11bf1ab1bbcbf9e2b4"
+  },
+  {
+   "file": "events/t3e028.bin",
+   "trip": 3,
+   "label": "non-aggressive event",
+   "samples": 1819,
+   "fs_hz": 400.28,
+   "sha256": "200dde9c0b47ffdae9352a2778c68afbd6aff6bc1d33137b0bd685a619724f7d"
+  },
+  {
+   "file": "events/t3e029.bin",
+   "trip": 3,
+   "label": "aggressive right-turn",
+   "samples": 2610,
+   "fs_hz": 400.28,
+   "sha256": "99585045349a1d8e91ecf596ebc8339640cfe3e3a99cd500cdee7a50230b6ae7"
+  },
+  {
+   "file": "events/t3e030.bin",
+   "trip": 3,
+   "label": "aggressive right-turn",
+   "samples": 2395,
+   "fs_hz": 400.28,
+   "sha256": "8e4c59aa170007c1da36fb33dcdc048fdbbb39e1184025b4e34a263d44bbfc6a"
+  },
+  {
+   "file": "events/t3e031.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the left",
+   "samples": 2383,
+   "fs_hz": 400.28,
+   "sha256": "14cfc014d4e39b41872463e0352efab037f4847a63c36ff90a5a46995f97c433"
+  },
+  {
+   "file": "events/t3e032.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the left",
+   "samples": 2267,
+   "fs_hz": 400.28,
+   "sha256": "c74a0dc88d0d0ce0e10c0c1c388b4670660e69333abbbf9af4c68b6aca7bd0f6"
+  },
+  {
+   "file": "events/t3e033.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the left",
+   "samples": 2142,
+   "fs_hz": 400.28,
+   "sha256": "19df14a836badc18099b3df5f6572d892783cc4d88beca9c7eb19316998a6406"
+  },
+  {
+   "file": "events/t3e034.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 2087,
+   "fs_hz": 400.28,
+   "sha256": "c567baee0bbd4530c05f9e3ccdb91474c2fe5b9d6102244c732bcff6c5ca562e"
+  },
+  {
+   "file": "events/t3e035.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the left",
+   "samples": 1900,
+   "fs_hz": 400.28,
+   "sha256": "eea84009cf804b7ae30ba20acc157f7ebc5fc4084234c0a7c3a9a0e9de1b2d65"
+  },
+  {
+   "file": "events/t3e036.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 2257,
+   "fs_hz": 400.28,
+   "sha256": "7e36412ea7e11949176b797ec3a714e1721faa5a9331ff0592ad8e8f57265099"
+  },
+  {
+   "file": "events/t3e037.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 2086,
+   "fs_hz": 400.28,
+   "sha256": "f258ea1b3847d1981ad1f9dd4b23859a57c6d2185a76bd879c6267a70ca5da43"
+  },
+  {
+   "file": "events/t3e038.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the left",
+   "samples": 2497,
+   "fs_hz": 400.28,
+   "sha256": "ddfaf4864fa9b2d5a04dfda26bf17d67fe9f6fdf5ca417c96c9e3149f3de50c6"
+  },
+  {
+   "file": "events/t3e039.bin",
+   "trip": 3,
+   "label": "non-aggressive event",
+   "samples": 1917,
+   "fs_hz": 400.28,
+   "sha256": "5dff832cbcdd34da064dfeb372b2f109a23d6a078699e6710bcf60bb9a4a1590"
+  },
+  {
+   "file": "events/t3e040.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the left",
+   "samples": 2001,
+   "fs_hz": 400.28,
+   "sha256": "f70bd13ec9a90d8ecb0f9a7221e0f6bb62acffd92a43e97272c5b0083d4bcd41"
+  },
+  {
+   "file": "events/t3e041.bin",
+   "trip": 3,
+   "label": "non-aggressive event",
+   "samples": 2606,
+   "fs_hz": 400.28,
+   "sha256": "a2c19f5b1b576585d748d3253bd7fdb4c504fea7398df6939a385d56002ae326"
+  },
+  {
+   "file": "events/t3e042.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 1868,
+   "fs_hz": 400.28,
+   "sha256": "dbee6951ef7660d4beee96cf60e17979ea1bf65b16f3e39ab34ae70eb86df341"
+  },
+  {
+   "file": "events/t3e043.bin",
+   "trip": 3,
+   "label": "aggressive acceleration",
+   "samples": 2392,
+   "fs_hz": 400.28,
+   "sha256": "115abc2b2f984b3c61641ab6de73d8c0b4dbd51e599c4db14390ab6e3b53a6c3"
+  },
+  {
+   "file": "events/t3e044.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the left",
+   "samples": 2168,
+   "fs_hz": 400.28,
+   "sha256": "237cf8fc9aee1f43b057de2b11c887681ea30540ba6bb49ddc8bce83afcc13bc"
+  },
+  {
+   "file": "events/t3e045.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 1999,
+   "fs_hz": 400.28,
+   "sha256": "cbb4163bfb6dc99966c4d3041900feaa21e206d0bfa59ddb19133cbbfd3658e0"
+  },
+  {
+   "file": "events/t3e046.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 2136,
+   "fs_hz": 400.28,
+   "sha256": "b5633f47121386efe8816d483a669a61397c2fb20915d7bef1afa4aeed65c155"
+  },
+  {
+   "file": "events/t3e047.bin",
+   "trip": 3,
+   "label": "aggressive acceleration",
+   "samples": 2573,
+   "fs_hz": 400.28,
+   "sha256": "ef0642085554751e22228b982a8337e64b3008d896268e73255a7d702eaa6411"
+  },
+  {
+   "file": "events/t3e048.bin",
+   "trip": 3,
+   "label": "non-aggressive event",
+   "samples": 3838,
+   "fs_hz": 400.28,
+   "sha256": "a460696537ff511ac3599223b6ac9c9435cda1be09ac99679ffc60791cb054e0"
+  },
+  {
+   "file": "events/t3e049.bin",
+   "trip": 3,
+   "label": "non-aggressive event",
+   "samples": 2343,
+   "fs_hz": 400.28,
+   "sha256": "b22cc3c3352e9116ccb8f0aae6b8ffcba68aa40b1b3d0b175a6f37206d45d5a3"
+  },
+  {
+   "file": "events/t3e050.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the left",
+   "samples": 1983,
+   "fs_hz": 400.28,
+   "sha256": "0aa5d4c3e8637588e01856eb70a21e0da232c467f6a74260259e63eac2b52b71"
+  },
+  {
+   "file": "events/t3e051.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 2146,
+   "fs_hz": 400.28,
+   "sha256": "d6c79d1aad6d6c61a0a70bcbd88ee0cace59d3850f91346ac5cf55a9c5465f1f"
+  },
+  {
+   "file": "events/t3e052.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the left",
+   "samples": 2469,
+   "fs_hz": 400.28,
+   "sha256": "ad415f41a463d697dd7c2fd6decc1f08df27d5c23d36fcaffd0f81a6fa5b6f02"
+  },
+  {
+   "file": "events/t3e053.bin",
+   "trip": 3,
+   "label": "aggressive lane change to the right",
+   "samples": 2218,
+   "fs_hz": 400.28,
+   "sha256": "2d5a48664da03ef4bef089ce561d32963800f8adf2a0469fc49bd8c8c0265b73"
+  },
+  {
+   "file": "events/t3e054.bin",
+   "trip": 3,
+   "label": "aggressive right-turn",
+   "samples": 2016,
+   "fs_hz": 400.28,
+   "sha256": "333d05f5fae07f90ba5541cfc65dce63763f13458b8f38d5b4c8946da06c09fa"
+  },
+  {
+   "file": "events/t3e055.bin",
+   "trip": 3,
+   "label": "aggressive right-turn",
+   "samples": 2273,
+   "fs_hz": 400.28,
+   "sha256": "5483b0ba02dd38e4291115eb03d7bdafbbc223af318efe58cfdba60637dc419d"
+  },
+  {
+   "file": "events/t3e056.bin",
+   "trip": 3,
+   "label": "non-aggressive event",
+   "samples": 2786,
+   "fs_hz": 400.28,
+   "sha256": "535d1d0a9e29506fe5deadca53401551a7551e527444ebabf79de5ec61802b96"
+  },
+  {
+   "file": "events/t3e057.bin",
+   "trip": 3,
+   "label": "aggressive acceleration",
+   "samples": 2622,
+   "fs_hz": 400.28,
+   "sha256": "f239b67d57fb621511d2645fc071aa20fe1602afaa1768e8e904da61f9232b52"
+  }
+ ]
+}

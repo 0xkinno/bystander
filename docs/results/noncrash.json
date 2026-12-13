@@ -1,0 +1,140 @@
+{
+ "recorded": {
+  "events": 169,
+  "called": 0,
+  "by_label": {
+   "aggressive right-turn": {
+    "events": 25,
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 3.38
+   },
+   "aggressive left-turn": {
+    "events": 23,
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 2.88
+   },
+   "non-aggressive event": {
+    "events": 26,
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 3.07
+   },
+   "aggressive braking": {
+    "events": 22,
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 5.94
+   },
+   "aggressive acceleration": {
+    "events": 21,
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 4.3
+   },
+   "aggressive lane change to the left": {
+    "events": 23,
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 2.01
+   },
+   "aggressive lane change to the right": {
+    "events": 29,
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 3.54
+   }
+  }
+ },
+ "whole_trips": [
+  {
+   "trip": 1,
+   "minutes": 25.7,
+   "fs_hz": 400.34,
+   "axis_pairs_that_called": 0,
+   "peak_delta_v_150ms_kmh": 5.94,
+   "source_sha256": "fb9870817079b7bf89f8c8cc52eff4d202c5f3d602fefe98dbeec8ca5db0948a"
+  },
+  {
+   "trip": 2,
+   "minutes": 10.8,
+   "fs_hz": 400.33,
+   "axis_pairs_that_called": 0,
+   "peak_delta_v_150ms_kmh": 3.54,
+   "source_sha256": "2fe100c7c2a67c288d6cfa4dc28fc91225513f3b6ea1c38c16ebc6a5aa8476d6"
+  },
+  {
+   "trip": 3,
+   "minutes": 25.9,
+   "fs_hz": 400.28,
+   "axis_pairs_that_called": 0,
+   "peak_delta_v_150ms_kmh": 4.01,
+   "source_sha256": "2699cd71b95196220ea6d54bb577029f2a8c982dcb13d826d88e1ca18a51bfe6"
+  }
+ ],
+ "synthetic": {
+  "events": 13,
+  "called": 0,
+  "rows": [
+   {
+    "name": "door slam 10 g 4 ms",
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 0.9
+   },
+   {
+    "name": "door slam 20 g 4 ms",
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 1.8
+   },
+   {
+    "name": "door slam 30 g 4 ms",
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 2.7
+   },
+   {
+    "name": "door slam 40 g 4 ms",
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 3.59
+   },
+   {
+    "name": "pothole 3 g 18 ms",
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 1.21
+   },
+   {
+    "name": "pothole 5 g 18 ms",
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 2.02
+   },
+   {
+    "name": "pothole 8 g 18 ms",
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 3.24
+   },
+   {
+    "name": "kerb strike 2 g 40 ms",
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 1.8
+   },
+   {
+    "name": "kerb strike 3 g 40 ms",
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 2.7
+   },
+   {
+    "name": "kerb strike 4 g 40 ms",
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 3.6
+   },
+   {
+    "name": "emergency braking 0.8 g 2 s",
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 4.24
+   },
+   {
+    "name": "emergency braking 1.0 g 2 s",
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 5.3
+   },
+   {
+    "name": "emergency braking 1.2 g 2 s",
+    "called": 0,
+    "peak_delta_v_150ms_kmh": 6.35
+   }
+  ]
+ }
+}

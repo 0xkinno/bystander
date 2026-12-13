@@ -1,0 +1,68 @@
+{
+ "crash_records": 42,
+ "crash_families": {
+  "frontal": 16,
+  "offset": 8,
+  "side_barrier": 10,
+  "side_pole": 8
+ },
+ "host": {
+  "runs": 210,
+  "exactly_one": 210,
+  "fault_cases": 5,
+  "rows": {
+   "H0": {
+    "description": "no fault",
+    "runs": 42,
+    "exactly_one_incident": 42,
+    "no_incident": 0,
+    "two_or_more": 0
+   },
+   "H1": {
+    "description": "reset 10 ms after the trigger, before anything is sent",
+    "runs": 42,
+    "exactly_one_incident": 42,
+    "no_incident": 0,
+    "two_or_more": 0
+   },
+   "H2": {
+    "description": "reset while the desk's answer is in flight",
+    "runs": 42,
+    "exactly_one_incident": 42,
+    "no_incident": 0,
+    "two_or_more": 0
+   },
+   "H3": {
+    "description": "reset after delivery",
+    "runs": 42,
+    "exactly_one_incident": 42,
+    "no_incident": 0,
+    "two_or_more": 0
+   },
+   "H4": {
+    "description": "desk unreachable for the first 4 s",
+    "runs": 42,
+    "exactly_one_incident": 42,
+    "no_incident": 0,
+    "two_or_more": 0
+   },
+   "A-journal": {
+    "description": "journal removed, reset 10 ms after the trigger",
+    "runs": 42,
+    "exactly_one_incident": 0,
+    "no_incident": 42,
+    "two_or_more": 0
+   }
+  }
+ },
+ "noncrash": {
+  "recorded_events": 169,
+  "recorded_events_that_called": 0,
+  "driving_minutes": 62.4,
+  "driving_calls": 0,
+  "hardest_peak_kmh": 5.94,
+  "synthetic_events": 13,
+  "synthetic_events_that_called": 0
+ },
+ "qnx": null
+}

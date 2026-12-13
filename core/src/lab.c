@@ -223,9 +223,18 @@ const char *bx_lab_run(const int16_t *pulse, int n, int t0_ms, int reset_ms, int
     bx_hex(last_msd, (size_t)last_len, hex);
     emit("],\"incidents\":%d,\"attempts\":%d,\"delivered\":%s,\"trigger_ms\":%ld,"
          "\"dvx_kmh\":%.1f,\"dvy_kmh\":%.1f,\"injury_probability\":%.4f,\"injury_band\":\"%s\","
-         "\"msd_hex\":\"%s\"}",
+         "\"msd_hex\":\"%s\"",
          lab.n_incidents, lab.attempts_at_desk, lab.n_incidents ? "true" : "false", trigger_t,
          dvx, dvy, p, trigger_t < 0 ? "" : bx_severity_name(bx_severity_band(p)), hex);
+    bx_msd_t d;
+    if (last_len && bx_msd_decode(last_msd, (size_t)last_len, &d) == 0) {
+        emit(",\"msd\":{\"message_id\":%u,\"automatic\":%s,\"vin\":\"%s\",\"latitude\":%.6f,"
+             "\"longitude\":%.6f,\"heading\":%d,\"passengers\":%u,\"impact\":%d,\"timestamp\":%u}",
+             (unsigned)d.message_id, d.automatic ? "true" : "false", d.vin, bx_mas_to_deg(d.latitude_mas),
+             bx_mas_to_deg(d.longitude_mas), d.direction_2deg <= 179 ? d.direction_2deg * 2 : -1,
+             (unsigned)d.passengers, (unsigned)d.impact_location, (unsigned)d.timestamp);
+    }
+    emit("}");
     return lab.out;
 }
 
@@ -233,3 +242,19 @@ const char *bx_lab_run(const int16_t *pulse, int n, int t0_ms, int reset_ms, int
 static int16_t pulse_buffer[2 * 40000];
 int16_t *bx_lab_pulse_buffer(void) { return pulse_buffer; }
 int bx_lab_pulse_capacity(void) { return 40000; }
+
+/* Runs the trigger alone over a recording that is not a crash. xy holds n
+ * pairs in m/s^2. Returns how many calls it would have started. */
+int bx_lab_scan(const float *xy, int n, double fs_hz, double *peak_kmh)
+{
+    static bx_trigger_t t;
+    int calls = 0;
+    bx_trigger_init(&t, fs_hz);
+    for (int i = 0; i < n; i++) {
+        calls += bx_trigger_step(&t, xy[2 * i], xy[2 * i + 1]) == 1;
+    }
+    if (peak_kmh) {
+        *peak_kmh = t.peak_kmh;
+    }
+    return calls;
+}

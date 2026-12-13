@@ -1,0 +1,1401 @@
+{
+ "where": "host build of core/, simulated car, network and desk",
+ "records": 42,
+ "rows": {
+  "H0": {
+   "description": "no fault",
+   "runs": 42,
+   "exactly_one_incident": 42,
+   "no_incident": 0,
+   "two_or_more": 0,
+   "misses": []
+  },
+  "H1": {
+   "description": "reset 10 ms after the trigger, before anything is sent",
+   "runs": 42,
+   "exactly_one_incident": 42,
+   "no_incident": 0,
+   "two_or_more": 0,
+   "misses": []
+  },
+  "H2": {
+   "description": "reset while the desk's answer is in flight",
+   "runs": 42,
+   "exactly_one_incident": 42,
+   "no_incident": 0,
+   "two_or_more": 0,
+   "misses": []
+  },
+  "H3": {
+   "description": "reset after delivery",
+   "runs": 42,
+   "exactly_one_incident": 42,
+   "no_incident": 0,
+   "two_or_more": 0,
+   "misses": []
+  },
+  "H4": {
+   "description": "desk unreachable for the first 4 s",
+   "runs": 42,
+   "exactly_one_incident": 42,
+   "no_incident": 0,
+   "two_or_more": 0,
+   "misses": []
+  },
+  "A-journal": {
+   "description": "journal removed, reset 10 ms after the trigger",
+   "runs": 42,
+   "exactly_one_incident": 0,
+   "no_incident": 42,
+   "two_or_more": 0,
+   "misses": [
+    9800,
+    9802,
+    9804,
+    9805,
+    9806,
+    9807,
+    10098,
+    10153,
+    10187,
+    10188,
+    10190,
+    10344,
+    10567,
+    10662,
+    10670,
+    10770,
+    10778,
+    10797,
+    10818,
+    10826,
+    10828,
+    10829,
+    10837,
+    10911,
+    10913,
+    10917,
+    10921,
+    10925,
+    10926,
+    10927,
+    10962,
+    10963,
+    10966,
+    10967,
+    10970,
+    10977,
+    10982,
+    10983,
+    10988,
+    10993,
+    10996,
+    10997
+   ]
+  }
+ },
+ "per_test": [
+  {
+   "test_no": 9800,
+   "trigger_ms": 14,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 9802,
+   "trigger_ms": 25,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 9804,
+   "trigger_ms": 25,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 9805,
+   "trigger_ms": 26,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 9806,
+   "trigger_ms": 26,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 9807,
+   "trigger_ms": 25,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10098,
+   "trigger_ms": 19,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10153,
+   "trigger_ms": 16,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10187,
+   "trigger_ms": 17,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10188,
+   "trigger_ms": 29,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10190,
+   "trigger_ms": 16,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10344,
+   "trigger_ms": 20,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10567,
+   "trigger_ms": 14,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10662,
+   "trigger_ms": 30,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10670,
+   "trigger_ms": 17,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10770,
+   "trigger_ms": 20,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10778,
+   "trigger_ms": 21,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10797,
+   "trigger_ms": 15,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10818,
+   "trigger_ms": 18,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10826,
+   "trigger_ms": 21,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10828,
+   "trigger_ms": 21,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10829,
+   "trigger_ms": 36,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10837,
+   "trigger_ms": 16,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10911,
+   "trigger_ms": 31,
+   "injury_band": "serious injury likely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10913,
+   "trigger_ms": 15,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10917,
+   "trigger_ms": 14,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10921,
+   "trigger_ms": 20,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10925,
+   "trigger_ms": 11,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10926,
+   "trigger_ms": 16,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10927,
+   "trigger_ms": 23,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10962,
+   "trigger_ms": 16,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10963,
+   "trigger_ms": 24,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10966,
+   "trigger_ms": 13,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10967,
+   "trigger_ms": 42,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10970,
+   "trigger_ms": 22,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10977,
+   "trigger_ms": 16,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10982,
+   "trigger_ms": 17,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10983,
+   "trigger_ms": 31,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10988,
+   "trigger_ms": 17,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10993,
+   "trigger_ms": 52,
+   "injury_band": "serious injury possible",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10996,
+   "trigger_ms": 26,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  },
+  {
+   "test_no": 10997,
+   "trigger_ms": 27,
+   "injury_band": "serious injury unlikely",
+   "outcomes": {
+    "H0": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H1": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H2": {
+     "incidents": 1,
+     "attempts": 2
+    },
+    "H3": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "H4": {
+     "incidents": 1,
+     "attempts": 1
+    },
+    "A-journal": {
+     "incidents": 0,
+     "attempts": 0
+    }
+   }
+  }
+ ]
+}

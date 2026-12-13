@@ -18,3 +18,4 @@ __pycache__/
 .vercel/
 data/nhtsa/raw/
 data/ciss/raw/
+data/noncrash/raw/
