@@ -314,8 +314,10 @@ int main(int argc, char **argv)
 
     bx_fsm_boot(&fsm, now_ms()); /* an unfinished call comes back first */
 
-    ham_entity_t *self = ham_attach_self("ecalld", 250000000ULL, 4, 8, 0);
-    if (self) {
+    ham_entity_t *self = ham_attach_self("ecalld", HAMHBEATMIN, 2, 3, 0) /* 3 s of silence */;
+    if (!self) {
+        printf("ecalld: FAULT watchdog attach: %s\n", strerror(errno));
+    } else {
         ham_condition_t *hung = ham_condition(self, CONDHBEATMISSEDHIGH, "hung", 0);
         if (hung) {
             ham_action_notify_signal(hung, "kill", ND_LOCAL_NODE, getpid(), SIGKILL, 0, 0, 0);

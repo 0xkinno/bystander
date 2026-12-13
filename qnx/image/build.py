@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import os
 import pathlib
+import shutil
 import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -66,7 +67,7 @@ def snippets(layout: str, journal: bool) -> dict[str, str]:
     system += [entry("bin/ham", target / "usr" / "sbin" / "ham"),
                entry("lib/libham.so.2", target / "usr" / "lib" / "libham.so.2")]
     system += [entry(f"etc/bystander/{e.split('] ')[1].split('=')[0]}",
-                     pathlib.Path(e.split("=", 3)[-1]), 444) for e in data]
+                     pathlib.Path(e.rsplit("=", 1)[-1]), 444) for e in data]
     start = [
         "/system/bin/ham",
         "/system/bin/modemd &",
@@ -89,13 +90,16 @@ def main() -> None:
     parser.add_argument("--journal", choices=("on", "off"), default="on")
     args = parser.parse_args()
 
+    # mkqnximage keeps an image it thinks is current, so every build starts from nothing.
+    shutil.rmtree(args.out / "output", ignore_errors=True)
     directory = args.out / "local" / "snippets"
     directory.mkdir(parents=True, exist_ok=True)
     for name, text in snippets(args.layout, args.journal == "on").items():
         (directory / name).write_text(text, encoding="utf-8", newline="\n")
 
     command = (f'call "{SDP / "qnxsdp-env.bat"}" >nul && mkqnximage --noprompt --force --type=qemu --arch=x86_64 '
-               '--graphics=no --hostname=bystander --cpu=4 --ram=2G --build')
+               '--graphics=no --hostname=bystander --cpu=4 --ram=2G '
+               + ("--proc='procnto-smp-instr -P 22' " if args.layout == "boot" else "") + "--build")
     done = subprocess.run(f'cmd /s /c "{command}"', cwd=args.out, capture_output=True, text=True, errors="replace")
     (args.out / "mkqnximage.log").write_text(done.stdout + done.stderr, encoding="utf-8")
     image = args.out / "output" / "ifs.bin"

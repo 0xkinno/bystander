@@ -32,6 +32,7 @@ class Desk(asyncio.DatagramProtocol):
         self.invites: dict[str, tuple[sip.Message, tuple]] = {}
         self.transport: asyncio.DatagramTransport | None = None
         self.accept_after = 0.0  # fault injection: ignore datagrams before this
+        self.mute = 0  # fault injection: take this many INVITEs without answering
 
     def log(self, event: str, **fields) -> None:
         record = {"t": round(time.time(), 3), "event": event, **fields}
@@ -92,6 +93,10 @@ class Desk(asyncio.DatagramProtocol):
         self.log("invite", incident=incident_id, new_incident=new, attempt=incident["attempts"],
                  cseq=message.headers.get("cseq"), msd=decoded,
                  msd_b64=base64.b64encode(part.body).decode())
+        if self.mute > 0:
+            self.mute -= 1
+            self.log("unanswered", incident=incident_id, reason="no reply (injected)")
+            return
         self.transport.sendto(sip.ok_with_ack(message, part.headers.get("content-id", "<>").strip("<>"),
                                               True, cid), addr)
 
@@ -162,9 +167,11 @@ async def _http(desk: Desk, reader, writer) -> None:
         writer.close()
 
 
-async def serve(out: pathlib.Path, port: int, http_port: int, host: str = "127.0.0.1") -> None:
+async def serve(out: pathlib.Path, port: int, http_port: int, host: str = "127.0.0.1",
+                mute: int = 0) -> None:
     loop = asyncio.get_running_loop()
     desk = Desk(out)
+    desk.mute = mute
     await loop.create_datagram_endpoint(lambda: desk, local_addr=(host, port))
     server = await asyncio.start_server(lambda r, w: _http(desk, r, w), "127.0.0.1", http_port)
     desk.log("listening", sip=f"{host}:{port}", http=f"127.0.0.1:{http_port}")
@@ -178,5 +185,6 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=pathlib.Path, default=pathlib.Path(".private/desk"))
     parser.add_argument("--port", type=int, default=5060)
     parser.add_argument("--http", type=int, default=8090)
+    parser.add_argument("--mute", type=int, default=0, help="INVITEs to receive without answering")
     args = parser.parse_args()
-    asyncio.run(serve(args.out, args.port, args.http))
+    asyncio.run(serve(args.out, args.port, args.http, mute=args.mute))

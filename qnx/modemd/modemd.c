@@ -107,7 +107,7 @@ int main(int argc, char **argv)
         return 1;
     }
     /* Watched by the High Availability Manager when it is running. */
-    if (ham_attach_self("modemd", 500000000ULL, 4, 8, 0) != NULL) {
+    if (ham_attach_self("modemd", HAMHBEATMIN, 2, 3, 0) != NULL) {
         rm_every(100, 58, beat);
     }
     if (drop_and_lock((uid_t)uid) != 0) {

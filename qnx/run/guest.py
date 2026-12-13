@@ -96,7 +96,8 @@ class Guest:
         tag = f"bx{self.count}done"
         since = len(self.console)
         # The tag is split so the shell's echo of the line does not look like the answer.
-        self.serial.sendall(f"{command}; echo {tag[:2]}''{tag[2:]}\r".encode())
+        joint = "" if command.rstrip().endswith("&") else ";"
+        self.serial.sendall(f"{command}{joint} echo {tag[:2]}''{tag[2:]}\r".encode())
         if not self.wait_for(tag, since, timeout):
             raise TimeoutError(f"no answer to {command!r}: {self.text(since)[-400:]}")
         out = self.text(since).replace("\r", "")
@@ -113,6 +114,9 @@ class Guest:
         if self.process and self.process.poll() is None:
             self.process.kill()
             self.process.wait(10)
+        for held in (self.serial, self.monitor, getattr(self, 'error', None)):
+            if held:
+                held.close()
 
 
 if __name__ == "__main__":
