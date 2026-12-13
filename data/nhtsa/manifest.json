@@ -1,0 +1,1449 @@
+{
+ "source": "NHTSA Vehicle Crash Test Database, https://www.nhtsa.gov/research-data",
+ "licence": "United States government data, public domain",
+ "selection_rule": "test numbers scanned from high to low; first tests per family with a vehicle-mounted accelerometer whose 150 ms delta-V lies in 8..120 km/h; tests whose X and Y files are byte-identical are left out",
+ "tests": [
+  {
+   "test_no": 9800,
+   "family": "offset",
+   "title": "RESEARCH AND DEVELOPMENT LEFT OBLIQUE OFFSET FRONTAL IMPACT",
+   "test_type": "RMDB INTO FRONT 15 DEGREE STATIONARY VEHICLE, OVERLAP=35 PERCENT",
+   "configuration": "IMPACTOR INTO IMPACTOR",
+   "impact_angle": "345",
+   "closing_speed_kmh": 59.79,
+   "test_date": "2016-05-27",
+   "vehicle_no": 1,
+   "make": "NHTSA",
+   "model": "RESEARCH MDB 2010B",
+   "model_year": 0,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 30.26,
+   "channels": {
+    "X": {
+     "curve_no": 13,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v00000/v09800/v09800/v09800tsv.013",
+     "source_sha256": "3f19cd24188ce05b6687865ceec26907dab35c40e9dfcea758b433fde82f2fd5"
+    },
+    "Y": {
+     "curve_no": 14,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v00000/v09800/v09800/v09800tsv.014",
+     "source_sha256": "134adede6ee2c8db10fff851febbc4222538d690089780f862c22d016a75bb20"
+    }
+   },
+   "file": "pulses/9800.bin",
+   "sha256": "96fbc77f656013c7ea240698b5691179665222809f44d5832c21243d9740da41"
+  },
+  {
+   "test_no": 9802,
+   "family": "offset",
+   "title": "90.1KPH, 15 DEGREE ANGLE, 35% OVERLAP",
+   "test_type": "RMDB INTO FRONT 15 DEGREE STATIONARY VEHICLE, OVERLAP=35 PERCENT",
+   "configuration": "IMPACTOR INTO VEHICLE",
+   "impact_angle": "345",
+   "closing_speed_kmh": 90.27,
+   "test_date": "2016-06-21",
+   "vehicle_no": 1,
+   "make": "NHTSA",
+   "model": "DEFORMABLE IMPACTOR",
+   "model_year": 0,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 42.03,
+   "channels": {
+    "X": {
+     "curve_no": 250,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v00000/v09800/v09802/v09802tsv.250",
+     "source_sha256": "8a10775a48aa4d4f4c53b65eaf71e9c5da22ecc65cf42c79743741e3e7d3f426"
+    },
+    "Y": {
+     "curve_no": 251,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v00000/v09800/v09802/v09802tsv.251",
+     "source_sha256": "171d3f32c53cd1bc6bd485a623de6586313b6d96a697a1f887f9f54ab580e206"
+    }
+   },
+   "file": "pulses/9802.bin",
+   "sha256": "b2bbed2829eefe1e3460a0220fdcafea4efae6575ea2496b3d7e4757400e0884"
+  },
+  {
+   "test_no": 9804,
+   "family": "offset",
+   "title": "RESEARCH AND DEVELOPMENT LEFT OBLIQUE OFFSET FRONTAL IMPACT",
+   "test_type": "RMDB INTO FRONT 15 DEGREE STATIONARY VEHICLE, OVERLAP=35 PERCENT",
+   "configuration": "IMPACTOR INTO VEHICLE",
+   "impact_angle": "345",
+   "closing_speed_kmh": 90.09,
+   "test_date": "2016-06-03",
+   "vehicle_no": 1,
+   "make": "NHTSA",
+   "model": "RESEARCH MDB 2010B",
+   "model_year": 0,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 38.29,
+   "channels": {
+    "X": {
+     "curve_no": 256,
+     "location": "NOT APPLICABLE",
+     "attachment": "FRAME CROSSMEMBER - REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v00000/v09800/v09804/v09804tsv.256",
+     "source_sha256": "e2b1609034adfb59ef427b824c85c2c295906d45438bd15f2046dab015f1218d"
+    },
+    "Y": {
+     "curve_no": 257,
+     "location": "NOT APPLICABLE",
+     "attachment": "FRAME CROSSMEMBER - REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v00000/v09800/v09804/v09804tsv.257",
+     "source_sha256": "4c129862a3af4ce124d21b95585567569c716fbe03aa29407dc8c44abbbe20ff"
+    }
+   },
+   "file": "pulses/9804.bin",
+   "sha256": "54f69e14a9a36e175695fa72dce85fafa430ed92281f0ee87a82137790eb260e"
+  },
+  {
+   "test_no": 9805,
+   "family": "offset",
+   "title": "RESEARCH AND DEVELOPMENT LEFT OBLIQUE OFFSET FRONTAL IMPACT",
+   "test_type": "RMDB INTO FRONT 15 DEGREE STATIONARY VEHICLE, OVERLAP=35 PERCENT",
+   "configuration": "IMPACTOR INTO VEHICLE",
+   "impact_angle": "345",
+   "closing_speed_kmh": 90.24,
+   "test_date": "2016-06-17",
+   "vehicle_no": 1,
+   "make": "NHTSA",
+   "model": "RESEARCH MDB 2010B",
+   "model_year": 0,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 33.71,
+   "channels": {
+    "X": {
+     "curve_no": 250,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v00000/v09800/v09805/v09805tsv.250",
+     "source_sha256": "23ebbdd88ae933c34312634db6a5a16c5a1c36ae55acceb1e49e7473d656a83e"
+    },
+    "Y": {
+     "curve_no": 251,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v00000/v09800/v09805/v09805tsv.251",
+     "source_sha256": "34065cbca585daac242787deddcd404d94b796b4f537cb6901fea228d30f8f2b"
+    }
+   },
+   "file": "pulses/9805.bin",
+   "sha256": "e7f91b0a2be11b64d3ed44e2489af7d6647a63c1fba0585a64427f53b32f05c8"
+  },
+  {
+   "test_no": 9806,
+   "family": "offset",
+   "title": "90.1KPH, 15 DEGREE ANGLE, 35% OVERLAP",
+   "test_type": "RMDB INTO FRONT 15 DEGREE STATIONARY VEHICLE, OVERLAP=35 PERCENT",
+   "configuration": "IMPACTOR INTO VEHICLE",
+   "impact_angle": "345",
+   "closing_speed_kmh": 90.19,
+   "test_date": "2016-06-24",
+   "vehicle_no": 1,
+   "make": "NHTSA",
+   "model": "DEFORMABLE IMPACTOR",
+   "model_year": 0,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 40.74,
+   "channels": {
+    "X": {
+     "curve_no": 250,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v00000/v09800/v09806/v09806tsv.250",
+     "source_sha256": "be6de142b2135432c7cfe030fce8d97900fdaae7c453f0c00e53c9369d8106e5"
+    },
+    "Y": {
+     "curve_no": 251,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v00000/v09800/v09806/v09806tsv.251",
+     "source_sha256": "4155268530338716c5f179d9b1ac25f5a831df9c4bb1ea2eb0edbf54c1ce320b"
+    }
+   },
+   "file": "pulses/9806.bin",
+   "sha256": "3afe9b264e4253cf71d05316167f59961b70d72c942b826cf8cd7a4579bf1184"
+  },
+  {
+   "test_no": 9807,
+   "family": "offset",
+   "title": "90.1KPH, 15 DEGREE ANGLE, 35% OVERLAP",
+   "test_type": "RMDB INTO FRONT 15 DEGREE STATIONARY VEHICLE, OVERLAP=35 PERCENT",
+   "configuration": "IMPACTOR INTO VEHICLE",
+   "impact_angle": "345",
+   "closing_speed_kmh": 90.23,
+   "test_date": "2016-06-28",
+   "vehicle_no": 1,
+   "make": "NHTSA",
+   "model": "DEFORMABLE IMPACTOR",
+   "model_year": 0,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 43.7,
+   "channels": {
+    "X": {
+     "curve_no": 250,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v00000/v09800/v09807/v09807tsv.250",
+     "source_sha256": "f14b407cd870c77f631edc179c099ede0ec231f47028ebca7cec3a503f8e0de8"
+    },
+    "Y": {
+     "curve_no": 257,
+     "location": "NOT APPLICABLE",
+     "attachment": "FRAME CROSSMEMBER - REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v00000/v09800/v09807/v09807tsv.257",
+     "source_sha256": "528934da84bc3c100b0da52e29491db23e783c7803293ee6dc3b4ee1a1fe1478"
+    }
+   },
+   "file": "pulses/9807.bin",
+   "sha256": "b75460494536ceea0a3bd519c8b7b2770b1852f6ec03107f01d255ff39446c8d"
+  },
+  {
+   "test_no": 10098,
+   "family": "side_barrier",
+   "title": "OPTIONAL NCAP SIDE - 2017 CHEVROLET CRUZE LS 4-DOOR SEDAN",
+   "test_type": "OPTIONAL NEW CAR ASSESSMENT TEST",
+   "configuration": "IMPACTOR INTO VEHICLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 62.04,
+   "test_date": "2017-07-07",
+   "vehicle_no": 1,
+   "make": "NHTSA",
+   "model": "DEFORMABLE IMPACTOR",
+   "model_year": 0,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 39.71,
+   "channels": {
+    "Y": {
+     "curve_no": 57,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10000/v10098/v10098tsv.057",
+     "source_sha256": "d5efda03587b5e9d2eb2a43942c75340c95f48a17b4443d5bcf9fd2542617bc8"
+    },
+    "X": {
+     "curve_no": 56,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10000/v10098/v10098tsv.056",
+     "source_sha256": "5fde4e0215e0ffd5de779d750478e819fc127f414d8fbc473f664254b599cbeb"
+    }
+   },
+   "file": "pulses/10098.bin",
+   "sha256": "558e1234370bcf819642f0d33ab5f11cb1aa6541dd954b23404e5b9ba6937ff8"
+  },
+  {
+   "test_no": 10153,
+   "family": "side_barrier",
+   "title": "NCAP SIDE - 2018 TOYOTA C-HR XLE 5-DOOR HATCHBACK",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "IMPACTOR INTO VEHICLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 61.21,
+   "test_date": "2017-10-20",
+   "vehicle_no": 1,
+   "make": "NHTSA",
+   "model": "DEFORMABLE IMPACTOR",
+   "model_year": 0,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 33.46,
+   "channels": {
+    "Y": {
+     "curve_no": 57,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10100/v10153/v10153tsv.057",
+     "source_sha256": "bd84ebeaf6cc61a95e26c173d16fa57c76deb5e351a3453f41f2c459f864aeb6"
+    },
+    "X": {
+     "curve_no": 56,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10100/v10153/v10153tsv.056",
+     "source_sha256": "a7770573e52b075b928f57b6f420e2a6d1815cd97d342d9559524efeea218641"
+    }
+   },
+   "file": "pulses/10153.bin",
+   "sha256": "a293eac3cac72a875ad827e03985cfd20851353a17ef8f6371456ac97759faf6"
+  },
+  {
+   "test_no": 10187,
+   "family": "side_barrier",
+   "title": "MOVING BARRIER INTO LEFT SIDE OF 2018 VOLKSWAGEN TIGUAN SUV",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "IMPACTOR INTO VEHICLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 61.77,
+   "test_date": "2017-12-14",
+   "vehicle_no": 1,
+   "make": "NHTSA",
+   "model": "DEFORMABLE IMPACTOR",
+   "model_year": 0,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 39.1,
+   "channels": {
+    "Y": {
+     "curve_no": 57,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10100/v10187/v10187tsv.057",
+     "source_sha256": "dd185c59994870de8291017961ba8f342d3d395d17eb8303099e323a7d1f13b2"
+    },
+    "X": {
+     "curve_no": 56,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10100/v10187/v10187tsv.056",
+     "source_sha256": "19a044694babb4a414c89e4be4a94175b91c7c5cc6273f634b65ef1b872ad45e"
+    }
+   },
+   "file": "pulses/10187.bin",
+   "sha256": "6f61d32c8fceff8c034cbf9c81c47adce30163a68fc3b8dc156267262af6ad63"
+  },
+  {
+   "test_no": 10188,
+   "family": "offset",
+   "title": "75 DEGREE OBLIQUE RIGID POLE SIDE NCAP IMPACT",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO POLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 32.14,
+   "test_date": "2017-12-15",
+   "vehicle_no": 1,
+   "make": "VOLKSWAGEN",
+   "model": "TIGUAN",
+   "model_year": 2018,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 37.88,
+   "channels": {
+    "X": {
+     "curve_no": 17,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10100/v10188/v10188tsv.017",
+     "source_sha256": "a018d96d9b33eee5bc65a1cce2058722d94451826ab0ecd938db0df10f42dbb6"
+    },
+    "Y": {
+     "curve_no": 18,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10100/v10188/v10188tsv.018",
+     "source_sha256": "66b85f734e71fc93157fe133d329a7e9a8d75669dca34019dd4b64e923b3f8fc"
+    }
+   },
+   "file": "pulses/10188.bin",
+   "sha256": "b19cea32add5dff870ed8ae3c295761b6cf41b7d32e14cbfc376e275b1ab9347"
+  },
+  {
+   "test_no": 10190,
+   "family": "side_barrier",
+   "title": "NCAP SIDE IMPACT - 2018 MERCEDES-BENZ GLC 300 5-DOOR MPV",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "IMPACTOR INTO VEHICLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 61.54,
+   "test_date": "2017-12-13",
+   "vehicle_no": 1,
+   "make": "NHTSA",
+   "model": "DEFORMABLE IMPACTOR",
+   "model_year": 0,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 36.79,
+   "channels": {
+    "Y": {
+     "curve_no": 57,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10100/v10190/v10190tsv.057",
+     "source_sha256": "17c5637824abc829d5ee5db2bb92b4d0c4df2167cc3cd90cca7a5b2ffb2132a3"
+    },
+    "X": {
+     "curve_no": 56,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10100/v10190/v10190tsv.056",
+     "source_sha256": "6fc518b693bad18a6718fba5320215ccf331edc27629ee09f4a0310fb88bd1ca"
+    }
+   },
+   "file": "pulses/10190.bin",
+   "sha256": "601998672caeb34d9d4c459e6e72dcb944d4ffcf946337d1f096898de9f8ade8"
+  },
+  {
+   "test_no": 10344,
+   "family": "side_barrier",
+   "title": "NEW CAR ASSESSMENT PROGRAM SIDE IMPACT TEST",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "IMPACTOR INTO VEHICLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 62.11,
+   "test_date": "2018-05-18",
+   "vehicle_no": 1,
+   "make": "NHTSA",
+   "model": "DEFORMABLE IMPACTOR",
+   "model_year": 0,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 43.9,
+   "channels": {
+    "Y": {
+     "curve_no": 57,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10300/v10344/v10344tsv.057",
+     "source_sha256": "de6e4f82951830d5ec197c774a6e1fd5eee402988dcb6d9e3ee4d1f29c87d2fb"
+    },
+    "X": {
+     "curve_no": 56,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10300/v10344/v10344tsv.056",
+     "source_sha256": "dda6ac6c3f086c37dedf83b3251fa9b9ba384658a1c6480831add7edd338ebe8"
+    }
+   },
+   "file": "pulses/10344.bin",
+   "sha256": "0b1bf5f1312387e563ba07165bba516e42adaaa933a34c35fe3b7dfe1791f3bb"
+  },
+  {
+   "test_no": 10567,
+   "family": "side_barrier",
+   "title": "NCAP SIDE - 2019 DODGE DURANGO SXT 5-DOOR SUV",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "IMPACTOR INTO VEHICLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 62.23,
+   "test_date": "2018-11-02",
+   "vehicle_no": 1,
+   "make": "NHTSA",
+   "model": "DEFORMABLE IMPACTOR",
+   "model_year": 0,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 41.89,
+   "channels": {
+    "Y": {
+     "curve_no": 57,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10500/v10567/v10567tsv.057",
+     "source_sha256": "39f13c2204368b9d43ac403441db965165852807db70eb4358d3c7c1d1901164"
+    },
+    "X": {
+     "curve_no": 56,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10500/v10567/v10567tsv.056",
+     "source_sha256": "37c3d1265e889e9e1da7b59ebffc240678bf6929941a8f21a46ec4974538af5f"
+    }
+   },
+   "file": "pulses/10567.bin",
+   "sha256": "567135565bbb513e6ada44953b95c269eb2a865e0b686ceb6dc48eb97f9e94e1"
+  },
+  {
+   "test_no": 10662,
+   "family": "side_pole",
+   "title": "NEW CAR ASSESSMENT PROGRAM SIDE POLE BARRIER IMPACT TEST",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO POLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 32.26,
+   "test_date": "2019-01-31",
+   "vehicle_no": 1,
+   "make": "VOLKSWAGEN",
+   "model": "JETTA",
+   "model_year": 2019,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 37.99,
+   "channels": {
+    "Y": {
+     "curve_no": 18,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10600/v10662/v10662tsv.018",
+     "source_sha256": "5a903332475f8e3ae2d331d987c4df4402f98568b22c3807bf03bb57e779af61"
+    },
+    "X": {
+     "curve_no": 17,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10600/v10662/v10662tsv.017",
+     "source_sha256": "bc8bdf497851aba00d47dc99874bf8add2f35bcda519f7d1c1fe21b68b065946"
+    }
+   },
+   "file": "pulses/10662.bin",
+   "sha256": "53ad813c3e5de959dcbfd047bff87355c546fc831118d0aea83ead98b43ca3c5"
+  },
+  {
+   "test_no": 10670,
+   "family": "side_barrier",
+   "title": "NEW CAR ASSESSMENT PROGRAM SIDE IMPACT TEST",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "IMPACTOR INTO VEHICLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 61.86,
+   "test_date": "2019-02-01",
+   "vehicle_no": 1,
+   "make": "NHTSA",
+   "model": "DEFORMABLE IMPACTOR",
+   "model_year": 0,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 35.97,
+   "channels": {
+    "Y": {
+     "curve_no": 57,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10600/v10670/v10670tsv.057",
+     "source_sha256": "581f750a3aa8ffade5dcf4262d795ed3fe8acb2fcce07e26df50c7698e344130"
+    },
+    "X": {
+     "curve_no": 56,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10600/v10670/v10670tsv.056",
+     "source_sha256": "4c8b698579049de19e70681cd12d3c5eab3c7373fdf6bb9fcf1487102ccc474e"
+    }
+   },
+   "file": "pulses/10670.bin",
+   "sha256": "1e1e29beebd6db88cc60a156725cc8e269087819bf449334c126b086a4c79020"
+  },
+  {
+   "test_no": 10770,
+   "family": "frontal",
+   "title": "OPTIONAL NCAP - 2019 NISSAN ALTIMA S AWD 4-DOOR SEDAN",
+   "test_type": "OPTIONAL NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO BARRIER",
+   "impact_angle": "0",
+   "closing_speed_kmh": 56.62,
+   "test_date": "2019-05-30",
+   "vehicle_no": 1,
+   "make": "NISSAN",
+   "model": "ALTIMA",
+   "model_year": 2019,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 65.62,
+   "channels": {
+    "X": {
+     "curve_no": 93,
+     "location": "NOT APPLICABLE",
+     "attachment": "FLOORPAN - LEFT REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10700/v10770/v10770tsv.093",
+     "source_sha256": "d33b2f9673090a3c6d25cd26cd6dfac72b3905e62413b5a420e73443eccd93af"
+    }
+   },
+   "file": "pulses/10770.bin",
+   "sha256": "8b52d519da6fd4abf296dd39353661a9960cc889339e4aaa0d108eb52afa5ac7"
+  },
+  {
+   "test_no": 10778,
+   "family": "frontal",
+   "title": "NCAP - 2019 DODGE DURANGO SXT AWD 5-DOOR SUV",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO BARRIER",
+   "impact_angle": "0",
+   "closing_speed_kmh": 56.3,
+   "test_date": "2019-06-07",
+   "vehicle_no": 1,
+   "make": "DODGE",
+   "model": "DURANGO",
+   "model_year": 2019,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 65.56,
+   "channels": {
+    "X": {
+     "curve_no": 93,
+     "location": "NOT APPLICABLE",
+     "attachment": "FLOORPAN - LEFT REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10700/v10778/v10778tsv.093",
+     "source_sha256": "6bd7fcc854e4124e07f1a1e572042d934afcb4c39821960bfd570cad27c067cb"
+    }
+   },
+   "file": "pulses/10778.bin",
+   "sha256": "f857415a14c3f421812f44595dabdd578d2587757508f52831897519e4a09bb1"
+  },
+  {
+   "test_no": 10797,
+   "family": "frontal",
+   "title": "NCAP - 2019 FORD F-250 4X4 SUPERCAB XL TRUCK",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO BARRIER",
+   "impact_angle": "0",
+   "closing_speed_kmh": 56.33,
+   "test_date": "2019-07-31",
+   "vehicle_no": 1,
+   "make": "FORD",
+   "model": "F250 SUPERCAB",
+   "model_year": 2019,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 65.43,
+   "channels": {
+    "X": {
+     "curve_no": 93,
+     "location": "NOT APPLICABLE",
+     "attachment": "FLOORPAN - LEFT REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10700/v10797/v10797tsv.093",
+     "source_sha256": "0786ea3382d708cbac205c00d31fa67e442a0527fb347592e70729dbff845bea"
+    }
+   },
+   "file": "pulses/10797.bin",
+   "sha256": "30f257923ac34c520a85d982167e4fad061ea2f47537a664b89327726bb4ea3f"
+  },
+  {
+   "test_no": 10818,
+   "family": "side_barrier",
+   "title": "MOVING BARRIER INTO LEFT SIDE OF 2019 FORD RANGER SUPERCREW",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "IMPACTOR INTO VEHICLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 61.95,
+   "test_date": "2019-09-06",
+   "vehicle_no": 1,
+   "make": "NHTSA",
+   "model": "DEFORMABLE IMPACTOR",
+   "model_year": 0,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 39.94,
+   "channels": {
+    "Y": {
+     "curve_no": 57,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10800/v10818/v10818tsv.057",
+     "source_sha256": "face66597eee4405ee5c8ff515c37ea4f822cfd068e5b83f970a219a2a742606"
+    },
+    "X": {
+     "curve_no": 56,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10800/v10818/v10818tsv.056",
+     "source_sha256": "b131bc4c60d12d8a151257df52db11e4aa04f2e5bd060099c5deff9cdb47507b"
+    }
+   },
+   "file": "pulses/10818.bin",
+   "sha256": "f56dd01f894155dd6cd783d0b41e11317dd8518b832b44f381b6936c15a970c3"
+  },
+  {
+   "test_no": 10826,
+   "family": "frontal",
+   "title": "OPTIONAL NCAP - 2019 AUDI E-TRON 5-DOOR SUV",
+   "test_type": "OPTIONAL NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO BARRIER",
+   "impact_angle": "0",
+   "closing_speed_kmh": 56.84,
+   "test_date": "2019-10-16",
+   "vehicle_no": 1,
+   "make": "AUDI",
+   "model": "e-tron",
+   "model_year": 2019,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 69.35,
+   "channels": {
+    "X": {
+     "curve_no": 93,
+     "location": "NOT APPLICABLE",
+     "attachment": "FLOORPAN - LEFT REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10800/v10826/v10826tsv.093",
+     "source_sha256": "ab9eeddc4038061bfc7451921e5551852474bd4b88c9588eabd11b7971b071d8"
+    }
+   },
+   "file": "pulses/10826.bin",
+   "sha256": "19f1e5e2a2f32d6c2ce00e0fb7889cf242ee0b8a1eda4dd6073134b7f69cabdb"
+  },
+  {
+   "test_no": 10828,
+   "family": "side_pole",
+   "title": "OPTIONAL NCAP SIDE POLE - 2019 E-TRON QUATTRO UV - 5-DOOR SUV",
+   "test_type": "OPTIONAL NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO POLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 32.49,
+   "test_date": "2019-10-18",
+   "vehicle_no": 1,
+   "make": "AUDI",
+   "model": "e-tron",
+   "model_year": 2019,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 40.27,
+   "channels": {
+    "Y": {
+     "curve_no": 18,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10800/v10828/v10828tsv.018",
+     "source_sha256": "1e732169d0b967eac5a26837631912c0d5e79e311ca8ec767216cec688112bfc"
+    },
+    "X": {
+     "curve_no": 17,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10800/v10828/v10828tsv.017",
+     "source_sha256": "966faa6e4fb9ed1b1c792bc62de9d1d6d4e2e0e182d3f2676617a27720ed7534"
+    }
+   },
+   "file": "pulses/10828.bin",
+   "sha256": "dbf671414272a73a8771d05c52492f7a21a928567dfb331d94aefd7cd8de3c1f"
+  },
+  {
+   "test_no": 10829,
+   "family": "offset",
+   "title": "75 DEGREE OBLIQUE RIGID POLE SIDE NCAP IMPACT",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO POLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 32.38,
+   "test_date": "2019-10-22",
+   "vehicle_no": 1,
+   "make": "CHEVROLET",
+   "model": "MALIBU",
+   "model_year": 2019,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 34.27,
+   "channels": {
+    "X": {
+     "curve_no": 17,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10800/v10829/v10829tsv.017",
+     "source_sha256": "0f07a869243132b70e949796c9aa16239037b851aff12a0a604445c62c5dd5d5"
+    },
+    "Y": {
+     "curve_no": 18,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10800/v10829/v10829tsv.018",
+     "source_sha256": "246a864d8c41130b25f5fad5d26df8e4382d60977ce917fadc88e80c9754d061"
+    }
+   },
+   "file": "pulses/10829.bin",
+   "sha256": "8c91527442077b85f7969807231147ed83c13569376b87c0f5408e7e16ff9b6f"
+  },
+  {
+   "test_no": 10837,
+   "family": "frontal",
+   "title": "NCAP - 2020 KIA TELLURIDE LX AWD 5-DOOR SUV",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO BARRIER",
+   "impact_angle": "0",
+   "closing_speed_kmh": 56.1,
+   "test_date": "2019-11-07",
+   "vehicle_no": 1,
+   "make": "KIA",
+   "model": "TELLURIDE",
+   "model_year": 2020,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 65.8,
+   "channels": {
+    "X": {
+     "curve_no": 93,
+     "location": "NOT APPLICABLE",
+     "attachment": "FLOORPAN - LEFT REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10800/v10837/v10837tsv.093",
+     "source_sha256": "0c413022a7e94687c2d7fa7426860906bc68515edc5726c78ab2a9e0b95bf051"
+    }
+   },
+   "file": "pulses/10837.bin",
+   "sha256": "ed99b181e656b96cb3c1638dbe7011b0c42fbc76002f3c96eb8a4e6abbdfbf38"
+  },
+  {
+   "test_no": 10911,
+   "family": "side_pole",
+   "title": "NCAP SIDE IMPACT POLE BARRIER- 2020 SUBARU OUTBACK 5-DOOR MPV",
+   "test_type": "OPTIONAL NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO POLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 32.54,
+   "test_date": "2019-11-12",
+   "vehicle_no": 1,
+   "make": "SUBARU",
+   "model": "OUTBACK",
+   "model_year": 2020,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 100.91,
+   "channels": {
+    "Y": {
+     "curve_no": 18,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10911/v10911tsv.018",
+     "source_sha256": "b6a8d054f17c8bfba8193737609877393e2146efefb21922b2d679005ee22cfe"
+    },
+    "X": {
+     "curve_no": 17,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10911/v10911tsv.017",
+     "source_sha256": "8e854311656b15503225cab0f9cbfcbbae5090b383bc339cff51da20b0e39e7a"
+    }
+   },
+   "file": "pulses/10911.bin",
+   "sha256": "16dd39efa0c7dfdab1a5a6c57343716f2b071b841ae1b1c7fd09771f0fa9eca5"
+  },
+  {
+   "test_no": 10913,
+   "family": "side_barrier",
+   "title": "NCAP SIDE IMPACT - 2020 SUBARU OUTBACK 5-DOOR MPV",
+   "test_type": "OPTIONAL NEW CAR ASSESSMENT TEST",
+   "configuration": "IMPACTOR INTO VEHICLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 62.07,
+   "test_date": "2019-11-14",
+   "vehicle_no": 1,
+   "make": "NHTSA",
+   "model": "DEFORMABLE IMPACTOR",
+   "model_year": 0,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 61.6,
+   "channels": {
+    "Y": {
+     "curve_no": 57,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10913/v10913tsv.057",
+     "source_sha256": "4b7657e8849b928bb920a123e37e6754665196c348486e6c68a1f38c4b00ade4"
+    },
+    "X": {
+     "curve_no": 56,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10913/v10913tsv.056",
+     "source_sha256": "46f22d2b3c198231e47fccf1f9b49e4204796f981b7dbbc60a16518d2109acc7"
+    }
+   },
+   "file": "pulses/10913.bin",
+   "sha256": "8eff6a2e805c654216c933ba9e297a84fa041c186c047f08a499e020f5919165"
+  },
+  {
+   "test_no": 10917,
+   "family": "frontal",
+   "title": "OPTIONAL NCAP - 2020 VOLVO XC40 T5 AWD MOMENTUM 5-DOOR SUV",
+   "test_type": "OPTIONAL NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO BARRIER",
+   "impact_angle": "0",
+   "closing_speed_kmh": 56.88,
+   "test_date": "2019-11-22",
+   "vehicle_no": 1,
+   "make": "VOLVO",
+   "model": "XC40 T4",
+   "model_year": 2020,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 66.22,
+   "channels": {
+    "X": {
+     "curve_no": 93,
+     "location": "NOT APPLICABLE",
+     "attachment": "FLOORPAN - LEFT REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10917/v10917tsv.093",
+     "source_sha256": "671ecbeeaa8c21a849b0b0c0b606264b3d98c3649dcef2dc23fcae88cfff0fc7"
+    }
+   },
+   "file": "pulses/10917.bin",
+   "sha256": "e3fa4658ecf55dbd0827e3be7783b7880b4f8b1d1c06db1baf895b19e2a23ab7"
+  },
+  {
+   "test_no": 10921,
+   "family": "frontal",
+   "title": "35 MPH NCAP FRONTAL - 2020 NISSAN VERSA 4-DOOR SEDAN",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO BARRIER",
+   "impact_angle": "0",
+   "closing_speed_kmh": 55.83,
+   "test_date": "2019-12-03",
+   "vehicle_no": 1,
+   "make": "NISSAN",
+   "model": "VERSA",
+   "model_year": 2020,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 65.6,
+   "channels": {
+    "X": {
+     "curve_no": 93,
+     "location": "NOT APPLICABLE",
+     "attachment": "SILL - LEFT REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10921/v10921tsv.093",
+     "source_sha256": "6ee29300738fe629b16097b981951503f662a94c7d375be10aecb0ebb33c54f4"
+    }
+   },
+   "file": "pulses/10921.bin",
+   "sha256": "db9fad8ecf8826763d37eb3052ae83f5781a918f9abd318adacc7b7933857e0d"
+  },
+  {
+   "test_no": 10925,
+   "family": "frontal",
+   "title": "NCAP - 2019 AUDI Q3 5-DOOR SUV",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO BARRIER",
+   "impact_angle": "0",
+   "closing_speed_kmh": 56.43,
+   "test_date": "2019-12-05",
+   "vehicle_no": 1,
+   "make": "AUDI",
+   "model": "Q3",
+   "model_year": 2019,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 64.87,
+   "channels": {
+    "X": {
+     "curve_no": 93,
+     "location": "NOT APPLICABLE",
+     "attachment": "FLOORPAN - LEFT REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10925/v10925tsv.093",
+     "source_sha256": "3029f4b91bccd7a0b0831f526c910a864b5c736f2342e34067475805fe2aca7e"
+    }
+   },
+   "file": "pulses/10925.bin",
+   "sha256": "7f246e242100faeebc680f734bb4b88e00eabd4b2c330151f038c40b54a839d0"
+  },
+  {
+   "test_no": 10926,
+   "family": "side_barrier",
+   "title": "NCAP SIDE IMPACT - 2020 NISSAN VERSA 4-DOOR SEDAN",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "IMPACTOR INTO VEHICLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 61.91,
+   "test_date": "2019-12-05",
+   "vehicle_no": 1,
+   "make": "NHTSA",
+   "model": "DEFORMABLE IMPACTOR",
+   "model_year": 0,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 40.07,
+   "channels": {
+    "Y": {
+     "curve_no": 57,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10926/v10926tsv.057",
+     "source_sha256": "b0c9f47de0b5aea74c63a62805b46f0573c35b63dadb0cfc7edfcc4aeef8c7f2"
+    },
+    "X": {
+     "curve_no": 56,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10926/v10926tsv.056",
+     "source_sha256": "4e6cc2f27a961c03f66ff136bfd8d4b99ff97e0fe22342418237adb7bfe1bc3b"
+    }
+   },
+   "file": "pulses/10926.bin",
+   "sha256": "97e696e04507f6ef808cac9ce9315dc5a8ddb5abed7ffb193c65555cffd82cd1"
+  },
+  {
+   "test_no": 10927,
+   "family": "side_pole",
+   "title": "NCAP SIDE IMPACT POLE BARRIER- 2020 NISSAN VERSA 4-DOOR SEDAN",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO POLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 32.11,
+   "test_date": "2019-12-06",
+   "vehicle_no": 1,
+   "make": "NISSAN",
+   "model": "VERSA",
+   "model_year": 2020,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 38.11,
+   "channels": {
+    "Y": {
+     "curve_no": 18,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10927/v10927tsv.018",
+     "source_sha256": "9929fc2e46ca347c4b8f114f1bd2a8c170023f29987584c0478f11fa68deec02"
+    },
+    "X": {
+     "curve_no": 17,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10927/v10927tsv.017",
+     "source_sha256": "93836da0c7a80018b5ac56fe8e0add80a52bf6e7c224bd209c40342a4ac1e8cd"
+    }
+   },
+   "file": "pulses/10927.bin",
+   "sha256": "eab115bf14ea5e88829b4bc7c7fae45fc6bf790c05254edf878d7c96add13427"
+  },
+  {
+   "test_no": 10962,
+   "family": "frontal",
+   "title": "35 MPH NCAP FRONTAL - 2020 SUBARU OUTBACK 5-DOOR MPV",
+   "test_type": "OPTIONAL NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO BARRIER",
+   "impact_angle": "0",
+   "closing_speed_kmh": 56.43,
+   "test_date": "2019-12-12",
+   "vehicle_no": 1,
+   "make": "SUBARU",
+   "model": "OUTBACK",
+   "model_year": 2020,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 65.92,
+   "channels": {
+    "X": {
+     "curve_no": 93,
+     "location": "NOT APPLICABLE",
+     "attachment": "SILL - LEFT REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10962/v10962tsv.093",
+     "source_sha256": "ee35360efa893b5b865286969ca73285e0396d0fc69c7adae997b14f0ccc90f8"
+    }
+   },
+   "file": "pulses/10962.bin",
+   "sha256": "dad95f12f2cf2396c2f85079f93a3e5f3f20c9d525e4790b17e9d691a3b0a978"
+  },
+  {
+   "test_no": 10963,
+   "family": "frontal",
+   "title": "NCAP - 2020 NISSAN MAXIMA S 4-DOOR SEDAN",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO BARRIER",
+   "impact_angle": "0",
+   "closing_speed_kmh": 56.25,
+   "test_date": "2019-12-12",
+   "vehicle_no": 1,
+   "make": "NISSAN",
+   "model": "MAXIMA",
+   "model_year": 2020,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 66.28,
+   "channels": {
+    "X": {
+     "curve_no": 93,
+     "location": "NOT APPLICABLE",
+     "attachment": "FLOORPAN - LEFT REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10963/v10963tsv.093",
+     "source_sha256": "97c39decb6c80b7b4c6f274ae6b187a9a389a4b11702abb6e91ff7c1e4a20c10"
+    }
+   },
+   "file": "pulses/10963.bin",
+   "sha256": "3de6a2783e09c69a7e073d4f0e0af0f90930a522ad09a6a981867ba0afe09bd7"
+  },
+  {
+   "test_no": 10966,
+   "family": "frontal",
+   "title": "NCAP - 2020 HYUNDAI ACCENT SE 4-DOOR SEDAN",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO BARRIER",
+   "impact_angle": "0",
+   "closing_speed_kmh": 56.21,
+   "test_date": "2020-01-06",
+   "vehicle_no": 1,
+   "make": "HYUNDAI",
+   "model": "ACCENT",
+   "model_year": 2020,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 62.29,
+   "channels": {
+    "X": {
+     "curve_no": 93,
+     "location": "NOT APPLICABLE",
+     "attachment": "FLOORPAN - LEFT REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10966/v10966tsv.093",
+     "source_sha256": "66d57188f15af7f95f41c91be9f9af2554db1672c636d7427a25e73eeb2deb3a"
+    }
+   },
+   "file": "pulses/10966.bin",
+   "sha256": "dbb31a0e7cdef61d2183a9c6cd254512006437e3de89e38c125deaf681705c24"
+  },
+  {
+   "test_no": 10967,
+   "family": "side_pole",
+   "title": "NEW CAR ASSESSMENT PROGRAM SIDE POLE BARRIER IMPACT TEST",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO POLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 32.36,
+   "test_date": "2020-01-07",
+   "vehicle_no": 1,
+   "make": "FORD",
+   "model": "ESCAPE HYBRID",
+   "model_year": 2020,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 18.06,
+   "channels": {
+    "Y": {
+     "curve_no": 18,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10967/v10967tsv.018",
+     "source_sha256": "dda781588f3a13bcd4bd5b968768ad58d8092e8ba30f415f52a0841e44220bef"
+    },
+    "X": {
+     "curve_no": 17,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10967/v10967tsv.017",
+     "source_sha256": "c2827304cf36595639b70a21807d6a4904d782e97ffe343ff497c8a132327b30"
+    }
+   },
+   "file": "pulses/10967.bin",
+   "sha256": "b3a8cbbbcfc58343d53882fb90d526ddafc5583f27b8b1c08237cc9aa18a992b"
+  },
+  {
+   "test_no": 10970,
+   "family": "frontal",
+   "title": "35 MPH NCAP FRONTAL - 2020 MAZDA3 4-DOOR SEDAN",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO BARRIER",
+   "impact_angle": "0",
+   "closing_speed_kmh": 55.51,
+   "test_date": "2020-01-08",
+   "vehicle_no": 1,
+   "make": "MAZDA",
+   "model": "MAZDA3",
+   "model_year": 2020,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 62.83,
+   "channels": {
+    "X": {
+     "curve_no": 93,
+     "location": "NOT APPLICABLE",
+     "attachment": "SILL - LEFT REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10970/v10970tsv.093",
+     "source_sha256": "b9b2fe06f2b260a75d00220e863da8b79074ad28bfa45098839149d65d8ea8f2"
+    }
+   },
+   "file": "pulses/10970.bin",
+   "sha256": "9e06376cb5aa53a56c6f4006f689801a65feaef9e61ed49907f452db38213569"
+  },
+  {
+   "test_no": 10977,
+   "family": "frontal",
+   "title": "35 MPH NCAP FRONTAL - 2020 VOLVO XC60 T5 AWD 5-DOOR MPV",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO BARRIER",
+   "impact_angle": "0",
+   "closing_speed_kmh": 56.71,
+   "test_date": "2020-01-21",
+   "vehicle_no": 1,
+   "make": "VOLVO",
+   "model": "XC60",
+   "model_year": 2020,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 47.03,
+   "channels": {
+    "X": {
+     "curve_no": 93,
+     "location": "NOT APPLICABLE",
+     "attachment": "SILL - LEFT REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10977/v10977tsv.093",
+     "source_sha256": "01afa579c60fe4a5a35057d9c99508658774ad06553e55f8630a5e9f2217212b"
+    }
+   },
+   "file": "pulses/10977.bin",
+   "sha256": "44e0b754cfbaa3193e6fb9429464892d9cece1c7fc87c0e13ae50d5bfbc561b3"
+  },
+  {
+   "test_no": 10982,
+   "family": "frontal",
+   "title": "OPTIONAL NCAP - 2019 AUDI A6 QUATTRO 4-DOOR SEDAN",
+   "test_type": "OPTIONAL NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO BARRIER",
+   "impact_angle": "0",
+   "closing_speed_kmh": 56.85,
+   "test_date": "2020-01-29",
+   "vehicle_no": 1,
+   "make": "AUDI",
+   "model": "A6",
+   "model_year": 2019,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 63.95,
+   "channels": {
+    "X": {
+     "curve_no": 93,
+     "location": "NOT APPLICABLE",
+     "attachment": "FLOORPAN - LEFT REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10982/v10982tsv.093",
+     "source_sha256": "65b0360ba88b54814b8be5b0f4ebfe13b6952eaf90ac64cfa8dbe799b6fe39ab"
+    }
+   },
+   "file": "pulses/10982.bin",
+   "sha256": "f35a7c516754863d8648660d2c371d913e1e6914d51d21dc4ef85ad4c962b28e"
+  },
+  {
+   "test_no": 10983,
+   "family": "side_pole",
+   "title": "OPTIONAL NCAP SIDE POLE - 2019 AUDI A6 QUATTRO 4-DOOR SEDAN",
+   "test_type": "OPTIONAL NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO POLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 32.46,
+   "test_date": "2020-01-30",
+   "vehicle_no": 1,
+   "make": "AUDI",
+   "model": "A6",
+   "model_year": 2019,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 39.66,
+   "channels": {
+    "Y": {
+     "curve_no": 18,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10983/v10983tsv.018",
+     "source_sha256": "9c8f9a664399679a9575b3474daac9b4d36d360b34aabed656ab5ec121131ae1"
+    },
+    "X": {
+     "curve_no": 17,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10983/v10983tsv.017",
+     "source_sha256": "38d5a4a8f0ae7948c636abbe89640b2913588419d6150821c2db90ad1ca3bfd5"
+    }
+   },
+   "file": "pulses/10983.bin",
+   "sha256": "ed323aa317d3440e87523db5e21a9121efde69de5c81a71779ac4b8af85fa92d"
+  },
+  {
+   "test_no": 10988,
+   "family": "frontal",
+   "title": "NCAP - 2020 GMC ACADIA AWD SLE 5-DOOR SUV",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO BARRIER",
+   "impact_angle": "0",
+   "closing_speed_kmh": 56.34,
+   "test_date": "2020-02-19",
+   "vehicle_no": 1,
+   "make": "GMC",
+   "model": "ACADIA",
+   "model_year": 2020,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 66.16,
+   "channels": {
+    "X": {
+     "curve_no": 93,
+     "location": "NOT APPLICABLE",
+     "attachment": "FLOORPAN - LEFT REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10988/v10988tsv.093",
+     "source_sha256": "d55e3d0d7cd73b9677d4f121508fb5ef0b492257adb426e772542bb9aefcd49b"
+    }
+   },
+   "file": "pulses/10988.bin",
+   "sha256": "2cf830aa7a2d720db70fa5d2049f50cd4215304e99e7e5efc224428ea4c8717d"
+  },
+  {
+   "test_no": 10993,
+   "family": "frontal",
+   "title": "35 MPH NCAP FRONTAL - 2020 HYUNDAI PALISADE AWD 5-DOOR MPV",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO BARRIER",
+   "impact_angle": "0",
+   "closing_speed_kmh": 56.37,
+   "test_date": "2020-02-21",
+   "vehicle_no": 1,
+   "make": "HYUNDAI",
+   "model": "PALISADE",
+   "model_year": 2020,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 74.74,
+   "channels": {
+    "X": {
+     "curve_no": 93,
+     "location": "NOT APPLICABLE",
+     "attachment": "SILL - LEFT REAR",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10993/v10993tsv.093",
+     "source_sha256": "cdc939a6d51eacc91b13eead3910c41755426320b9b4c9195114fd2122cb9f94"
+    }
+   },
+   "file": "pulses/10993.bin",
+   "sha256": "218c64c322128bb5ce5ab3e287505c1a5e6caea4b9d1d52e21f0173cf2108707"
+  },
+  {
+   "test_no": 10996,
+   "family": "side_pole",
+   "title": "NCAP SIDE IMPACT POLE BARRIER- 2020 NISSAN KICKS 5-DOOR HATCHBACK",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO POLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 31.49,
+   "test_date": "2020-02-28",
+   "vehicle_no": 1,
+   "make": "NISSAN",
+   "model": "KICKS",
+   "model_year": 2020,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 35.04,
+   "channels": {
+    "Y": {
+     "curve_no": 18,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10996/v10996tsv.018",
+     "source_sha256": "5bd39eb4e61f3f1e45b22cf681a1f6f4249ee0b0cad45e8b892e357c93aa3bd6"
+    },
+    "X": {
+     "curve_no": 17,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10996/v10996tsv.017",
+     "source_sha256": "408fb1f2cd6e16a789fb10189b64a2d7d2ccd3a2282067ff36cee5fb722eb1a8"
+    }
+   },
+   "file": "pulses/10996.bin",
+   "sha256": "14383b1fb9c1d17287a4dc6f22e6e6eee9df2c8f52842cdc6be1815c77f86075"
+  },
+  {
+   "test_no": 10997,
+   "family": "side_pole",
+   "title": "NEW CAR ASSESSMENT PROGRAM SIDE POLE BARRIER IMPACT TEST",
+   "test_type": "NEW CAR ASSESSMENT TEST",
+   "configuration": "VEHICLE INTO POLE",
+   "impact_angle": "270",
+   "closing_speed_kmh": 32.39,
+   "test_date": "2020-03-02",
+   "vehicle_no": 1,
+   "make": "VOLKSWAGEN",
+   "model": "PASSAT",
+   "model_year": 2020,
+   "fs_hz": 10000,
+   "t0_ms": -50,
+   "samples": 4000,
+   "scale_g": 0.01,
+   "peak_delta_v_150ms_kmh": 37.05,
+   "channels": {
+    "Y": {
+     "curve_no": 18,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10997/v10997tsv.018",
+     "source_sha256": "73b24280b12df937dc0c056a6a85b462d9e7a994799d621878054bd2e398124c"
+    },
+    "X": {
+     "curve_no": 17,
+     "location": "NOT APPLICABLE",
+     "attachment": "VEHICLE CG",
+     "url": "https://nrd-static.nhtsa.dot.gov/tsv/vehdb/v10000/v10900/v10997/v10997tsv.017",
+     "source_sha256": "e05e598ee260a29c1072e6cf7b9d551bfda4b2c93840899619663dc7951cbdf0"
+    }
+   },
+   "file": "pulses/10997.bin",
+   "sha256": "3d8b69e7a71cff0c12a3af89df2841501b97fbcb6f85b5807b21c494c6e64c85"
+  }
+ ]
+}

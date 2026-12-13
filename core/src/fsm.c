@@ -141,6 +141,27 @@ int bx_fsm_trigger(bx_fsm_t *f, bx_msd_t *msd, const uint8_t incident_id[16], ui
     return 0;
 }
 
+int bx_fsm_refine(bx_fsm_t *f, bx_msd_t *msd)
+{
+    uint8_t enc[BX_MSD_MAX];
+    bx_msd_t old;
+    if (f->state != BX_ST_JOURNALLED || f->rec.attempts != 0 ||
+        bx_msd_decode(f->rec.msd, f->rec.msd_len, &old) != 0) {
+        return -1;
+    }
+    msd->message_id = old.message_id;
+    msd->automatic |= old.automatic;
+    int n = bx_msd_encode(msd, enc, sizeof enc);
+    if (n < 0) {
+        return -1;
+    }
+    memcpy(f->rec.msd, enc, (size_t)n);
+    f->rec.msd_len = (uint16_t)n;
+    load_call(f);
+    commit(f, BX_ST_JOURNALLED);
+    return 0;
+}
+
 void bx_fsm_tick(bx_fsm_t *f, uint64_t now_ms)
 {
     switch (f->state) {

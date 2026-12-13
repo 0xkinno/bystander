@@ -226,8 +226,32 @@ int bx_fsm_boot(bx_fsm_t *f, uint64_t now_ms);
 /* A new crash or manual SOS. Writes the call down before anything is sent.
  * If an incident is already open this updates it: same incident, new MSD. */
 int bx_fsm_trigger(bx_fsm_t *f, bx_msd_t *msd, const uint8_t incident_id[16], uint64_t now_ms);
+/* Replaces the MSD of a journalled call that has not been sent yet, once the
+ * full 250 ms delta-V is known. A reset before this still sends the first one. */
+int bx_fsm_refine(bx_fsm_t *f, bx_msd_t *msd);
 void bx_fsm_tick(bx_fsm_t *f, uint64_t now_ms);
 void bx_fsm_receive(bx_fsm_t *f, const char *datagram, size_t len, uint64_t now_ms);
+
+/* ---- From sensors to the message ----------------------------------------- */
+typedef struct {
+    double latitude_deg, longitude_deg, heading_deg;
+    int trusted;
+    double n1_latitude_deg, n1_longitude_deg; /* the fix before this one */
+    double n2_latitude_deg, n2_longitude_deg; /* the one before that */
+    int have_recent;
+} bx_fix_t;
+
+typedef struct {
+    char vin[18];
+    uint8_t vehicle_type, propulsion, passengers, all_belted, driver_on_left;
+    int test_call;
+} bx_vehicle_t;
+
+/* trigger may be NULL for a manual call, which carries no additional data. */
+void bx_msd_build(bx_msd_t *m, const bx_vehicle_t *v, const bx_fix_t *fix,
+                  const bx_trigger_t *trigger, uint32_t unix_time);
+/* The injury estimate for a trigger, as shown beside the incident. */
+double bx_severity_of(const bx_trigger_t *t, const bx_vehicle_t *v);
 
 void bx_hex(const uint8_t *in, size_t n, char *out); /* writes 2n+1 bytes */
 double bx_mas_to_deg(int32_t mas);
