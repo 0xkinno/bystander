@@ -19,3 +19,4 @@ __pycache__/
 data/nhtsa/raw/
 data/ciss/raw/
 data/noncrash/raw/
+*.tsbuildinfo

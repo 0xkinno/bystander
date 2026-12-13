@@ -86,4 +86,15 @@ def test_every_crash_record_produces_a_message_the_desk_can_read():
         decoded = msd.decode(bytes.fromhex(result["msd_hex"]))
         assert decoded["automatic"] is True, record["test_no"]
         assert decoded["vin"] == "WVWZZZ3CZWE000001"
-        assert abs(decoded["latitude"] - 53.8541) < 1e-4
+        assert abs(decoded["latitude"] - 53.9082) < 1e-4
+
+
+def test_a_reset_before_the_pulse_is_complete_sends_no_crash_measurement():
+    """A half-measured speed change reads as a small crash, so none is sent."""
+    lib = lab.load()
+    for record in lab.records():
+        whole = lab.run(lib, lab.pulse_of(record))
+        cut = lab.run(lib, lab.pulse_of(record), reset_ms=whole["trigger_ms"] + 10)
+        assert whole["injury_band"], record["test_no"]
+        assert cut["incidents"] == 1 and cut["injury_band"] == "", record["test_no"]
+        assert len(cut["msd_hex"]) < len(whole["msd_hex"]), record["test_no"]

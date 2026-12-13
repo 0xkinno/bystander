@@ -100,9 +100,14 @@ static void desk_receive(void)
     static const char mark[] = "Call-ID: ";
     char id[33] = {0};
     int is_invite = memcmp(lab.to_desk, "INVITE ", 7) == 0;
+    int is_info = memcmp(lab.to_desk, "INFO ", 5) == 0;
     lab.to_desk_len = 0;
     if (lab.now < lab.desk_up_at) {
         event("desk", "unreachable", "datagram lost");
+        return;
+    }
+    if (is_info) {
+        event("desk", "new_msd_received", "answer to the request");
         return;
     }
     const char *p = NULL;
@@ -135,18 +140,19 @@ static void desk_receive(void)
  * pulse: n pairs of int16 (x, y) in 0.01 g at 10 kHz, starting at t0_ms.
  * reset_ms: the car's computer resets this long after impact; negative for none.
  * desk_up_ms: the desk ignores everything before this time.
+ * ask_ms: the call-taker asks for fresh data at this time; negative for never.
  * Returns a JSON description of what happened.
  */
 const char *bx_lab_run(const int16_t *pulse, int n, int t0_ms, int reset_ms, int journal_on,
-                       int desk_up_ms)
+                       int desk_up_ms, int ask_ms)
 {
     bx_vehicle_t car = {"WVWZZZ3CZWE000001", BX_VEH_M1, BX_PROP_GASOLINE, 1, 1, 0, 0};
-    bx_fix_t fix = {53.8541, -9.2985, 270.0, 1, 53.8541, -9.2982, 53.8541, -9.2979, 1};
+    bx_fix_t fix = {53.908200, -9.429033, 272.0, 1, 53.908194, -9.428728, 53.908169, -9.428426, 1};
     uint8_t id[16] = {0x6f, 0x1c, 0x42, 0x9a, 0x0d, 0x3e, 0x4b, 0x71,
                       0x92, 0x55, 0xc8, 0x14, 0x7a, 0x20, 0x9b, 0xe2};
     bx_msd_t msd;
     long refine_at = -1, up_at = 0, trigger_t = -1;
-    int up = 1, resets = 0;
+    int up = 1, resets = 0, asked = 0;
     double p = 0.0, dvx = 0.0, dvy = 0.0;
     uint8_t last_msd[BX_MSD_MAX];
     int last_len = 0;
@@ -185,12 +191,10 @@ const char *bx_lab_run(const int16_t *pulse, int n, int t0_ms, int reset_ms, int
                 trigger_t = lab.now;
                 event("car", "trigger", "8 km/h within 150 ms");
                 bx_msd_build(&msd, &car, &fix, &lab.trigger, 1797126007u);
+                msd.has_oad = 0; /* never send a half-measured crash */
                 bx_fsm_trigger(&lab.fsm, &msd, id, (uint64_t)(lab.now - t0_ms));
                 lab.fsm.next_try_ms = (uint64_t)(lab.now - t0_ms) + SEVERITY_HOLD_MS;
                 refine_at = lab.now + SEVERITY_HOLD_MS - 1;
-                dvx = lab.trigger.dvx_kmh;
-                dvy = lab.trigger.dvy_kmh;
-                p = bx_severity_of(&lab.trigger, &car);
             }
         }
         if (up && refine_at >= 0 && lab.now >= refine_at) {
@@ -203,6 +207,15 @@ const char *bx_lab_run(const int16_t *pulse, int n, int t0_ms, int reset_ms, int
         }
         if (lab.to_desk_len && lab.now >= lab.to_desk_at) {
             desk_receive();
+        }
+        if (ask_ms >= 0 && !asked && lab.now >= ask_ms && lab.n_incidents && !lab.to_car_len) {
+            asked = 1;
+            lab.to_car_len = (size_t)snprintf(lab.to_car, sizeof lab.to_car,
+                "INFO sip:car SIP/2.0\r\nCall-ID: %s@bystander\r\nCSeq: 2 INFO\r\n"
+                "Info-Package: EmergencyCallData.eCall.MSD\r\n\r\n"
+                "<request action=\"send-data\" datatype=\"eCall.MSD\"/>", lab.incidents[0]);
+            lab.to_car_at = lab.now + LINK_MS;
+            event("desk", "asked_for_new_data", "SIP INFO, send-data");
         }
         if (lab.to_car_len && lab.now >= lab.to_car_at) {
             if (up) {
@@ -221,13 +234,18 @@ const char *bx_lab_run(const int16_t *pulse, int n, int t0_ms, int reset_ms, int
 
     char hex[2 * BX_MSD_MAX + 1];
     bx_hex(last_msd, (size_t)last_len, hex);
+    bx_msd_t d;
+    int decoded = last_len && bx_msd_decode(last_msd, (size_t)last_len, &d) == 0;
+    int measured = decoded && d.has_oad; /* did the crash measurement reach the message? */
+    if (!measured) {
+        dvx = dvy = p = 0.0;
+    }
     emit("],\"incidents\":%d,\"attempts\":%d,\"delivered\":%s,\"trigger_ms\":%ld,"
          "\"dvx_kmh\":%.1f,\"dvy_kmh\":%.1f,\"injury_probability\":%.4f,\"injury_band\":\"%s\","
          "\"msd_hex\":\"%s\"",
          lab.n_incidents, lab.attempts_at_desk, lab.n_incidents ? "true" : "false", trigger_t,
-         dvx, dvy, p, trigger_t < 0 ? "" : bx_severity_name(bx_severity_band(p)), hex);
-    bx_msd_t d;
-    if (last_len && bx_msd_decode(last_msd, (size_t)last_len, &d) == 0) {
+         dvx, dvy, p, !measured ? "" : bx_severity_name(bx_severity_band(p)), hex);
+    if (decoded) {
         emit(",\"msd\":{\"message_id\":%u,\"automatic\":%s,\"vin\":\"%s\",\"latitude\":%.6f,"
              "\"longitude\":%.6f,\"heading\":%d,\"passengers\":%u,\"impact\":%d,\"timestamp\":%u}",
              (unsigned)d.message_id, d.automatic ? "true" : "false", d.vin, bx_mas_to_deg(d.latitude_mas),

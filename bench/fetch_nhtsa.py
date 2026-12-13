@@ -168,8 +168,11 @@ def fetch_test(test_no: int, family: str, detail: dict) -> dict | None:
     vehicles = results(f"get-vehicle-info/{test_no}")
     if not vehicles:
         return None
-    # The struck or crashed vehicle is the first one that carries usable sensors.
+    # The struck or crashed car is the first real vehicle that carries usable sensors.
     for vehicle in sorted(vehicles, key=lambda v: v.get("vehicleNo") or 0):
+        # A test barrier is not a car: its pulse is never what a car's computer would feel.
+        if str(vehicle.get("vehicleMake") or "").upper() == "NHTSA" or "IMPACTOR" in str(vehicle.get("vehicleModel") or "").upper():
+            continue
         curves = vehicle_curves(test_no, vehicle["vehicleNo"])
         axis_main = "Y" if family.startswith("side") else "X"
         axis_other = "X" if axis_main == "Y" else "Y"

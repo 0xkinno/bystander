@@ -132,6 +132,10 @@ static void start_call(int automatic)
     uint64_t now = now_ms();
     new_incident_id(id);
     bx_msd_build(&msd, &vehicle, &fix, automatic ? &trigger : NULL, (uint32_t)time(NULL));
+    /* Never send a half-measured crash: speed change and impact side are added
+     * only once the pulse is complete (refine). A reset in between means the
+     * desk is told nothing about them, not something too small. */
+    msd.has_oad = 0;
     if (bx_fsm_trigger(&fsm, &msd, id, now) != 0) {
         return;
     }
@@ -139,8 +143,6 @@ static void start_call(int automatic)
         /* Written down now; sent once the 250 ms delta-V is complete. */
         refine_at = now + BX_SEVERITY_MS;
         fsm.next_try_ms = refine_at;
-        injury_p = bx_severity_of(&trigger, &vehicle);
-        have_estimate = 1;
     }
 }
 
@@ -151,6 +153,7 @@ static void refine(void)
     bx_msd_build(&msd, &vehicle, &fix, &trigger, (uint32_t)time(NULL));
     bx_fsm_refine(&fsm, &msd);
     injury_p = bx_severity_of(&trigger, &vehicle);
+    have_estimate = 1;
 }
 
 static int take_block(const bx_block_t *b)

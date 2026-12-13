@@ -33,15 +33,15 @@ def build() -> pathlib.Path:
 def load() -> ctypes.CDLL:
     lib = ctypes.CDLL(str(build()))
     lib.bx_lab_run.restype = ctypes.c_char_p
-    lib.bx_lab_run.argtypes = [ctypes.c_void_p] + [ctypes.c_int] * 5
+    lib.bx_lab_run.argtypes = [ctypes.c_void_p] + [ctypes.c_int] * 6
     return lib
 
 
 def run(lib: ctypes.CDLL, pulse: bytes, *, t0_ms: int = -50, reset_ms: int = -1,
-        journal: bool = True, desk_up_ms: int = -1000) -> dict:
+        journal: bool = True, desk_up_ms: int = -1000, ask_ms: int = -1) -> dict:
     n = len(pulse) // 4
     buffer = ctypes.create_string_buffer(pulse, len(pulse))
-    return json.loads(lib.bx_lab_run(ctypes.addressof(buffer), n, t0_ms, reset_ms, int(journal), desk_up_ms))
+    return json.loads(lib.bx_lab_run(ctypes.addressof(buffer), n, t0_ms, reset_ms, int(journal), desk_up_ms, ask_ms))
 
 
 def records() -> list[dict]:
