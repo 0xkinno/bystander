@@ -71,7 +71,7 @@ for (let i = 1; i < 7; i++) {
   await page.getByRole('button', { name: 'Next' }).click()
 }
 await page.getByRole('button', { name: 'Finish' }).click()
-const tourOk = await page.locator('.caption').count() === 0
+const tourOk = await page.locator('.caption').waitFor({ state: 'detached', timeout: 5000 }).then(() => true, () => false)
 await page.goto(base + '/desk', { waitUntil: 'networkidle' })
 await page.getByRole('button', { name: 'Request new data' }).click({ timeout: 20000 })
 await page.getByText('Desk receives fresh data').waitFor({ timeout: 10000 })
