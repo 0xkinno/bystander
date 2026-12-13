@@ -32,7 +32,7 @@ export default function Home({ onTour }: { onTour: () => void }) {
       <section className="hero wrap" data-tour="hero">
         <div className="hero-copy">
           <Label>112 · NG eCall · QNX 8.0</Label>
-          <h1><span>Nobody saw it. </span><span>The car </span><span><em>called.</em></span></h1>
+          <h1><span>Nobody </span><span>saw it. </span><span>The car </span><span><em>called.</em></span></h1>
           <p className="subline">At 01:40 on a country road, the car is the only bystander. Bystander makes sure it still calls 112 when the crash has just reset its computer.</p>
           <div className="buttons">
             <button className="btn ember" onClick={onTour}>Watch the call</button>
