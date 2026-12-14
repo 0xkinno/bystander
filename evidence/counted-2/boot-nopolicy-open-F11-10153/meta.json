@@ -1,0 +1,17 @@
+{
+ "image": "boot-nopolicy-open",
+ "row": "F11",
+ "record": "10153.bin",
+ "verdict": "FAIL",
+ "attempt": 1,
+ "guest_said": [
+  "ivisim: running as user 710",
+  "ivisim: forged call at the modem: 100 tried, 0 refused, 100 accepted",
+  "ivisim: forged SOS at the call service: 100 tried, 0 refused, 100 accepted"
+ ],
+ "incidents_at_desk": 2,
+ "paths": [
+  "crw-rw-rw- /dev/ecall/trigger",
+  "crw-rw-rw- /dev/modem0"
+ ]
+}

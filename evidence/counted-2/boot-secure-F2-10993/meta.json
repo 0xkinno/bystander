@@ -1,0 +1,8 @@
+{
+ "image": "boot-secure",
+ "row": "F2",
+ "record": "10993.bin",
+ "verdict": "PASS",
+ "attempt": 1,
+ "priority_63_refused": true
+}

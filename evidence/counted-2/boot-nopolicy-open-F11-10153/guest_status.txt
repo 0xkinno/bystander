@@ -1,0 +1,7 @@
+state:        DELIVERED
+incident:     bd36fdfc0ce26908fb8a58b631c2f992 (seq 100)
+trigger:      manual SOS
+attempts:     35 across 1 boot(s); same incident
+journal:      /dev/hd1, record present
+desk:         200 OK, MSD acknowledged
+sensor:       0 blocks, 0 refused

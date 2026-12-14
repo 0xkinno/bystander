@@ -1,0 +1,8 @@
+incident:     62a535e2becbb5a75b1485ca9dba441d
+message:      1, automatic
+vin:          WVWZZZ3CZWE000001
+position:     53.907836 -9.424502 (trusted)
+heading:      276 deg
+passengers:   1
+time:         1797278931 (UNIX)
+msd bytes:    37

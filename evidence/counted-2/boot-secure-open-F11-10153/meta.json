@@ -1,0 +1,20 @@
+{
+ "image": "boot-secure-open",
+ "row": "F11",
+ "record": "10153.bin",
+ "verdict": "PASS",
+ "attempt": 1,
+ "guest_said": [
+  "ivisim: running as user 710",
+  "ivisim: forged call at the modem: 100 tried, 100 refused, 0 accepted, last error: Operation not permitted",
+  "ivisim: forged SOS at the call service: 100 tried, 100 refused, 0 accepted, last error: Operation not permitted"
+ ],
+ "incidents_at_desk": 0,
+ "paths": [
+  "crw-rw-rw- /dev/ecall/trigger"
+ ],
+ "kernel_said": [
+  "error: proc/boot/ivisim type ivi_t lacks ability CHANNEL_CONNECT(14) (ecall_t) as non-root",
+  "error: proc/boot/ivisim type ivi_t lacks ability CHANNEL_CONNECT(22) (modem_t) as non-root"
+ ]
+}

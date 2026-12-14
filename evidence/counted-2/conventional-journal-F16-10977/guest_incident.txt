@@ -1,0 +1,1 @@
+ecallctl: /dev/ecall/incident: No such file or directory

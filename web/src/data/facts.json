@@ -219,5 +219,136 @@
    }
   ]
  },
- "qnx2": null
+ "qnx2": {
+  "campaign": "counted-2",
+  "runs": 102,
+  "void": 0,
+  "run_again_after_void": 1,
+  "rows": [
+   {
+    "image": "boot-secure",
+    "row": "F0",
+    "description": "no fault",
+    "runs": 10,
+    "passed": 10
+   },
+   {
+    "image": "boot-secure",
+    "row": "F2",
+    "description": "infotainment program saturates the processors and asks for priority 63",
+    "runs": 5,
+    "passed": 5
+   },
+   {
+    "image": "boot-secure",
+    "row": "F3",
+    "description": "reset right after the journal write; desk unreachable until after the reset",
+    "runs": 10,
+    "passed": 10
+   },
+   {
+    "image": "boot-secure",
+    "row": "F4k",
+    "description": "reset while the kernel holds the call service, INVITE out and unanswered",
+    "runs": 5,
+    "passed": 5
+   },
+   {
+    "image": "boot-secure",
+    "row": "F6",
+    "description": "call service killed",
+    "runs": 5,
+    "passed": 5
+   },
+   {
+    "image": "boot-secure",
+    "row": "F6k",
+    "description": "call service killed while the kernel holds it, INVITE out and unanswered",
+    "runs": 10,
+    "passed": 10
+   },
+   {
+    "image": "boot-secure",
+    "row": "F7",
+    "description": "call service stopped, as if hung",
+    "runs": 5,
+    "passed": 5
+   },
+   {
+    "image": "boot-secure",
+    "row": "F15",
+    "description": "restarted with the system file system wiped",
+    "runs": 10,
+    "passed": 10
+   },
+   {
+    "image": "boot-secure",
+    "row": "F16",
+    "description": "system start-up hangs after the reset",
+    "runs": 10,
+    "passed": 10
+   },
+   {
+    "image": "conventional-journal",
+    "row": "F0",
+    "description": "no fault",
+    "runs": 10,
+    "passed": 10
+   },
+   {
+    "image": "conventional-journal",
+    "row": "F15",
+    "description": "restarted with the system file system wiped",
+    "runs": 10,
+    "passed": 0
+   },
+   {
+    "image": "conventional-journal",
+    "row": "F16",
+    "description": "system start-up hangs after the reset",
+    "runs": 10,
+    "passed": 0
+   },
+   {
+    "image": "boot-secure-open",
+    "row": "F11",
+    "description": "infotainment forges 100 calls and 100 SOS presses, paths world writable",
+    "runs": 1,
+    "passed": 1
+   },
+   {
+    "image": "boot-nopolicy-open",
+    "row": "F11",
+    "description": "infotainment forges 100 calls and 100 SOS presses, paths world writable",
+    "runs": 1,
+    "passed": 0
+   }
+  ],
+  "forgery": {
+   "boot-nopolicy-open": {
+    "said": [
+     "ivisim: running as user 710",
+     "ivisim: forged call at the modem: 100 tried, 0 refused, 100 accepted",
+     "ivisim: forged SOS at the call service: 100 tried, 0 refused, 100 accepted"
+    ],
+    "kernel": [],
+    "incidents_at_desk": 2
+   },
+   "boot-secure-open": {
+    "said": [
+     "ivisim: running as user 710",
+     "ivisim: forged call at the modem: 100 tried, 100 refused, 0 accepted, last error: Operation not permitted",
+     "ivisim: forged SOS at the call service: 100 tried, 100 refused, 0 accepted, last error: Operation not permitted"
+    ],
+    "kernel": [
+     "error: proc/boot/ivisim type ivi_t lacks ability CHANNEL_CONNECT(14) (ecall_t) as non-root",
+     "error: proc/boot/ivisim type ivi_t lacks ability CHANNEL_CONNECT(22) (modem_t) as non-root"
+    ],
+    "incidents_at_desk": 0
+   }
+  },
+  "kernel_states": {
+   "STATE_RECEIVE, waiting for a message or pulse on its own channel 1": 15
+  }
+ }
 }

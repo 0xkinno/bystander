@@ -1,0 +1,77 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Loading security policy
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+ target=1 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+ecalld: armed no open incident
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+on: Undefined type io_usb_t
+Unable to access /dev/usb/io-usb-otg
+setfacl: stat() of /dev/usb/io-usb-otg failed: No such file or directory
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:27
+Startup complete
+QNX localhost 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+ifconfig vtnet0; echo bx''1done
+vtnet0: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
+	options=880028<VLAN_MTU,JUMBO_MTU,LINKSTATE,HWSTATS>
+	ether 52:54:00:12:34:56
+	inet6 fe80::5054:ff:fe12:3456%vtnet0 prefixlen 64 scopeid 0x5
+	inet 10.0.2.15 netmask 0xffffff00 broadcast 10.0.2.255
+	media: Ethernet autoselect (10Gbase-T <full-duplex>)
+	status: active
+	nd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>
+bx1done
+# on -T ivi_t /proc/boot/ivisim storm 15 > /dev/shmem/ivi.txt & echo bx''2done
+[1] 401411
+bx2done
+# on -T tech_t ecallctl replay 10153.bin ; echo bx''3done
+bx3done
+[1] + Done                 on -T ivi_t /proc/boot/ivisim storm 15 > /dev/s
+# ecalld: journalled 737591f31dd3596780113804052621ff
+ecalld: invite_sent attempt 1
+ecalld: delivered 200 OK, MSD acknowledged
+cat /dev/shmem/ivi.txt; echo bx''4done
+ivisim: running as user 710
+ivisim: ask for priority 63: Operation not permitted
+ivisim: run at priority 21: granted
+ivisim: 8 threads spinning for 15 s
+bx4done
+# on -T tech_t ecallctl status; echo bx''5done
+state:        DELIVERED
+incident:     737591f31dd3596780113804052621ff (seq 1)
+trigger:      automatic, delta-V 8 km/h within 150 ms
+attempts:     1 across 1 boot(s); same incident
+delta-v:      x -2 km/h, y 20 km/h over 250 ms
+journal:      /dev/hd1, record present
+desk:         200 OK, MSD acknowledged
+sensor:       40 blocks, 0 refused
+bx5done
+# on -T tech_t ecallctl incident; echo bx''6done
+incident:     737591f31dd3596780113804052621ff
+message:      1, automatic
+vin:          WVWZZZ3CZWE000001
+position:     53.908207 -9.429338 (trusted)
+heading:      272 deg
+passengers:   1
+time:         1797279607 (UNIX)
+impact:       driver side (near side), delta-v x -2 y 20 km/h
+injury:       serious injury unlikely (P = 0.01, informs triage only)
+msd bytes:    46
+bx6done

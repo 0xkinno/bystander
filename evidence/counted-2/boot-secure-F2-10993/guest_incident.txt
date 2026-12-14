@@ -1,0 +1,10 @@
+incident:     c3c6559f3c2a233bfc3fab062e297219
+message:      1, automatic
+vin:          WVWZZZ3CZWE000001
+position:     53.908207 -9.429338 (trusted)
+heading:      272 deg
+passengers:   1
+time:         1797279811 (UNIX)
+impact:       front, delta-v x -57 y 0 km/h
+injury:       serious injury possible (P = 0.06, informs triage only)
+msd bytes:    46

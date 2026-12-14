@@ -1,0 +1,9 @@
+{
+ "image": "boot-secure",
+ "row": "F3",
+ "record": "10911.bin",
+ "verdict": "PASS",
+ "attempt": 1,
+ "same_incident_after_reset": true,
+ "incidents": 1
+}

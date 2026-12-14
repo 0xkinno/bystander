@@ -1,0 +1,9 @@
+{
+ "image": "boot-secure",
+ "row": "F4k",
+ "record": "10911.bin",
+ "verdict": "PASS",
+ "attempt": 1,
+ "attempts_at_desk": 2,
+ "kernel_state": "STATE_RECEIVE, waiting for a message or pulse on its own channel 1"
+}

@@ -1,0 +1,9 @@
+incident:     e305bf52381196e43830ceae63ca6db9
+message:      1, automatic
+vin:          WVWZZZ3CZWE000001
+position:     53.907859 -9.424805 (trusted)
+heading:      278 deg
+passengers:   1
+time:         1797279263 (UNIX)
+impact:       driver side (near side), delta-v x 0 y 102 km/h
+msd bytes:    46

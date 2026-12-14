@@ -1,0 +1,1 @@
+ecallctl: /dev/ecall/status: No such file or directory

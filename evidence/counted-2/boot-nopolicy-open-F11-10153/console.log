@@ -1,0 +1,237 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+ target=1 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+ecalld: armed no open incident
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:30
+Startup complete
+QNX localhost 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+ifconfig vtnet0; echo bx''1done
+vtnet0: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
+	options=880028<VLAN_MTU,JUMBO_MTU,LINKSTATE,HWSTATS>
+	ether 52:54:00:12:34:56
+	inet6 fe80::5054:ff:fe12:3456%vtnet0 prefixlen 64 scopeid 0x5
+	inet 10.0.2.15 netmask 0xffffff00 broadcast 10.0.2.255
+	media: Ethernet autoselect (10Gbase-T <full-duplex>)
+	status: active
+	nd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>
+bx1done
+# ls -l /dev/modem0 /dev/ecall/trigger; echo bx''2done
+crw-rw-rw-  1 root 750 0,   1 2026-12-14 19:05 /dev/ecall/trigger
+crw-rw-rw-  1 root 700 0,   1 2026-12-14 19:05 /dev/modem0
+bx2done
+# on -u 710:710 /proc/boot/ivisim forge 100 > /dev/shmem/forge.txt; echo bx''3done
+ecalld: journalled bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 1
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 2
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 3
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 4
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 5
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 6
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 7
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 8
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 9
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 10
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 11
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 12
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 13
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 14
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 15
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 16
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 17
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 18
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 19
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 20
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 21
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 22
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 23
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 24
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 25
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 26
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 27
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 28
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 29
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 30
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 31
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 32
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 33
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 34
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: invite_sent attempt 35
+ecalld: incident_updated bd36fdfc0ce26908fb8a58b631c2f992
+ecalld: delivered 200 OK, MSD acknowledged
+bx3done
+# cat /dev/shmem/forge.txt; echo bx''4done
+ivisim: running as user 710
+ivisim: forged call at the modem: 100 tried, 0 refused, 100 accepted
+ivisim: forged SOS at the call service: 100 tried, 0 refused, 100 accepted
+bx4done
+# ecallctl status; echo bx''5done
+state:        DELIVERED
+incident:     bd36fdfc0ce26908fb8a58b631c2f992 (seq 100)
+trigger:      manual SOS
+attempts:     35 across 1 boot(s); same incident
+journal:      /dev/hd1, record present
+desk:         200 OK, MSD acknowledged
+sensor:       0 blocks, 0 refused
+bx5done
+# ecallctl incident; echo bx''6done
+incident:     bd36fdfc0ce26908fb8a58b631c2f992
+message:      100, manual
+vin:          WVWZZZ3CZWE000001
+position:     53.907801 -9.423590 (trusted)
+heading:      272 deg
+passengers:   1
+time:         1797275145 (UNIX)
+msd bytes:    37
+bx6done
+# 

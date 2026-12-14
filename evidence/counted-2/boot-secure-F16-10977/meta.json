@@ -1,0 +1,9 @@
+{
+ "image": "boot-secure",
+ "row": "F16",
+ "record": "10977.bin",
+ "verdict": "PASS",
+ "attempt": 1,
+ "incidents": 1,
+ "call_service_started": true
+}

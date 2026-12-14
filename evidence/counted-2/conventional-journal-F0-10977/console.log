@@ -1,0 +1,71 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Loading security policy
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+ target=1 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+Unable to access /dev/random
+---> Starting Networking
+Unable to access /dev/socket
+---> Starting sshd
+PRNG is not seeded
+---> Starting misc
+on: Undefined type io_usb_t
+ecalld: armed no open incident
+Unable to access /dev/usb/io-usb-otg
+setfacl: stat() of /dev/usb/io-usb-otg failed: No such file or directory
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:25
+Startup complete
+QNX localhost 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+ifconfig vtnet0; echo bx''1done
+vtnet0: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
+	options=880028<VLAN_MTU,JUMBO_MTU,LINKSTATE,HWSTATS>
+	ether 52:54:00:12:34:56
+	inet6 fe80::5054:ff:fe12:3456%vtnet0 prefixlen 64 scopeid 0x5
+	inet 10.0.2.15 netmask 0xffffff00 broadcast 10.0.2.255
+	media: Ethernet autoselect (10Gbase-T <full-duplex>)
+	status: active
+	nd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>
+bx1done
+# on -T tech_t /system/bin/ecallctl replay 10977.bin ; echo bx''2done
+bx2done
+# ecalld: journalled ec6fe4263d834b2e85ca6e81ec9890de
+ecalld: invite_sent attempt 1
+ecalld: delivered 200 OK, MSD acknowledged
+on -T tech_t /system/bin/ecallctl status; echo bx''3done
+state:        DELIVERED
+incident:     ec6fe4263d834b2e85ca6e81ec9890de (seq 1)
+trigger:      automatic, delta-V 8 km/h within 150 ms
+attempts:     1 across 1 boot(s); same incident
+delta-v:      x -41 km/h, y 0 km/h over 250 ms
+journal:      /dev/hd1, record present
+desk:         200 OK, MSD acknowledged
+sensor:       40 blocks, 0 refused
+bx3done
+# on -T tech_t /system/bin/ecallctl incident; echo bx''4done
+incident:     ec6fe4263d834b2e85ca6e81ec9890de
+message:      1, automatic
+vin:          WVWZZZ3CZWE000001
+position:     53.907801 -9.423590 (trusted)
+heading:      272 deg
+passengers:   1
+time:         1797275001 (UNIX)
+impact:       front, delta-v x -41 y 0 km/h
+injury:       serious injury unlikely (P = 0.02, informs triage only)
+msd bytes:    46
+bx4done
+# 

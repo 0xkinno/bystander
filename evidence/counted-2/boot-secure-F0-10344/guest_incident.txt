@@ -1,0 +1,10 @@
+incident:     0908a0adc807db62e224ac9376484dd2
+message:      1, automatic
+vin:          WVWZZZ3CZWE000001
+position:     53.907859 -9.424805 (trusted)
+heading:      278 deg
+passengers:   1
+time:         1797274416 (UNIX)
+impact:       driver side (near side), delta-v x 0 y 22 km/h
+injury:       serious injury unlikely (P = 0.01, informs triage only)
+msd bytes:    46
