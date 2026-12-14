@@ -84,6 +84,18 @@ function codelab() {
         const code = []
         while (++i < lines.length && !lines[i].startsWith('```')) code.push(lines[i])
         html.push(`<pre class="console" tabindex="0">${escape(code.join('\n'))}</pre>`)
+      } else if (line.startsWith('### ')) {
+        flush()
+        html.push(`<h3 class="h3">${inline(line.slice(4))}</h3>`)
+      } else if (line.startsWith('<aside') || line.startsWith('</aside')) {
+        flush()
+        html.push(line) // the only raw HTML the codelab uses, written in the repository
+      } else if (line.startsWith('|')) {
+        flush()
+        const rows = [line]
+        while (lines[i + 1]?.startsWith('|')) rows.push(lines[++i])
+        const cells = (row) => row.split('|').slice(1, -1).map((c) => c.trim())
+        html.push(`<div class="tablewrap" tabindex="0"><table><thead><tr>${cells(rows[0]).map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(2).map((r) => `<tr>${cells(r).map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`)
       } else if (line.startsWith('* ')) {
         if (para.length) flush()
         list.push(line.slice(2))

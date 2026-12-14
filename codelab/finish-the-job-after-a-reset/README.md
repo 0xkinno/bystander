@@ -13,20 +13,39 @@ feedback_link: https://github.com/0xkinno/bystander/issues
 # Make a QNX 8.0 service finish its job after a warm reset
 
 ## Welcome
-Duration: 2:00
+Duration: 3:00
 
-A power dip or a crash can reset an electronic control unit while it is half way through something that matters.
-In this codelab you build a small QNX 8.0 service that does not forget: after a reset it carries on where it was.
-The job here is counting to 120. The same pattern carries an emergency call, a firmware update or a door unlock.
+A power dip or a crash can reset an electronic control unit while it is half way through something that matters: an
+emergency call, a firmware update, an unlock command. When it comes back, the software has to answer one question
+honestly: what had I already done?
 
-You will learn how to:
+In this codelab you build a small QNX 8.0 service that can answer it. The job is counting to 120, so that every
+mistake is visible: a number printed twice, a number skipped, or a count that starts again at 1.
 
-* start a service from the boot image, before the rest of the system is up
-* keep a two-slot journal on a raw disk that a torn write cannot destroy
-* use the High Availability Manager to replace a process that has stopped responding
+```text
+   boot image (IFS)                                   separate raw disk
+  +-------------------------------+                  +----------+----------+
+  |  slm  ->  ham                 |                  |  slot 0  |  slot 1  |
+  |   |        | heartbeat        |   commit, fsync  | seq, crc | seq, crc |
+  |   +---->  count  ------------------------------> +----------+----------+
+  |               read back after a reset  <------------------------+
+  +-------------------------------+
+```
 
-You need the QNX SDP 8.0 (a free non-commercial licence works), its High Availability package, and QEMU.
-All the code is in the `src` folder next to this file.
+### What you'll learn
+
+* how to start a service from the boot image, before the rest of the system is up
+* how to keep a two-slot journal on a raw disk that a torn write cannot destroy
+* how to use the High Availability Manager to replace a process that has stopped responding
+* how to test all three on an emulator, by breaking them on purpose
+
+### What you'll need
+
+* a QNX SDP 8.0 installation (the free non-commercial licence works) with the High Availability package
+* QEMU on your computer
+* about 45 minutes
+
+All the source is in the `src` folder next to this file.
 
 ## Count to 120
 Duration: 5:00
@@ -39,6 +58,10 @@ qcc -Vgcc_ntox86_64 -Wall -D_QNX_SOURCE count_v1.c -o count_v1
 
 It prints `count: 1`, `count: 2` and so on, twice a second. If the machine resets at 60, it starts again at 1.
 The rest of this codelab is about that.
+
+<aside class="positive">
+<strong>Check your work.</strong> You have a <code>count_v1</code> binary for x86_64. It does not run on your computer; it runs on the guest.
+</aside>
 
 ## Put it in the boot image
 Duration: 10:00
@@ -97,6 +120,10 @@ mkqnximage --noprompt --type=qemu --arch=x86_64 --graphics=no --build
 qemu-img create -f raw journal.img 1M
 ```
 
+<aside class="positive">
+<strong>Check your work.</strong> The build ends with <code>output/ifs.bin</code> and you have a 1 MB <code>journal.img</code> beside it.
+</aside>
+
 ## Keep a journal that survives a torn write
 Duration: 10:00
 
@@ -129,6 +156,10 @@ write **before** you act: `count` prints a number only after the journal holds i
 
 The disk driver starts after our service, so `count.c` waits for `/dev/hd1` instead of failing.
 
+<aside class="positive">
+<strong>Check your work.</strong> You can say why there are two slots, and why the record is written before the number is printed.
+</aside>
+
 ## Reset it in the middle
 Duration: 5:00
 
@@ -156,6 +187,10 @@ count: resumed after 8 (record 8)
 count: 9
 count: 10
 ```
+
+<aside class="positive">
+<strong>Check your work.</strong> After the reset the first line is <code>resumed after N</code> and the next number is N+1. If you see <code>starting</code>, the journal disk is not attached.
+</aside>
 
 ## Cut a write short
 Duration: 8:00
@@ -186,6 +221,10 @@ count: 27
 
 The torn slot failed its checksum, so the service believed the other one. Nothing was skipped.
 
+<aside class="positive">
+<strong>Check your work.</strong> No number is skipped and none repeats across the reset.
+</aside>
+
 ## Replace it when it hangs
 Duration: 8:00
 
@@ -212,6 +251,21 @@ count: 46
 
 HAM missed the heartbeat and killed it, SLM saw it die and started a new one, and the journal told the new one
 where to carry on.
+
+<aside class="positive">
+<strong>Check your work.</strong> The console shows the launcher reporting signal 9 and a new <code>count</code> resuming.
+</aside>
+
+## If something goes wrong
+Duration: 2:00
+
+| What you see | Likely cause | What to do |
+|---|---|---|
+| `count: journal is empty, starting` after every reset | the second disk is not attached, or QEMU cached the write | keep `index=1` and `cache=writethrough` on the `-drive` line |
+| nothing from `count` at all | it is still waiting for `/dev/hd1` | wait for the disk driver, then check the `-drive` line |
+| `ham_attach_self` fails | the heartbeat period is below the minimum, or `ham` is not running | use `HAMHBEATMIN`, and start `count` after `/proc/ham` exists |
+| the hung process stays hung | the process was started without `-w` | start it through the launcher, which passes `-w` |
+| the image build cannot find `ham` | the High Availability package is not installed | add it in the QNX Software Center and build again |
 
 ## Where to go next
 Duration: 2:00

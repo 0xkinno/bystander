@@ -250,3 +250,4 @@ tr.ablation { background: #F3DDD5; }
 @media (max-width: 900px) { .promises.two { grid-template-columns: minmax(0, 1fr); } }
 .prose p, .prose ul.plain, .prose ol.plain { max-width: 72ch; }
 .prose pre.console { max-width: 100%; white-space: pre; overflow: auto; }
+.prose aside { margin: 14px 0; padding: 12px 16px; border-left: 3px solid var(--amber); background: color-mix(in srgb, var(--amber) 8%, transparent); max-width: 72ch; }
