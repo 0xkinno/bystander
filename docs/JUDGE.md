@@ -15,6 +15,11 @@
 2. `pip install -r requirements.txt && make -C core test && python -m pytest`
 3. `python tools/check_claims.py` recounts every number in the README from the result files.
 4. Read `core/src/journal.c`, then `core/src/fsm.c`, then `qnx/ecalld/ecalld.c`, then `qnx/image/bystander.secpol`.
+5. Open `evidence/counted-2/`: the `F11` folders show the kernel refusing forged calls, and the same forgeries accepted
+   without the policy.
+
+## The codelab
+Read it on the site under **Codelab**, or as the [pull request to qnx/codelabs](https://github.com/qnx/codelabs/pull/161).
 
 ## What is and is not proven
 The services run on a QNX 8.0 guest under software emulation; every counted run is in `evidence/`, with the pass
