@@ -8,6 +8,7 @@
   conventional  the same programs live on /system and start after the rest of the system
   --journal off the ablation: the call service writes nothing down
   --secpol      secure enforces the policy (default), open lets secpolgenerate record one, none has none
+  --monitor     also record policy refusals with secpolmonitor (the forgery rows)
   --trace       also start tracelogger before the services (order of events only, never timings)
   --desk IP     send the call to another SIP server instead of the host at 10.0.2.2
 
@@ -54,9 +55,10 @@ def as_type(secure: bool, type_name: str) -> str:
     return f"on -T {type_name} " if secure else ""
 
 
-def slm_xml(journal: bool, secpol: str, desk: str | None) -> str:
+def slm_xml(journal: bool, secpol: str, desk: str | None, open_paths: bool = False) -> str:
     xml = (ROOT / "qnx" / "image" / "slm-bystander.xml").read_text(encoding="utf-8")
-    args = {"ecalld": "" if journal else "-n", "modemd": f"-h {desk}" if desk else ""}
+    args = {"ecalld": " ".join(a for a in ("" if journal else "-n", "-w" if open_paths else "") if a),
+            "modemd": " ".join(a for a in (f"-h {desk}" if desk else "", "-w" if open_paths else "") if a)}
     for name, type_name in TYPES.items():
         command = f"<SLM:command>/proc/boot/{name}</SLM:command>"
         extra = ""
@@ -83,7 +85,8 @@ def link_script(secure: bool) -> list[str]:
     return script
 
 
-def snippets(layout: str, journal: bool, secpol: str, trace: bool, desk: str | None) -> dict[str, str]:
+def snippets(layout: str, journal: bool, secpol: str, trace: bool, desk: str | None,
+             open_paths: bool = False, monitor: bool = False) -> dict[str, str]:
     build = ROOT / "qnx" / "build" / "x86_64"
     target = SDP / "target" / "qnx" / "x86_64"
     records = sorted((ROOT / "web" / "public" / "pulses").glob("*.bin"))
@@ -97,13 +100,14 @@ def snippets(layout: str, journal: bool, secpol: str, trace: bool, desk: str | N
     tracing = []
     if trace:
         tracing = [entry("tracelogger", target / "usr" / "sbin" / "tracelogger"),
-                   entry("traceprinter", target / "usr" / "bin" / "traceprinter")]
+                   entry("traceprinter", target / "usr" / "bin" / "traceprinter"),
+                   entry("libtracelog.so.1", target / "lib" / "libtracelog.so.1")]
     flags = "" if journal else " -n"
     modem_flags = f" -h {desk}" if desk else ""
 
     if layout == "boot":
-        launch = ROOT / "qnx" / "build" / f"slm-{'on' if journal else 'off'}-{secpol}.xml"
-        launch.write_text(slm_xml(journal, secpol, desk), encoding="utf-8", newline="\n")
+        launch = ROOT / "qnx" / "build" / f"slm-{'on' if journal else 'off'}-{secpol}{'-open' if open_paths else ''}.xml"
+        launch.write_text(slm_xml(journal, secpol, desk, open_paths), encoding="utf-8", newline="\n")
         ifs = [entry(p, build / p) for p in PROGRAMS] + data + tracing
         ifs += [entry("libham.so.2", target / "usr" / "lib" / "libham.so.2"),
                 entry("ham", target / "usr" / "sbin" / "ham"),
@@ -121,7 +125,10 @@ def snippets(layout: str, journal: bool, secpol: str, trace: bool, desk: str | N
                 inline("bxlink.sh", link_script(secure))]
         start = []
         if trace:
-            start.append(as_type(secure, "trace_t") + "tracelogger -n 0 -s 40 -f /dev/shmem/boot.kev &")
+            start.append(as_type(secure, "trace_t") + "tracelogger -n 0 -s 90 -f /dev/shmem/boot.kev &")
+        if monitor and secure:
+            ifs.append(entry("secpolmonitor", target / "bin" / "secpolmonitor"))
+            start.append("on -T mon_t secpolmonitor -a -O -p -r -o /dev/shmem/mon.txt &")
         start.append(as_type(secure, "slm_t") + "/proc/boot/slm -R 120/min /proc/boot/slm-bystander.xml &")
         start.append(as_type(secure, "link_t") + "ksh /proc/boot/bxlink.sh &")
         return {
@@ -136,7 +143,10 @@ def snippets(layout: str, journal: bool, secpol: str, trace: bool, desk: str | N
                entry("lib/libham.so.2", target / "usr" / "lib" / "libham.so.2")]
     system += [entry(f"etc/bystander/{e.split('] ')[1].split('=')[0]}",
                      pathlib.Path(e.rsplit("=", 1)[-1]), 444) for e in data]
+    # The same modem link script as the boot image, started here with everything else.
+    system.append(inline("bin/bxlink.sh", link_script(secure)))
     start = HANG_STEP + [
+        as_type(secure, "link_t") + "ksh /system/bin/bxlink.sh &",
         as_type(secure, "ham_t") + "/system/bin/ham",
         as_type(secure, "modem_t") + f"/system/bin/modemd{modem_flags} &",
         as_type(secure, "gnss_t") + "/system/bin/gnssd -f /system/etc/bystander/track.csv &",
@@ -152,7 +162,7 @@ def snippets(layout: str, journal: bool, secpol: str, trace: bool, desk: str | N
 
 
 def take_link_from_system(out: pathlib.Path) -> None:
-    """In the boot layout the system start-up must not start a second random or network stack."""
+    """The image's own link script starts random and the network, so the standard start-up must not."""
     startup = out / "output" / "build" / "startup.sh"
     text = startup.read_text(encoding="utf-8")
     text, random_lines = re.subn(r"(?m)^.*\brandom (?:-t \S+ )?-U .*$", "# random: started from the boot image", text)
@@ -183,6 +193,10 @@ def main() -> None:
     parser.add_argument("--secpol", choices=("secure", "open", "none"), default="secure")
     parser.add_argument("--policy", type=pathlib.Path, default=ROOT / "qnx" / "image" / "bystander.secpol")
     parser.add_argument("--trace", action="store_true")
+    parser.add_argument("--monitor", action="store_true",
+                        help="boot layout, test only: record the policy refusals in /dev/shmem/mon.txt")
+    parser.add_argument("--open-paths", action="store_true",
+                        help="boot layout, test only: modem and trigger paths are 0666, so only the policy refuses")
     parser.add_argument("--desk", help="address of the SIP server the modem sends to")
     args = parser.parse_args()
     if args.secpol == "secure" and not args.policy.is_file():
@@ -192,7 +206,7 @@ def main() -> None:
     shutil.rmtree(args.out / "output", ignore_errors=True)
     directory = args.out / "local" / "snippets"
     directory.mkdir(parents=True, exist_ok=True)
-    for name, text in snippets(args.layout, args.journal == "on", args.secpol, args.trace, args.desk).items():
+    for name, text in snippets(args.layout, args.journal == "on", args.secpol, args.trace, args.desk, args.open_paths, args.monitor).items():
         (directory / name).write_text(text, encoding="utf-8", newline="\n")
 
     # The .bat wrapper passes arguments through a shell, hence the single quotes.
@@ -202,7 +216,7 @@ def main() -> None:
                 else "--policy=none ")
     done = in_sdp(command + "--build", args.out)
     log = done.stdout + done.stderr
-    if args.layout == "boot" and done.returncode == 0:
+    if done.returncode == 0:
         take_link_from_system(args.out)
         # mkifs searches MKFS_PATH; this is the value mkqnximage itself gives it.
         repo = path(SDP / "target" / "qnx")

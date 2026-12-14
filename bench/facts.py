@@ -12,8 +12,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "docs" / "results"
-CAMPAIGN = ROOT / "evidence" / "counted-1"
+EVIDENCE = ROOT / "evidence"
 IMAGES = ("boot", "nojournal", "conventional")
+IMAGES2 = ("boot-secure", "conventional-journal", "boot-secure-open", "boot-nopolicy-open")
 ROW_TEXT = {
     "F0": "no fault",
     "F1": "infotainment program killed at the trigger",
@@ -29,30 +30,48 @@ ROW_TEXT = {
     "F11": "infotainment user tries 100 times to send a call itself",
     "F13": "second impact 3 s after the first",
     "F14": "manual SOS",
+    "F15": "restarted with the system file system wiped",
+    "F16": "system start-up hangs after the reset",
+    "F4k": "reset while the kernel holds the call service, INVITE out and unanswered",
+    "F6k": "call service killed while the kernel holds it, INVITE out and unanswered",
 }
+ROW_TEXT2 = {**ROW_TEXT, "F11": "infotainment forges 100 calls and 100 SOS presses, paths world writable"}
 
 
 def load(path: pathlib.Path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-def qnx_runs() -> dict | None:
-    """Tallies the verdict files of the counted QNX campaign."""
-    metas = [load(p) for p in sorted(CAMPAIGN.glob("*/meta.json"))]
+def row_order(row: str) -> tuple[int, str]:
+    digits = re.match(r"F(\d+)(.*)", row)
+    return int(digits[1]), digits[2]
+
+
+def qnx_runs(campaign: str, images: tuple[str, ...], text: dict[str, str]) -> dict | None:
+    """Tallies the verdict files of one counted QNX campaign."""
+    metas = [load(p) for p in sorted((EVIDENCE / campaign).glob("*/meta.json"))]
     if not metas:
         return None
     tally: dict = collections.defaultdict(collections.Counter)
     for m in metas:
         tally[m["image"], m["row"]][m["verdict"]] += 1
-    order = sorted(tally, key=lambda k: (IMAGES.index(k[0]), int(k[1][1:])))
-    return {
-        "campaign": CAMPAIGN.name,
+    order = sorted(tally, key=lambda k: (images.index(k[0]), row_order(k[1])))
+    out = {
+        "campaign": campaign,
         "runs": len(metas),
         "void": sum(m["verdict"] == "VOID" for m in metas),
         "run_again_after_void": sum(m["attempt"] > 1 for m in metas),
-        "rows": [{"image": i, "row": r, "description": ROW_TEXT[r], "runs": sum(tally[i, r].values()),
+        "rows": [{"image": i, "row": r, "description": text[r], "runs": sum(tally[i, r].values()),
                   "passed": tally[i, r]["PASS"]} for i, r in order],
     }
+    forged = {m["image"]: {"said": m["guest_said"], "kernel": m.get("kernel_said", []), "incidents_at_desk": m["incidents_at_desk"]}
+              for m in metas if m["row"] == "F11" and "incidents_at_desk" in m}
+    if forged:
+        out["forgery"] = forged
+    states = collections.Counter(m["kernel_state"] for m in metas if m.get("kernel_state"))
+    if states:
+        out["kernel_states"] = dict(sorted(states.items()))
+    return out
 
 
 def facts() -> dict:
@@ -83,7 +102,8 @@ def facts() -> dict:
             "synthetic_events": noncrash["synthetic"]["events"],
             "synthetic_events_that_called": noncrash["synthetic"]["called"],
         },
-        "qnx": qnx_runs(),
+        "qnx": qnx_runs("counted-1", IMAGES, ROW_TEXT),
+        "qnx2": qnx_runs("counted-2", IMAGES2, ROW_TEXT2),
     }
 
 

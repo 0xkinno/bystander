@@ -15,8 +15,9 @@ import Judges from './pages/Judges'
 
 const Desk = lazy(() => import('./pages/Desk'))
 const Lab = lazy(() => import('./pages/Lab'))
+const Codelab = lazy(() => import('./pages/Codelab'))
 
-const LINKS = [['/', 'The call'], ['/desk', 'Desk'], ['/lab', 'Crash lab'], ['/evidence', 'Evidence'], ['/judges', 'For judges']]
+const LINKS = [['/', 'The call'], ['/desk', 'Desk'], ['/lab', 'Crash lab'], ['/evidence', 'Evidence'], ['/codelab', 'Codelab'], ['/judges', 'For judges']]
 
 function Nav({ onTour }: { onTour: () => void }) {
   const [open, setOpen] = useState(false)
@@ -66,6 +67,7 @@ function App() {
             <Route path="/desk" element={<Desk />} />
             <Route path="/lab" element={<Lab />} />
             <Route path="/evidence" element={<Evidence />} />
+            <Route path="/codelab" element={<Codelab />} />
             <Route path="/judges" element={<Judges onTour={start} />} />
             <Route path="*" element={<Home onTour={start} />} />
           </Routes>

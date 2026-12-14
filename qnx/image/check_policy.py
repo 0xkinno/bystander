@@ -18,8 +18,9 @@ POLICY = pathlib.Path(__file__).with_name("bystander.secpol")
 SERVICES = ("ecall_t", "modem_t", "gnss_t", "rcm_t", "ham_t")
 NAMES = {"/dev/ecall/trigger": "ecall_t", "/dev/ecall/status": "ecall_t", "/dev/ecall/incident": "ecall_t",
          "/dev/modem0": "modem_t", "/dev/gnss": "gnss_t", "/dev/rcm": "rcm_t"}
-FORBIDDEN_FOR_INFOTAINMENT = ("priority", "spawn", "mem_phys", "setuid", "setgid", "settypeid", "io",
-                              "interrupt", "signal", "xprocess_debug")
+FORBIDDEN_FOR_INFOTAINMENT = ("priority", "spawn", "mem_phys", "settypeid", "io", "interrupt", "signal",
+                              "xprocess_debug")
+OWN_USER = "710"  # it may give up root for this user and nothing else
 
 
 class Policy:
@@ -28,6 +29,7 @@ class Policy:
         self.connect: dict[str, set[str]] = collections.defaultdict(set)   # target -> sources
         self.abilities: dict[str, set[str]] = collections.defaultdict(set)  # type -> ability names
         self.settype: dict[str, set[str]] = collections.defaultdict(set)    # target type -> who may set it
+        self.values: dict[tuple[str, str], set[str]] = collections.defaultdict(set)
         self.attach: dict[str, set[str]] = collections.defaultdict(set)     # path -> types
         for source, target in re.findall(r"\ballow\s+(\w+)\s+(\w+):channel\s+connect\s*;", text):
             self.connect[target].add(source)
@@ -35,6 +37,7 @@ class Policy:
             for item in body.split():
                 name, _, values = item.partition(":")
                 self.abilities[source].add(name)
+                self.values[source, name] |= set(filter(None, values.split(","))) or {"any"}
                 for value in filter(None, values.split(",")):
                     if name == "channel_connect":
                         self.connect[value].add(source)
@@ -59,6 +62,9 @@ def problems(text: str) -> list[str]:
     held = [a for a in FORBIDDEN_FOR_INFOTAINMENT if a in p.abilities["ivi_t"]]
     if held:
         bad.append(f"rule 4: ivi_t holds {held}")
+    for name in ("setuid", "setgid"):
+        if name in p.abilities["ivi_t"] and p.values["ivi_t", name] != {OWN_USER}:
+            bad.append(f"rule 4: ivi_t may {name} to {sorted(p.values['ivi_t', name])}, not only {OWN_USER}")
     reached = [t for t in SERVICES + ("slm_t",) if "ivi_t" in p.connect[t]]
     if reached:
         bad.append(f"rule 4: ivi_t may connect to {reached}")

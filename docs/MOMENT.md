@@ -23,3 +23,15 @@ was not measured instead of being given a number that is too small.
 **Which side is the driver's.** The crash recordings are of left-hand drive vehicles, struck on their left side in the
 side tests, so the service describes a left-hand drive car. Ireland drives on the other side; a production car takes
 this from its own build record.
+
+## Two things that happen to car computers
+
+The campaign's last two failure rows stand in for faults that have been reported in cars on the road. They are
+imitations of the effect, not of the cause.
+
+| Row | What the test does | A public account of the same kind of fault |
+|---|---|---|
+| F15 | after the reset the system file system is gone | Tesla recall 21V-035: a media control unit whose flash memory wore out stopped working ([NHTSA recall report](https://static.nhtsa.gov/odi/rcl/2021/RCLRPT-21V035-4682.PDF)) |
+| F16 | after the reset the start-up hangs on a damaged state file | 2022: broadcast images without file extensions left some Mazda infotainment units restarting again and again ([The Register](https://www.theregister.com/2022/02/10/mazda_radios_images/)) |
+
+Neither report concerns an emergency call, and neither maker is connected with this project.

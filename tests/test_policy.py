@@ -19,6 +19,8 @@ def test_the_shipped_policy_holds_every_rule():
     "allow ivi_t self:ability {\n    priority:0-63\n};",
     "allow ivi_t self:ability {\n    channel_connect:ecall_t\n};",
     "allow console_t self:ability {\n    settypeid:ecall_t\n};",
+    "allow ivi_t self:ability {\n    setuid:700\n};",
+    "allow ivi_t self:ability {\n    setgid\n};",
 ])
 def test_an_added_permission_is_caught(line):
     assert problems(TEXT + "\n" + line + "\n")

@@ -1,8 +1,8 @@
 /*
  * bxhold: places a fault by kernel state instead of by time.
  *
- *   bxhold kill NAME     stop the process, report what its first thread is
- *                        doing as the kernel sees it, then SIGKILL it
+ *   bxhold kill NAME     report what its first thread is doing as the kernel
+ *                        sees it, stop the process, then SIGKILL it
  *   bxhold hold NAME     stop it, report, and keep it stopped until this tool
  *                        ends (the host resets the machine while it is held)
  *
@@ -71,15 +71,18 @@ int main(int argc, char **argv)
     }
     procfs_status status;
     memset(&status, 0, sizeof status);
-    int rc = devctl(fd, DCMD_PROC_STOP, &status, sizeof status, NULL);
-    if (rc != EOK) {
-        fprintf(stderr, "bxhold: cannot stop %s: %s\n", argv[2], strerror(rc));
-        return 1;
-    }
+    /* Read the state first: stopping the process would change what it reports. */
     status.tid = 1;
-    rc = devctl(fd, DCMD_PROC_TIDSTATUS, &status, sizeof status, NULL);
+    int rc = devctl(fd, DCMD_PROC_TIDSTATUS, &status, sizeof status, NULL);
     if (rc != EOK) {
         fprintf(stderr, "bxhold: no thread status: %s\n", strerror(rc));
+        return 1;
+    }
+    procfs_status stopped;
+    memset(&stopped, 0, sizeof stopped);
+    rc = devctl(fd, DCMD_PROC_STOP, &stopped, sizeof stopped, NULL);
+    if (rc != EOK) {
+        fprintf(stderr, "bxhold: cannot stop %s: %s\n", argv[2], strerror(rc));
         return 1;
     }
     printf("bxhold: %s thread 1 held in ", argv[2]);

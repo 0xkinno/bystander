@@ -25,6 +25,8 @@ type console_t;
 type default;
 type ivi_t;
 type link_t;
+type trace_t;
+type mon_t;
 type devb_t;
 type devb_t__run;
 type devc_pty_t;
@@ -164,6 +166,8 @@ allow tech_t pipe_t:channel connect;
 
 # === Infotainment: nothing ================================================================
 allow ivi_t self:ability {
+    setuid:710
+    setgid:710
     prot_exec
     map_fixed
 };
@@ -192,7 +196,7 @@ allow ham_t dumper_t:channel connect;
 allow ham_t slogger_t:channel connect;
 derive_type ham_t run ham_t__run;
 allow ham_t__run self:ability {
-    priority:0-30
+    priority:0-253
     signal
 };
 allow ham_t__run dumper_t:channel connect;
@@ -233,6 +237,49 @@ allow link_t io_sock_t:channel connect;
 allow link_t pci_server_t:channel connect;
 allow link_t slogger_t:channel connect;
 
+# === Programs that the ordinary-layout test image reads from the system disk ===============
+allow gnss_t devb_t:channel connect;
+allow rcm_t devb_t:channel connect;
+allow modem_t devb_t:channel connect;
+allow ham_t devb_t:channel connect;
+allow ham_t__run devb_t:channel connect;
+allow random_t devb_t:channel connect;
+allow io_sock_t devb_t:channel connect;
+
+# === Kernel trace logger, started only by images built with --trace ==========================
+allow_attach trace_t {
+    /dev/name/local/_tracelog
+    /dev/tracelogger
+};
+allow trace_t self:ability {
+    trace
+    interrupt
+    mem_lock
+    map_fixed
+    prot_exec
+    pathspace
+    public_channel
+    xprocess_query
+};
+allow trace_t slogger_t:channel connect;
+
+# === Policy monitor, started only by images built with --monitor (the refusal tests) =========
+allow_attach mon_t {
+    /dev/name/local/_tracelog
+    /dev/tracelogger
+};
+allow mon_t self:ability {
+    trace
+    map_fixed
+    prot_exec
+    xprocess_query
+    interrupt
+    pathspace
+    public_channel
+    mem_lock
+};
+allow mon_t slogger_t:channel connect;
+
 # === Test console ==========================================================================
 allow console_t self:ability {
     spawn
@@ -245,6 +292,8 @@ allow console_t self:ability {
     xprocess_debug
     xprocess_mem_read
     network/jailroot
+    setuid:710
+    setgid:710
     settypeid:tech_t,ivi_t
 };
 allow console_t random_t:channel connect;

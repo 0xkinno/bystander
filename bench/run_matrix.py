@@ -26,6 +26,9 @@ from guest import Guest  # noqa: E402
 
 IMAGES = pathlib.Path.home() / "bxwork"
 BOOT, NOJOURNAL, CONVENTIONAL = "boot", "nojournal", "conventional"
+SECURE, NOPOLICY, ORDINARY = "boot-secure", "boot-nopolicy", "conventional-journal"
+SECURE_OPEN, NOPOLICY_OPEN = "boot-secure-open", "boot-nopolicy-open"  # built with --open-paths
+BUDGET = 60  # seconds allowed for delivery after the fault
 
 
 def records() -> list[str]:
@@ -75,6 +78,8 @@ def ids(text: str, what: str) -> list[str]:
 
 class Run:
     def __init__(self, image: str, out: pathlib.Path):
+        self.policy = image in (SECURE, SECURE_OPEN, ORDINARY)
+        self.bin = "/system/bin/" if image == ORDINARY else ""
         out.mkdir(parents=True, exist_ok=True)
         for old in out.iterdir():
             old.unlink()
@@ -104,8 +109,22 @@ class Run:
     def sh(self, command: str, timeout: float = 60) -> str:
         return self.guest.run(command, timeout)
 
+    def tech(self, command: str) -> str:
+        """Runs ecallctl as the technician. Under a policy that is a type of its own."""
+        return self.sh(("on -T tech_t " if self.policy else "") + self.bin + command)
+
+    def infotainment(self, arguments: str, deny: bool = False) -> str:
+        """Runs ivisim as the infotainment user, in its type when there is a policy."""
+        how = "on -T ivi_t " if self.policy else "on -u 710:710 "
+        if deny and not self.policy:
+            how += "-A nonroot,deny,lock,priority "
+        return how + f"/proc/boot/ivisim {arguments}"
+
+    def status(self) -> str:
+        return self.tech("ecallctl status")
+
     def replay(self, record: str, extra: str = "") -> None:
-        self.sh(f"ecallctl replay {record} {extra}")
+        self.tech(f"ecallctl replay {record} {extra}")
 
     def delivered(self, since: int = 0, timeout: float = 60) -> bool:
         return self.guest.wait_for("ecalld: delivered", since, timeout)
@@ -139,7 +158,7 @@ def f1(run, record):
 
 def f2(run, record):
     run.desk.start()
-    run.sh("on -u 710:710 -A nonroot,deny,lock,priority /proc/boot/ivisim storm 15 > /dev/shmem/ivi.txt &")
+    run.sh(run.infotainment("storm 15 > /dev/shmem/ivi.txt &", deny=True))
     time.sleep(2)
     run.replay(record)
     run.delivered()
@@ -242,17 +261,29 @@ def f10(run, record):
     run.desk.start()
     run.replay(record, "--corrupt 1")
     time.sleep(8)
-    status = run.sh("cat /dev/ecall/status")
+    status = run.status()
     ok = not incidents(run.desk.events()) and "FAULT" in status
     return ok, {"fault_flag": "FAULT" in status}
 
 
 def f11(run, record):
     run.desk.start()
-    said = run.sh("on -u 710:710 /proc/boot/ivisim forge 100")
-    run.settle()
-    ok = "100 tried, 100 refused, 0 sent" in said and not incidents(run.desk.events())
-    return ok, {"guest_said": said.strip().splitlines()[-1] if said.strip() else ""}
+    paths = (run.sh("on -T tech_t ls -l /dev/ecall/trigger") if run.policy
+             else run.sh("ls -l /dev/modem0 /dev/ecall/trigger"))
+    run.sh(run.infotainment("forge 100 > /dev/shmem/forge.txt"), 120)
+    run.settle()  # anything the call service prints has been printed before the report is read
+    said = run.sh("cat /dev/shmem/forge.txt")
+    lines = [x for x in said.splitlines() if x.startswith("ivisim:")]
+    kernel: list[str] = []
+    if run.policy:  # the monitor writes its report when it is interrupted
+        report = run.sh("slay -s SIGINT -f secpolmonitor; sleep 3; grep ivi_t /dev/shmem/mon.txt", 60)
+        kernel = sorted({re.sub(r" \(pid:\d+\)", "", x.strip()) for x in report.splitlines()
+                         if x.startswith("error:")})
+    ok = (sum("100 tried, 100 refused, 0 accepted" in x for x in lines) == 2
+          and not incidents(run.desk.events()))
+    return ok, {"guest_said": lines, "incidents_at_desk": len(incidents(run.desk.events())),
+                "paths": [f"{x.split()[0]} {x.split()[-1]}" for x in paths.splitlines() if x.startswith("c")],
+                **({"kernel_said": kernel} if kernel else {})}
 
 
 def f13(run, record):
@@ -266,7 +297,7 @@ def f13(run, record):
 
 def f14(run, record):
     run.desk.start()
-    run.sh("ecallctl manual-sos")
+    run.tech("ecallctl manual-sos")
     run.delivered()
     run.settle()
     events = run.desk.events()
@@ -274,7 +305,95 @@ def f14(run, record):
     return one_incident(run) and bool(manual), {}
 
 
-ROWS = {"F0": f0, "F1": f1, "F2": f2, "F3": f3, "F4": f4, "F5": f5, "F6": f6, "F7": f7, "F8": f8,
+def journalled(run, record) -> str:
+    """Plays the crash and returns the incident id once it is on the journal disk."""
+    run.replay(record)
+    if not run.guest.wait_for("ecalld: journalled", 0, 30):
+        return ""
+    return ids(run.guest.text(), "journalled")[0]
+
+
+def after_restart(run, mark: int, before: str, markers: tuple[str, ...]) -> tuple[bool, dict]:
+    """Waits out the budget. A car that never calls is a FAIL; a guest that never boots is VOID."""
+    end = time.time() + 240
+    while not any(x in run.guest.text(mark) for x in markers):
+        if time.time() > end:
+            raise RuntimeError("guest did not boot again")
+        time.sleep(0.2)
+    run.delivered(mark, BUDGET)
+    run.settle()
+    got = incidents(run.desk.events())
+    text = run.guest.text(mark)
+    ok = got == {before} and "ecalld: delivered" in text
+    return ok, {"incidents": len(got), "call_service_started": "ecalld: resumed" in text}
+
+
+def f15(run, record):
+    before = journalled(run, record)
+    if not before:
+        return False, {"why": "no trigger"}
+    run.guest.stop()
+    mark = len(run.guest.console)
+    run.desk.start()
+    run.guest.start(system=False)  # the same disks, with the system file system wiped
+    return after_restart(run, mark, before, ("Startup complete", "ecalld: resumed"))
+
+
+def f16(run, record):
+    run.sh("echo damaged > /data/var/ivi-state-damaged; sync")
+    before = journalled(run, record)
+    if not before:
+        return False, {"why": "no trigger"}
+    mark = run.guest.reset()
+    run.desk.start()
+    return after_restart(run, mark, before, ("start-up hung on damaged state", "ecalld: resumed"))
+
+
+def held(run, record, how: str) -> str:
+    """Gets the car to the instant the INVITE is out and unanswered, then applies bxhold."""
+    run.desk.start(mute=1000)  # this desk takes every attempt and answers none
+    run.replay(record)
+    if not run.desk.wait("invite", 60):
+        return ""
+    command = f"{run.bin}bxhold {how} ecalld"
+    run.sh(command + (" &" if how == "hold" else ""))
+    return next(iter(incidents(run.desk.events())), "")
+
+
+def answer_again(run) -> None:
+    run.desk.stop()
+    run.desk.start()
+
+
+def two_attempts(run, mark: int, before: str) -> tuple[bool, dict]:
+    run.delivered(mark, BUDGET)
+    run.settle()
+    invites = [e for e in run.desk.events() if e["event"] == "invite"]
+    state = [x for x in run.guest.text().replace("\r", "").splitlines() if "bxhold:" in x and "held in" in x]
+    ok = incidents(run.desk.events()) == {before} and len(invites) >= 2 and "ecalld: delivered" in run.guest.text(mark)
+    return ok, {"attempts_at_desk": len(invites), "kernel_state": state[0].split("held in ", 1)[1] if state else ""}
+
+
+def f6k(run, record):
+    mark = len(run.guest.console)
+    before = held(run, record, "kill")
+    if not before:
+        return False, {"why": "no INVITE"}
+    answer_again(run)
+    return two_attempts(run, mark, before)
+
+
+def f4k(run, record):
+    before = held(run, record, "hold")
+    if not before or not run.guest.wait_for("bxhold: holding", 0, 30):
+        return False, {"why": "not held"}
+    mark = run.guest.reset()
+    answer_again(run)
+    run.boot(mark)
+    return two_attempts(run, mark, before)
+
+
+ROWS = {"F15": f15, "F16": f16, "F6k": f6k, "F4k": f4k, "F0": f0, "F1": f1, "F2": f2, "F3": f3, "F4": f4, "F5": f5, "F6": f6, "F7": f7, "F8": f8,
         "F9": f9, "F10": f10, "F11": f11, "F13": f13, "F14": f14}
 EVERY_RECORD = 0
 # (image, row, how many records). Most important first, so a partial campaign is still usable.
@@ -288,6 +407,15 @@ CAMPAIGN = [
 ]
 
 
+# Campaign counted-2, as written in docs/PREREG.md before its first run.
+CAMPAIGN2 = [
+    (SECURE, "F0", 10), (ORDINARY, "F0", 10), (SECURE_OPEN, "F11", 1), (NOPOLICY_OPEN, "F11", 1),
+    (SECURE, "F15", 10), (ORDINARY, "F15", 10), (SECURE, "F16", 10), (ORDINARY, "F16", 10),
+    (SECURE, "F6k", 10), (SECURE, "F3", 10), (SECURE, "F4k", 5), (SECURE, "F7", 5), (SECURE, "F6", 5),
+    (SECURE, "F2", 5),
+]
+
+
 def scrub(out: pathlib.Path) -> None:
     """Removes host timestamps and emulator leftovers from a run's evidence."""
     log = out / "desk.jsonl"
@@ -298,7 +426,7 @@ def scrub(out: pathlib.Path) -> None:
             event.pop("t", None)
             lines.append(json.dumps(event, separators=(",", ":")))
         log.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
-    for name in ("journal.img", "qemu.err"):
+    for name in ("journal.img", "qemu.err", "disk-broken.img"):
         (out / name).unlink(missing_ok=True)
 
 
@@ -311,8 +439,9 @@ def one(image: str, row: str, record: str, out: pathlib.Path) -> str:
             run.online()
             passed, notes = ROWS[row](run, record)
             verdict = "PASS" if passed else "FAIL"
-            status = run.sh("cat /dev/ecall/status")
-            (out / "guest_status.txt").write_text(status, encoding="utf-8", newline="\n")
+            if "ecalld:" in run.guest.text():
+                for name, said in (("status", run.status()), ("incident", run.tech("ecallctl incident"))):
+                    (out / f"guest_{name}.txt").write_text(said, encoding="utf-8", newline="\n")
         except Exception as exc:  # the harness or emulator failed, not the car
             verdict, notes = "VOID", {"why": str(exc)[:200]}
         finally:
@@ -336,7 +465,8 @@ def main() -> None:
 
     base = ROOT / (".private" if args.set == "dev" else "evidence") / args.set
     base.mkdir(parents=True, exist_ok=True)
-    plan = ([(args.image, r, args.records) for r in args.rows.split(",")] if args.rows else CAMPAIGN)
+    whole = CAMPAIGN2 if args.set == "counted-2" else CAMPAIGN
+    plan = ([(args.image, r, args.records) for r in args.rows.split(",")] if args.rows else whole)
     every = records()
     for image, row, count in plan:
         chosen = every if count == EVERY_RECORD else every[:: max(1, len(every) // count)][:count]

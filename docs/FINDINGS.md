@@ -31,3 +31,17 @@ Things learned while building. Computer build unless stated.
 12. **The guest and the crash lab described different cars.** The guest had the driver on the left and the lab on the
     right, so one side-pole record read as driver side in one and the other side in the other, with a different injury
     estimate. Both now take the vehicle from one function in `core/`.
+13. **QNX: the drafted policy broke the network.** `secpolgenerate` recorded no permissions for the derived type the
+    network stack switches to after start-up (`io_sock_t__run`), and no program could open a socket once the switch
+    happened. The test images now leave the stack in its start-up type and do not request the switch.
+14. **QNX: a policy drafted from one layout does not fit another.** The standard start-up scripts use permissions
+    that were never recorded once the boot image took over the network. The ordinary-layout image now runs the same
+    link script as the boot image, started later from the system disk, so both run the same parts under one policy.
+15. **QNX: a monitor inside an enforced system needs its own type.** `secpolmonitor` wrote nothing until it ran as
+    its own type with the abilities to read the kernel trace; then it named each refusal (type, ability, target). It
+    also showed that the watchdog lacked the priority range it needs to end a hung service, which no drafted policy
+    had recorded because no hang happened while drafting.
+16. **Where the call service waits.** Held by the kernel while its INVITE is unanswered, its first thread is in
+    `STATE_RECEIVE` on its own channel: it never blocks on the modem, so the answer is something it collects later.
+17. **Not run: the Linux build path and a third-party SIP server.** `build.py` has a Linux branch, but Linux does not
+    start on the build machine, so it has not been run. For the same reason SIPp was not run against the car.

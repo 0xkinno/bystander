@@ -13,9 +13,11 @@
 ## 10 minutes
 1. Clone the repository.
 2. `pip install -r requirements.txt && make -C core test && python -m pytest`
-3. Read `core/src/journal.c`, then `core/src/fsm.c`, then `qnx/ecalld/ecalld.c`.
+3. `python tools/check_claims.py` recounts every number in the README from the result files.
+4. Read `core/src/journal.c`, then `core/src/fsm.c`, then `qnx/ecalld/ecalld.c`, then `qnx/image/bystander.secpol`.
 
 ## What is and is not proven
-The services run on a QNX 8.0 guest under software emulation; every counted run is in `evidence/counted-1`, with the
-pass rules in `docs/PREREG.md`. Other numbers come from a computer build and say so. Nothing has run on vehicle
-hardware, no kernel security policy is enabled, and no QNX timing is published.
+The services run on a QNX 8.0 guest under software emulation; every counted run is in `evidence/`, with the pass
+rules in `docs/PREREG.md`, written before each campaign. Other numbers come from a computer build and say so. Nothing
+has run on vehicle hardware, the sensor, modem, position and desk are stand-ins, the security policy was drafted for
+these test images and is not a certified one, and no QNX timing is published.

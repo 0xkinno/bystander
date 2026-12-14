@@ -8,7 +8,7 @@ import { preview } from 'vite'
 import { mkdirSync, writeFileSync } from 'node:fs'
 
 const sizes = [[390, 844], [412, 915], [768, 1024], [1280, 800], [1440, 900], [1920, 1080]]
-const pages = [['home', '/'], ['desk', '/desk'], ['lab', '/lab'], ['evidence', '/evidence'], ['judges', '/judges']]
+const pages = [['home', '/'], ['desk', '/desk'], ['lab', '/lab'], ['evidence', '/evidence'], ['judges', '/judges'], ['codelab', '/codelab']]
 const external = process.argv[2]
 const server = external ? null : await preview({ preview: { port: 4173, strictPort: true } })
 const base = (external ?? 'http://localhost:4173').replace(/\/$/, '')

@@ -1,0 +1,14 @@
+Order of the call service's kernel trace events on one run: image boot-secure with the trace logger,
+record 10662, reset right after the journal write. Times removed by tools/redact_timing.py.
+
+Trace taken before the reset:
+  1. armed
+  2. journalled
+  3. invite_sent (repeated)
+
+Trace taken after the reset (same journal disk, one incident at the desk):
+  1. resumed
+  2. invite_send_failed (repeated)
+  3. invite_sent
+  4. delivered
+  5. closed

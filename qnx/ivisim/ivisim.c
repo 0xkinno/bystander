@@ -10,6 +10,7 @@
  */
 #include <pthread.h>
 #include <signal.h>
+#include <unistd.h>
 
 #include "bx/bx.h"
 #include "proto.h"
@@ -104,8 +105,23 @@ static int forge(int tries)
     return sent || sos ? 1 : 0;
 }
 
+/* Started by its security type alone, it is still root; it becomes its own
+ * user before it does anything else. */
+static int become_infotainment(void)
+{
+    if (getuid() == 0 && (setgid(BX_UID_IVI) != 0 || setuid(BX_UID_IVI) != 0)) {
+        fprintf(stderr, "ivisim: cannot become user %d: %s\n", BX_UID_IVI, strerror(errno));
+        return -1;
+    }
+    printf("ivisim: running as user %d\n", (int)getuid());
+    return 0;
+}
+
 int main(int argc, char **argv)
 {
+    if (become_infotainment() != 0) {
+        return 1;
+    }
     const char *what = argc > 1 ? argv[1] : "storm";
     if (strcmp(what, "storm") == 0) {
         return storm(argc > 2 ? atoi(argv[2]) : 10);

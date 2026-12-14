@@ -4,6 +4,8 @@ import { Label } from '../components/Ui'
 const REPO = 'https://github.com/0xkinno/bystander/blob/main'
 
 const QNX_USE = [
+  ['Security policy, enforced by the kernel', 'qnx/image/bystander.secpol', 'With file permissions opened, a forged call reaches the desk'],
+  ['Service launcher in the boot image', 'qnx/image/slm-bystander.xml', 'The call does not come back when the system disk does not'],
   ['Resource manager and message passing', 'qnx/common/rm.c', 'No single owner for the trigger and incident files'],
   ['High availability manager client', 'qnx/ecalld/ecalld.c', 'A hung call service is never restarted'],
   ['Raw block journal with fsync', 'qnx/ecalld/ecalld.c', 'A reset erases the call'],
@@ -31,7 +33,7 @@ export default function Judges({ onTour }: { onTour: () => void }) {
           </tbody>
         </table>
       </div>
-      <p className="dim">Compiled for and run on a QNX 8.0 guest under software emulation; results are on the <Link to="/evidence">Evidence page</Link>. Kernel trace events are emitted but the campaign does not read them.</p>
+      <p className="dim">Compiled for and run on a QNX 8.0 guest under software emulation; results are on the <Link to="/evidence">Evidence page</Link>.</p>
     </div>
   )
 }

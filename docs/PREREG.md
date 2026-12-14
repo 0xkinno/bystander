@@ -46,3 +46,49 @@ shell stopped answering). A VOID run is run again once; runs still VOID are list
 
 **Publication.** Every counted run's console log, desk log and verdict is committed under evidence/counted-1/,
 including every FAIL. Desk logs carry no host timestamps.
+
+## Campaign counted-2
+
+Written and committed before the first counted-2 run. The counted-1 section above is unchanged.
+
+**What changed since counted-1.** Each program now runs as its own user. The images below that say "policy" enforce
+`qnx/image/bystander.secpol`. In the boot images the modem link (random, io-sock and its modules) is also in the boot
+image, with a fixed address. Development runs of every row were made before this section was written.
+
+**Target, records, one run, VOID.** As counted-1. A row that runs on n records takes every (42 / n)-th record of the
+list above in name order. Test 10911 stays in: its speed change is flagged as implausible, its call is not.
+
+**Images.**
+- boot-secure: services, their data and the modem link in the boot image; journal on a disk of its own; priority cap;
+  policy.
+- conventional-journal: the same programs, data and modem link script on /system, started after the rest of the
+  system; the same journal disk; the same policy.
+- boot-secure-open: boot-secure with the modem path and the trigger path made world writable, and `secpolmonitor`
+  recording refusals.
+- boot-nopolicy-open: boot-secure-open without any policy.
+
+**Rows and PASS rules.** Delivery must happen within 60 s of the guest being up again.
+
+| Row | Fault | PASS | Images and records |
+|---|---|---|---|
+| F0 | none | exactly one incident at the desk | boot-secure 10, conventional-journal 10 |
+| F2 | infotainment program saturates the CPUs and asks for priority 63 | one incident and the request refused | boot-secure 5 |
+| F3 | warm reset right after the journal line; desk unreachable until after the reset | one incident with the id written before it | boot-secure 10 |
+| F4k | warm reset while the call service is held by the kernel with the INVITE out and unanswered | one incident, at least two attempts, delivered | boot-secure 5 |
+| F6 | call service killed | restarted, one incident with the same id | boot-secure 5 |
+| F6k | call service killed while held by the kernel with the INVITE out and unanswered | one incident, at least two attempts, delivered | boot-secure 10 |
+| F7 | call service stopped (hung) | watchdog kills it, restarted, one incident with the same id | boot-secure 5 |
+| F11 | infotainment user tries 100 forged calls at the modem path and 100 forged SOS at the trigger path | 200 refused, no incident (the policy image also records the kernel's refusal lines) | boot-secure-open 1, boot-nopolicy-open 1 |
+| F15 | after the journal line, the machine is restarted with the system file system wiped | one incident with the id written before | boot-secure 10, conventional-journal 10 |
+| F16 | a damaged state file makes the system start-up hang after a warm reset | as F15 | boot-secure 10, conventional-journal 10 |
+
+**Expected.** boot-secure passes every row. conventional-journal passes F0 and fails F15 and F16, because nothing
+started from /system comes back. boot-nopolicy-open fails F11: with the permissions open and no policy, the forged
+calls are expected to reach the desk. These expected failures are the point of those rows and are published.
+
+**F4k and F6k.** The fault is placed by kernel state, not by time: `bxhold` stops the call service after the desk has
+logged the INVITE, prints the state the kernel reports for its first thread, then kills it or holds it for the reset.
+The desk answers no INVITE until that is done, and a fresh desk answers afterwards.
+
+**Publication.** Console log, desk log, status, incident text and verdict of every counted run under
+evidence/counted-2/, including every FAIL. No host timestamps.

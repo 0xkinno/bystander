@@ -56,7 +56,53 @@ function guestRuns() {
   return runs.sort((a, b) => b.set.localeCompare(a.set) || SHOWN.indexOf(a.row) - SHOWN.indexOf(b.row) || a.image.localeCompare(b.image))
 }
 
+// The codelab is written once, as Markdown; the site page is built from it. Only the forms it uses are handled.
+const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const inline = (s) => escape(s)
+  .replace(/`([^`]+)`/g, '<code>$1</code>')
+  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  .replace(/\[([^\]]+)\]\((https:[^)]+)\)/g, '<a href="$2">$1</a>')
+function codelab() {
+  const text = readFileSync(path.join(root, 'codelab/finish-the-job-after-a-reset/README.md'), 'utf8').replace(/\r/g, '')
+  const steps = text.split(/^## /m).slice(1).map((block) => {
+    const lines = block.split('\n')
+    const title = lines.shift()
+    const minutes = /^Duration: (\d+):/.test(lines[0]) ? Number(/(\d+):/.exec(lines.shift())[1]) : null
+    const html = []
+    let list = []
+    let para = []
+    const flush = () => {
+      if (para.length) html.push(`<p>${inline(para.join(' '))}</p>`)
+      if (list.length) html.push(`<ul class="plain">${list.map((x) => `<li>${inline(x)}</li>`).join('')}</ul>`)
+      para = []
+      list = []
+    }
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i]
+      if (line.startsWith('```')) {
+        flush()
+        const code = []
+        while (++i < lines.length && !lines[i].startsWith('```')) code.push(lines[i])
+        html.push(`<pre class="console" tabindex="0">${escape(code.join('\n'))}</pre>`)
+      } else if (line.startsWith('* ')) {
+        if (para.length) flush()
+        list.push(line.slice(2))
+      } else if (list.length && line.startsWith('  ')) {
+        list[list.length - 1] += ' ' + line.trim()
+      } else if (!line.trim()) {
+        flush()
+      } else {
+        para.push(line.trim())
+      }
+    }
+    flush()
+    return { title, minutes, html: html.join('') }
+  })
+  return { title: /^title: (.*)$/m.exec(text)[1], summary: /^summary: (.*)$/m.exec(text)[1], steps }
+}
+
 const out = [
+  ['src/data/codelab.json', Buffer.from(JSON.stringify(codelab()) + '\n')],
   ['src/data/guest-runs.json', Buffer.from(JSON.stringify(guestRuns()) + '\n')],
   ['src/data/facts.json', readFileSync(path.join(root, 'docs/FACTS.json'))],
   ['src/data/records.json', Buffer.from(JSON.stringify(records) + '\n')],
