@@ -3,6 +3,7 @@ import { familyName, run, stamp, type CrashRecord, type LabResult, type RunOptio
 import { PulseChart } from './PulseChart'
 import { Timeline } from './Timeline'
 import { RoadMap } from './RoadMap'
+import { Handover } from './IncidentSheet'
 
 type Fault = { id: string; label: string; after?: number; deskUp?: number }
 export const FAULTS: Fault[] = [
@@ -51,9 +52,8 @@ export function DeskReplay({ record, fault, journal, compact = false }: { record
   const [data, setData] = useState<{ result: LabResult; resetMs?: number } | null>(null)
   const [error, setError] = useState('')
   const [askMs, setAsk] = useState<number>()
-  const [dispatch, setDispatch] = useState('')
   const [nonce, setNonce] = useState(0)
-  useEffect(() => { setAsk(undefined); setDispatch('') }, [record.test, fault, journal])
+  useEffect(() => { setAsk(undefined) }, [record.test, fault, journal])
   useEffect(() => {
     let live = true
     setError('')
@@ -99,17 +99,21 @@ export function DeskReplay({ record, fault, journal, compact = false }: { record
               <div><dt>Attempts · message</dt><dd>{attempts} · no. {has('new_msd_received') ? m.message_id : 1}</dd></div>
             </dl>
             {!compact && (
+              <>
               <div className="actions">
                 <button className="btn ghost-night" disabled={askMs !== undefined || !has('delivered')} onClick={() => setAsk(1500)}>
                   {askMs === undefined ? 'Request new data' : 'New data requested'}
                 </button>
-                <label>Dispatch level (your decision)
-                  <select value={dispatch} onChange={(e) => setDispatch(e.target.value)}>
-                    <option value="">Not decided</option><option>assess</option><option>ambulance</option><option>ambulance and fire</option><option>all services</option>
-                  </select>
-                </label>
-                {dispatch && <p className="mono ok">Recorded: {dispatch}. The car never chooses this.</p>}
               </div>
+              <Handover key={`${record.test}-${fault}-${journal}`} data={{
+                incident: r.events.find((e) => e.what === 'journalled')?.detail ?? '', kind: `${m.automatic ? 'Automatic' : 'Manual'} eCall`,
+                position: `${m.latitude.toFixed(4)} N ${Math.abs(m.longitude).toFixed(4)} W`, heading: `${m.heading} degrees`,
+                vehicle: `${m.vin}, passenger car`, occupants: `${m.passengers} reported`, impact: impactName[m.impact] ?? String(m.impact),
+                speedChange: !record.plausible ? IMPLAUSIBLE : r.injury_band ? `${Math.hypot(r.dvx_kmh, r.dvy_kmh).toFixed(1)} km/h` : NOT_MEASURED,
+                injury: !record.plausible ? IMPLAUSIBLE : r.injury_band ? `${r.injury_band.replace('serious injury ', '')} (${(100 * r.injury_probability).toFixed(0)}%)` : NOT_MEASURED,
+                attempts: String(attempts), source: `Computer simulation of the same C core, NHTSA test ${record.test}`,
+              }} />
+              </>
             )}
           </>
         ) : (

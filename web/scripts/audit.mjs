@@ -73,13 +73,24 @@ for (let i = 1; i < 7; i++) {
 await page.getByRole('button', { name: 'Finish' }).click()
 const tourOk = await page.locator('.caption').waitFor({ state: 'detached', timeout: 5000 }).then(() => true, () => false)
 await page.goto(base + '/desk', { waitUntil: 'networkidle' })
+// The default desk replays a recorded guest run and ends delivered, with a printable sheet.
+await page.locator('.desk-card .chip', { hasText: 'Delivered' }).waitFor({ timeout: 30000 })
+await page.selectOption('.actions select', 'ambulance')
+await page.screenshot({ path: 'test-results/desk-guest.png', fullPage: true })
+await page.emulateMedia({ media: 'print' })
+await page.evaluate(() => document.body.classList.add('printing-sheet'))
+await page.screenshot({ path: 'test-results/sheet-print.png' })
+const sheetOk = await page.locator('.sheet').isVisible()
+await page.emulateMedia({ media: 'screen' })
+if (!sheetOk) failures++
+await page.goto(base + '/desk?source=sim', { waitUntil: 'networkidle' })
 await page.getByRole('button', { name: 'Request new data' }).click({ timeout: 20000 })
 await page.getByText('Desk receives fresh data').waitFor({ timeout: 10000 })
 await page.selectOption('.actions select', 'ambulance')
 await page.screenshot({ path: 'test-results/desk-after-request.png' })
-await page.selectOption('.pickers label:nth-child(3) select', 'nojournal')
+await page.selectOption('.pickers label:nth-child(4) select', 'nojournal')
 await page.getByText('No incident reached the desk').waitFor({ timeout: 15000 })
-console.log(`flows: tour ${tourOk ? 'ok' : 'FAILED'}, request new data ok, journal removed shows lost call ok`)
+console.log(`flows: guest replay delivered, printable sheet ${sheetOk ? 'ok' : 'FAILED'}, tour ${tourOk ? 'ok' : 'FAILED'}, request new data ok, journal removed shows lost call ok`)
 if (!tourOk) failures++
 
 writeFileSync('test-results/audit.json', JSON.stringify(report, null, 1))

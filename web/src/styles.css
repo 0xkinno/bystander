@@ -150,7 +150,9 @@ dd { font-family: var(--mono); font-size: 13px; text-align: right; overflow-wrap
 label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; min-width: 0; }
 select { width: 100%; min-height: 42px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: 500 14px var(--body); }
 .night select, .night-page select { background: #1F1914; color: var(--paper); border-color: var(--line-n); }
-.pickers { display: grid; grid-template-columns: 2fr 1.4fr 1fr; gap: 14px; margin-bottom: 20px; }
+.pickers { display: grid; grid-template-columns: 1.4fr 2fr 1.4fr 1fr; gap: 14px; margin-bottom: 20px; }
+.pickers .span-rest { grid-column: 2 / -1; }
+@media (max-width: 900px) { .pickers .span-rest { grid-column: auto; } }
 
 /* chart and timeline */
 .chart svg { display: block; touch-action: pan-y; }
@@ -227,4 +229,19 @@ tr.ablation { background: #F3DDD5; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* recorded guest console */
+.console { margin: 12px 0 8px; padding: 14px 16px; background: var(--night); color: #BFB2A2; border: 1px solid var(--line-n); border-radius: 12px; font: 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.console.tall { height: 340px; overflow: auto; }
+.console .ours { color: var(--paper); }
+.console .mark { display: block; margin: 8px 0; padding: 4px 0; border-block: 1px dashed var(--amber); color: var(--amber); }
+/* printed hand-off: only the sheet goes on paper */
+.sheet { display: none; }
+@media print {
+  body.printing-sheet * { visibility: hidden; }
+  body.printing-sheet .sheet, body.printing-sheet .sheet * { visibility: visible; }
+  body.printing-sheet .sheet { display: table; position: fixed; left: 0; top: 0; width: 100%; border-collapse: collapse; background: #fff; color: #000; font: 12pt/1.4 Georgia, serif; }
+  .sheet caption { text-align: left; font-weight: 700; margin-bottom: 12px; }
+  .sheet th, .sheet td { border: 1px solid #000; padding: 6px 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 }

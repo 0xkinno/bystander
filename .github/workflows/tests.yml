@@ -15,6 +15,7 @@ jobs:
       - run: python bench/fetch_nhtsa.py --verify
       - run: python -m bench.host_matrix
       - run: python -m bench.facts --check
+      - run: python qnx/image/check_policy.py
       - run: python tools/check_copy.py
   web:
     runs-on: ubuntu-latest

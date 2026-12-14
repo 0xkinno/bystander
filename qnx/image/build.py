@@ -80,8 +80,6 @@ def link_script(secure: bool) -> list[str]:
         "if_up -p -r 20 vtnet0",
         "ifconfig vtnet0 10.0.2.15 netmask 255.255.255.0 up",
     ]
-    if secure:
-        script.append("sysctl -w qnx.sec.transition=1 >/dev/null")
     return script
 
 
@@ -117,7 +115,6 @@ def snippets(layout: str, journal: bool, secpol: str, trace: bool, desk: str | N
                 entry("io-sock", target / "sbin" / "io-sock"),
                 entry("ifconfig", target / "sbin" / "ifconfig"),
                 entry("if_up", target / "usr" / "sbin" / "if_up"),
-                entry("sysctl", target / "sbin" / "sysctl"),
                 entry("mods-pci.so", target / "lib" / "dll" / "mods-pci.so"),
                 entry("mods-phy.so", target / "lib" / "dll" / "mods-phy.so"),
                 entry("devs-vtnet_pci.so", target / "lib" / "dll" / "devs-vtnet_pci.so"),
@@ -126,7 +123,7 @@ def snippets(layout: str, journal: bool, secpol: str, trace: bool, desk: str | N
         if trace:
             start.append(as_type(secure, "trace_t") + "tracelogger -n 0 -s 40 -f /dev/shmem/boot.kev &")
         start.append(as_type(secure, "slm_t") + "/proc/boot/slm -R 120/min /proc/boot/slm-bystander.xml &")
-        start.append("ksh /proc/boot/bxlink.sh &")
+        start.append(as_type(secure, "link_t") + "ksh /proc/boot/bxlink.sh &")
         return {
             "ifs_files.custom": "\n".join(ifs) + "\n",
             "ifs_start.custom": "\n".join(start) + "\n",
