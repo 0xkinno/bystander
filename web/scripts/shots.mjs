@@ -12,14 +12,14 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, red
 const shot = async (path, file, ready, scrollTo) => {
   await page.goto(base + path, { waitUntil: 'networkidle' })
   await page.waitForSelector(ready)
-  if (scrollTo) await page.evaluate((s) => window.scrollTo(0, document.querySelector(s).getBoundingClientRect().top + scrollY - 80), scrollTo)
+  if (scrollTo) await page.locator(scrollTo).first().evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 80))
   await page.waitForTimeout(1200)
   await page.screenshot({ path: `../docs/img/${file}` })
 }
 await shot('/', 'banner.png', '.scene')
 await shot('/', 'moment.png', '.moment', '[data-tour="moment"]')
-await shot('/desk?fault=H0', 'desk.png', '.desk-card dl', '.pickers')
+await shot('/desk', 'desk.png', '.desk-card dl', '.pickers')
 await shot('/lab', 'lab.png', '.verdict', '.lab')
-await shot('/evidence', 'evidence.png', 'table', 'main h2')
+await shot('/evidence', 'evidence.png', 'table', 'h2:has-text("Kernel refusal")')
 await browser.close()
 server?.httpServer.close()
