@@ -14,8 +14,9 @@ export const FAULTS: Fault[] = [
 ]
 
 const NOT_MEASURED = 'not measured, reset cut the pulse'
+export const IMPLAUSIBLE = 'sensor data implausible, not reported'
 
-export const impactName = ['Unknown', 'None', 'Front', 'Rear', 'Driver side', 'Other side', 'Other']
+export const impactName = ['Unknown', 'None', 'Front', 'Rear', 'Driver side (near side)', 'Passenger side (far side)', 'Other']
 
 export async function replay(record: CrashRecord, fault: string, journal: boolean, askMs?: number) {
   const base = await run(record)
@@ -93,8 +94,8 @@ export function DeskReplay({ record, fault, journal, compact = false }: { record
               <div><dt>VIN</dt><dd>{m.vin}</dd></div>
               <div><dt>Occupants</dt><dd>{m.passengers} reported</dd></div>
               <div><dt>Impact</dt><dd>{impactName[m.impact] ?? m.impact}</dd></div>
-              <div><dt>Speed change</dt><dd>{r.injury_band ? `${Math.hypot(r.dvx_kmh, r.dvy_kmh).toFixed(1)} km/h` : NOT_MEASURED}</dd></div>
-              <div><dt>Serious injury</dt><dd>{r.injury_band ? `${r.injury_band.replace('serious injury ', '')} (${(100 * r.injury_probability).toFixed(0)}%)` : NOT_MEASURED}</dd></div>
+              <div><dt>Speed change</dt><dd>{!record.plausible ? IMPLAUSIBLE : r.injury_band ? `${Math.hypot(r.dvx_kmh, r.dvy_kmh).toFixed(1)} km/h` : NOT_MEASURED}</dd></div>
+              <div><dt>Serious injury</dt><dd>{!record.plausible ? IMPLAUSIBLE : r.injury_band ? `${r.injury_band.replace('serious injury ', '')} (${(100 * r.injury_probability).toFixed(0)}%)` : NOT_MEASURED}</dd></div>
               <div><dt>Attempts · message</dt><dd>{attempts} · no. {has('new_msd_received') ? m.message_id : 1}</dd></div>
             </dl>
             {!compact && (
@@ -127,7 +128,7 @@ export function DeskReplay({ record, fault, journal, compact = false }: { record
       <div className="panel night span2">
         <div className="row between"><h2 className="small">What happened</h2><button className="linkbtn" onClick={() => { setAsk(undefined); setNonce((n) => n + 1) }}>Replay</button></div>
         <Timeline events={r.events} upTo={t} />
-        {!compact && <p className="dim note">Produced in your browser by the same C code the car runs, with a simulated car, network and desk. Times are simulated and are not QNX measurements. MSD: <code className="wrap-any">{r.msd_hex}</code></p>}
+        {!compact && <p className="dim note">Produced in your browser by the same C code the car runs, with a simulated car, network and desk. Times are simulated and are not QNX measurements. {record.plausible && <>MSD: <code className="wrap-any">{r.msd_hex}</code></>}</p>}
       </div>
     </div>
   )

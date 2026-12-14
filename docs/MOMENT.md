@@ -19,3 +19,7 @@ results of this project.
 
 What Bystander changes: the call-taker receives one incident for one crash, even across a restart, and is told what
 was not measured instead of being given a number that is too small.
+
+**Which side is the driver's.** The crash recordings are of left-hand drive vehicles, struck on their left side in the
+side tests, so the service describes a left-hand drive car. Ireland drives on the other side; a production car takes
+this from its own build record.

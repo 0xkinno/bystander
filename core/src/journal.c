@@ -29,7 +29,9 @@ int bx_journal_load(const bx_journal_io_t *io, bx_record_t *out, int *slot_out)
     int b = read_slot(io, 1, &r[1]);
     int pick = -1;
     if (a == 1 && b == 1) {
-        pick = r[1].seq > r[0].seq ? 1 : 0;
+        /* Serial number arithmetic: the newer slot stays newer when the
+         * counter wraps. */
+        pick = (int64_t)(r[1].seq - r[0].seq) > 0 ? 1 : 0;
     } else if (a == 1) {
         pick = 0;
     } else if (b == 1) {

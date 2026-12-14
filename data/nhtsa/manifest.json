@@ -854,7 +854,9 @@
     }
    },
    "file": "pulses/10911.bin",
-   "sha256": "16dd39efa0c7dfdab1a5a6c57343716f2b071b841ae1b1c7fd09771f0fa9eca5"
+   "sha256": "16dd39efa0c7dfdab1a5a6c57343716f2b071b841ae1b1c7fd09771f0fa9eca5",
+   "plausible": false,
+   "reason": "speed change 3.1 x closing speed: channel fault"
   },
   {
    "test_no": 10913,
@@ -1369,7 +1371,9 @@
     }
    },
    "file": "pulses/10993.bin",
-   "sha256": "218c64c322128bb5ce5ab3e287505c1a5e6caea4b9d1d52e21f0173cf2108707"
+   "sha256": "218c64c322128bb5ce5ab3e287505c1a5e6caea4b9d1d52e21f0173cf2108707",
+   "plausible": false,
+   "reason": "speed change 1.3 x closing speed: channel fault"
   },
   {
    "test_no": 10996,

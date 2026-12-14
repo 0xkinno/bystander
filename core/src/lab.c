@@ -146,7 +146,7 @@ static void desk_receive(void)
 const char *bx_lab_run(const int16_t *pulse, int n, int t0_ms, int reset_ms, int journal_on,
                        int desk_up_ms, int ask_ms)
 {
-    bx_vehicle_t car = {"WVWZZZ3CZWE000001", BX_VEH_M1, BX_PROP_GASOLINE, 1, 1, 0, 0};
+    const bx_vehicle_t car = *bx_vehicle_default();
     bx_fix_t fix = {53.908200, -9.429033, 272.0, 1, 53.908194, -9.428728, 53.908169, -9.428426, 1};
     uint8_t id[16] = {0x6f, 0x1c, 0x42, 0x9a, 0x0d, 0x3e, 0x4b, 0x71,
                       0x92, 0x55, 0xc8, 0x14, 0x7a, 0x20, 0x9b, 0xe2};

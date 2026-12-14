@@ -247,6 +247,11 @@ typedef struct {
     int test_call;
 } bx_vehicle_t;
 
+/* The one vehicle this build describes. The guest service and the crash lab
+ * both take it from here, so a recording names the same struck side in both.
+ * The crash recordings are of left-hand drive vehicles. */
+const bx_vehicle_t *bx_vehicle_default(void);
+
 /* trigger may be NULL for a manual call, which carries no additional data. */
 void bx_msd_build(bx_msd_t *m, const bx_vehicle_t *v, const bx_fix_t *fix,
                   const bx_trigger_t *trigger, uint32_t unix_time);

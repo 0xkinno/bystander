@@ -19,6 +19,20 @@ static void delta(double lat, double lon, double ref_lat, double ref_lon, int16_
     *dlon = (int16_t)clampi((lon - ref_lon) * 36000.0, -512, 511);
 }
 
+const bx_vehicle_t *bx_vehicle_default(void)
+{
+    static const bx_vehicle_t car = {
+        .vin = "WVWZZZ3CZWE000001",
+        .vehicle_type = BX_VEH_M1,
+        .propulsion = BX_PROP_GASOLINE,
+        .passengers = 1,
+        .all_belted = 1,
+        .driver_on_left = 1,
+        .test_call = 0,
+    };
+    return &car;
+}
+
 void bx_msd_build(bx_msd_t *m, const bx_vehicle_t *v, const bx_fix_t *fix,
                   const bx_trigger_t *trigger, uint32_t unix_time)
 {

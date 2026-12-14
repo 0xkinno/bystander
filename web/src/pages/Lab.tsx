@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { records, recordLabel, run, stamp, type LabResult } from '../lib/core'
 import { PulseChart } from '../components/PulseChart'
 import { Timeline } from '../components/Timeline'
-import { impactName } from '../components/DeskReplay'
+import { IMPLAUSIBLE, impactName } from '../components/DeskReplay'
 import { Label } from '../components/Ui'
 
 export default function Lab() {
@@ -55,7 +55,7 @@ export default function Lab() {
             <h2 className="small">The message sent (MSD)</h2>
             {r.msd ? (
               <>
-                <code className="hex">{r.msd_hex}</code>
+                <code className="hex">{record.plausible ? r.msd_hex : IMPLAUSIBLE}</code>
                 <dl>
                   <div><dt>VIN</dt><dd>{r.msd.vin}</dd></div>
                   <div><dt>Position</dt><dd>{r.msd.latitude.toFixed(4)}, {r.msd.longitude.toFixed(4)}</dd></div>

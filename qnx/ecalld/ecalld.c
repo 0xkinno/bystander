@@ -34,12 +34,6 @@ static uint32_t last_sequence;
 static double injury_p;
 static int have_estimate;
 
-static const bx_vehicle_t vehicle = {
-    "WVWZZZ3CZWE000001", BX_VEH_M1, BX_PROP_GASOLINE,
-    1, 1, 1, /* passengers, all belted, driver on the left: seat stand-in */
-    0
-};
-
 /* ---- Journal: two 512-byte slots on a raw device ------------------------ */
 static int journal_read(void *ctx, unsigned slot, void *buf, size_t len)
 {
@@ -131,7 +125,7 @@ static void start_call(int automatic)
     uint8_t id[16];
     uint64_t now = now_ms();
     new_incident_id(id);
-    bx_msd_build(&msd, &vehicle, &fix, automatic ? &trigger : NULL, (uint32_t)time(NULL));
+    bx_msd_build(&msd, bx_vehicle_default(), &fix, automatic ? &trigger : NULL, (uint32_t)time(NULL));
     /* Never send a half-measured crash: speed change and impact side are added
      * only once the pulse is complete (refine). A reset in between means the
      * desk is told nothing about them, not something too small. */
@@ -150,9 +144,9 @@ static void refine(void)
 {
     bx_msd_t msd;
     bx_fix_t fix = read_fix();
-    bx_msd_build(&msd, &vehicle, &fix, &trigger, (uint32_t)time(NULL));
+    bx_msd_build(&msd, bx_vehicle_default(), &fix, &trigger, (uint32_t)time(NULL));
     bx_fsm_refine(&fsm, &msd);
-    injury_p = bx_severity_of(&trigger, &vehicle);
+    injury_p = bx_severity_of(&trigger, bx_vehicle_default());
     have_estimate = 1;
 }
 
@@ -231,8 +225,8 @@ static int incident_text(char *buf, int cap)
     if (!fsm.have_record || bx_msd_decode(fsm.rec.msd, fsm.rec.msd_len, &m) != 0) {
         return snprintf(buf, (size_t)cap, "no incident\n");
     }
-    static const char *const impacts[] = {"unknown", "none", "front", "rear", "driver side",
-                                          "other side", "other"};
+    static const char *const impacts[] = {"unknown", "none", "front", "rear", "driver side (near side)",
+                                          "passenger side (far side)", "other"};
     int n = snprintf(buf, (size_t)cap,
                      "incident:     %s\n"
                      "message:      %u, %s%s\n"

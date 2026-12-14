@@ -164,6 +164,23 @@ def pick_channel(test_no: int, candidates: list[dict]) -> tuple[dict, list[float
     return None
 
 
+def plausibility(dv_kmh: float, closing_speed_kmh: float | None) -> str | None:
+    """A crash cannot change a car's speed by much more than the speed the two
+    things closed at. Above 1.25 times that, plus 3 km/h, the channel is bad."""
+    if not closing_speed_kmh or dv_kmh <= 1.25 * closing_speed_kmh + 3:
+        return None
+    return f"speed change {dv_kmh / closing_speed_kmh:.1f} x closing speed: channel fault"
+
+
+def mark(record: dict) -> dict:
+    reason = plausibility(record["peak_delta_v_150ms_kmh"], record.get("closing_speed_kmh"))
+    record.pop("plausible", None)
+    record.pop("reason", None)
+    if reason:
+        record.update(plausible=False, reason=reason)
+    return record
+
+
 def fetch_test(test_no: int, family: str, detail: dict) -> dict | None:
     vehicles = results(f"get-vehicle-info/{test_no}")
     if not vehicles:
@@ -248,7 +265,7 @@ def write(chosen: list[dict]) -> None:
         "selection_rule": "test numbers scanned from high to low; first tests per family with a "
                           "vehicle-mounted accelerometer whose 150 ms delta-V lies in 8..120 km/h; tests "
                           "whose X and Y files are byte-identical are left out",
-        "tests": sorted(chosen, key=lambda r: r["test_no"]),
+        "tests": sorted(map(mark, chosen), key=lambda r: r["test_no"]),
     }
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n")
 
@@ -264,6 +281,17 @@ def verify() -> int:
 if __name__ == "__main__":
     args = argparse.ArgumentParser()
     args.add_argument("--verify", action="store_true")
-    if args.parse_args().verify:
+    args.add_argument("--mark", action="store_true", help="apply the plausibility rule to the stored manifest")
+    chosen_action = args.parse_args()
+    if chosen_action.verify:
         sys.exit(verify())
-    collect()
+    if chosen_action.mark:
+        path = OUT / "manifest.json"
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        manifest["tests"] = [mark(r) for r in manifest["tests"]]
+        path.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n")
+        for r in manifest["tests"]:
+            if r.get("plausible") is False:
+                print(r["test_no"], r["reason"], r["peak_delta_v_150ms_kmh"], r["closing_speed_kmh"])
+    else:
+        collect()

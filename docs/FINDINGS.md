@@ -22,3 +22,12 @@ Things learned while building. Computer build unless stated.
 9. **QNX: `mkqnximage` kept an old image** when the output directory existed. The build script removes it first.
 10. **The ordinary-layout comparison is weaker than it looks.** It also lacks the journal, so it does not isolate
     what starting from the boot image changes, and without published timings this campaign cannot.
+11. **One public crash record reports a speed change three times its closing speed.** NHTSA test 10911: 100.9 km/h
+    within 150 ms at a closing speed of 32.5 km/h. No collision can do that, so the channel is bad. The rule now is:
+    a record whose speed change exceeds 1.25 times the closing speed plus 3 km/h is flagged, and neither its speed
+    change nor its injury band is shown. The rule also catches test 10993 (74.7 km/h at 56.4 km/h), only just over
+    the line. Both stay in the counted runs, which judge whether the call arrived, and the car itself cannot apply
+    the rule because it never knows the closing speed.
+12. **The guest and the crash lab described different cars.** The guest had the driver on the left and the lab on the
+    right, so one side-pole record read as driver side in one and the other side in the other, with a different injury
+    estimate. Both now take the vehicle from one function in `core/`.

@@ -11,7 +11,7 @@ const manifest = JSON.parse(readFileSync(path.join(root, 'data/nhtsa/manifest.js
 const records = manifest.tests.map((t) => ({
   test: t.test_no, family: t.family, file: t.file, make: t.make, model: t.model, year: t.model_year,
   title: t.test_type, speed: t.closing_speed_kmh, t0: t.t0_ms,
-  url: t.channels.X.url,
+  url: t.channels.X.url, plausible: t.plausible !== false,
 }))
 const track = readFileSync(path.join(root, 'data/gnss/track.csv'), 'utf8')
 const out = [

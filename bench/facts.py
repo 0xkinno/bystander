@@ -7,6 +7,7 @@ import argparse
 import collections
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -64,6 +65,8 @@ def facts() -> dict:
     return {
         "crash_records": len(manifest["tests"]),
         "crash_families": dict(sorted(families.items())),
+        "records_flagged_implausible": [t["test_no"] for t in manifest["tests"] if t.get("plausible") is False],
+        "tests": {"c_unit": len(re.findall(r"^    RUN\(", (ROOT / "core" / "tests" / "test_core.c").read_text(encoding="utf-8"), re.M))},
         "host": {
             "runs": sum(h[k]["runs"] for k in injected),
             "exactly_one": sum(h[k]["exactly_one_incident"] for k in injected),

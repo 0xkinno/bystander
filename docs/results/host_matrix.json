@@ -98,7 +98,7 @@
   {
    "test_no": 9779,
    "trigger_ms": 25,
-   "injury_band": "serious injury unlikely",
+   "injury_band": "serious injury possible",
    "outcomes": {
     "H0": {
      "incidents": 1,
@@ -377,7 +377,7 @@
   {
    "test_no": 10188,
    "trigger_ms": 29,
-   "injury_band": "serious injury unlikely",
+   "injury_band": "serious injury possible",
    "outcomes": {
     "H0": {
      "incidents": 1,
@@ -501,7 +501,7 @@
   {
    "test_no": 10662,
    "trigger_ms": 30,
-   "injury_band": "serious injury unlikely",
+   "injury_band": "serious injury possible",
    "outcomes": {
     "H0": {
      "incidents": 1,
@@ -718,7 +718,7 @@
   {
    "test_no": 10828,
    "trigger_ms": 21,
-   "injury_band": "serious injury unlikely",
+   "injury_band": "serious injury possible",
    "outcomes": {
     "H0": {
      "incidents": 1,
@@ -749,7 +749,7 @@
   {
    "test_no": 10829,
    "trigger_ms": 36,
-   "injury_band": "serious injury unlikely",
+   "injury_band": "serious injury possible",
    "outcomes": {
     "H0": {
      "incidents": 1,
@@ -997,7 +997,7 @@
   {
    "test_no": 10927,
    "trigger_ms": 23,
-   "injury_band": "serious injury unlikely",
+   "injury_band": "serious injury possible",
    "outcomes": {
     "H0": {
      "incidents": 1,
@@ -1245,7 +1245,7 @@
   {
    "test_no": 10983,
    "trigger_ms": 31,
-   "injury_band": "serious injury unlikely",
+   "injury_band": "serious injury possible",
    "outcomes": {
     "H0": {
      "incidents": 1,
@@ -1338,7 +1338,7 @@
   {
    "test_no": 10996,
    "trigger_ms": 26,
-   "injury_band": "serious injury unlikely",
+   "injury_band": "serious injury possible",
    "outcomes": {
     "H0": {
      "incidents": 1,
@@ -1369,7 +1369,7 @@
   {
    "test_no": 10997,
    "trigger_ms": 27,
-   "injury_band": "serious injury unlikely",
+   "injury_band": "serious injury possible",
    "outcomes": {
     "H0": {
      "incidents": 1,
