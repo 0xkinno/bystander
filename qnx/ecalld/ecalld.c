@@ -12,6 +12,7 @@
  *
  *   ecalld [-j journal-device] [-n] [-u uid]
  *     -j  raw device or file with two 512-byte slots   (default /dev/hd1)
+ *     -u  user to run as once everything is open (default 700, 0 stays root)
  *     -n  no journal (the conventional build and the ablation)
  */
 #include <ha/ham.h>
@@ -275,7 +276,7 @@ static void tick(void)
 
 int main(int argc, char **argv)
 {
-    int uid = 0, journal = 1, opt;
+    int uid = BX_UID_ECALL, journal = 1, opt;
     while ((opt = getopt(argc, argv, "j:nu:")) != -1) {
         if (opt == 'j') journal_path = optarg;
         else if (opt == 'n') journal = 0;
@@ -297,9 +298,9 @@ int main(int argc, char **argv)
     bx_trigger_init(&trigger, 10000.0);
 
     if (rm_init() != 0 ||
-        rm_add(PATH_TRIGGER, 0660, NULL, trigger_devctl) != 0 ||
-        rm_add(PATH_STATUS, 0444, status_text, NULL) != 0 ||
-        rm_add(PATH_INCIDENT, 0444, incident_text, NULL) != 0) {
+        rm_add(PATH_TRIGGER, 0660, BX_GID_TRIGGER, NULL, trigger_devctl) != 0 ||
+        rm_add(PATH_STATUS, 0444, 0, status_text, NULL) != 0 ||
+        rm_add(PATH_INCIDENT, 0444, 0, incident_text, NULL) != 0) {
         perror("ecalld: attach");
         return 1;
     }

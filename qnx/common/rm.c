@@ -11,6 +11,7 @@ struct node;
 #include <sys/iofunc.h>
 #include <sys/dispatch.h>
 #include <sys/neutrino.h>
+#include <secpol/secpol.h>
 
 #include "rm.h"
 
@@ -122,7 +123,7 @@ int rm_init(void)
     return 0;
 }
 
-int rm_add(const char *path, mode_t mode, rm_text_fn text, rm_devctl_fn devctl)
+int rm_add(const char *path, mode_t mode, gid_t gid, rm_text_fn text, rm_devctl_fn devctl)
 {
     if (n_nodes >= MAX_NODES) {
         return -1;
@@ -133,10 +134,11 @@ int rm_add(const char *path, mode_t mode, rm_text_fn text, rm_devctl_fn devctl)
     attr.nparts_max = 1;
     attr.msg_max_size = MSG_MAX;
     iofunc_attr_init(&node->attr, S_IFCHR | mode, NULL, NULL);
+    node->attr.gid = gid;
     node->text = text;
     node->devctl = devctl;
-    return resmgr_attach(dpp, &attr, path, _FTYPE_ANY, 0, &connect_funcs, &io_funcs, node) == -1
-               ? -1 : 0;
+    return secpol_resmgr_attach(NULL, dpp, &attr, path, _FTYPE_ANY, 0, &connect_funcs, &io_funcs,
+                                &node->attr, 0) == -1 ? -1 : 0;
 }
 
 int rm_every(int period_ms, int priority, rm_tick_fn tick)

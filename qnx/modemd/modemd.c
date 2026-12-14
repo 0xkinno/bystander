@@ -67,7 +67,7 @@ static void beat(void)
 int main(int argc, char **argv)
 {
     const char *host = "10.0.2.2";
-    int port = 5060, local = 5062, uid = 0, opt;
+    int port = 5060, local = 5062, uid = BX_UID_MODEM, opt;
     while ((opt = getopt(argc, argv, "h:p:l:u:")) != -1) {
         if (opt == 'h') host = optarg;
         else if (opt == 'p') port = atoi(optarg);
@@ -102,7 +102,7 @@ int main(int argc, char **argv)
         return 1;
     }
 
-    if (rm_init() != 0 || rm_add(PATH_MODEM, 0660, modem_text, modem_devctl) != 0) {
+    if (rm_init() != 0 || rm_add(PATH_MODEM, 0660, BX_UID_ECALL, modem_text, modem_devctl) != 0) {
         perror("modemd: attach");
         return 1;
     }

@@ -22,8 +22,24 @@ import threading
 import time
 
 QEMU = os.environ.get("QEMU", str(pathlib.Path.home() / "qemu" / "qemu-system-x86_64.exe"))
-SERIAL_PORT = 5520
-MONITOR_PORT = 5521
+# Two guests can run side by side if the second is given other ports.
+SERIAL_PORT = int(os.environ.get("BX_SERIAL", 5520))
+MONITOR_PORT = int(os.environ.get("BX_MONITOR", 5521))
+QNX6_SYSTEM = 0xB2  # partition type mkqnximage gives the system file system
+
+
+def without_system(disk: pathlib.Path, copy: pathlib.Path) -> None:
+    """A copy of the disk whose system file system is all zeroes: the storage that did not come back."""
+    data = bytearray(disk.read_bytes())
+    for i in range(4):
+        entry = data[446 + 16 * i:462 + 16 * i]
+        if entry[4] == QNX6_SYSTEM:
+            start = int.from_bytes(entry[8:12], "little") * 512
+            length = int.from_bytes(entry[12:16], "little") * 512
+            data[start:start + length] = bytes(length)
+            copy.write_bytes(data)
+            return
+    raise RuntimeError("no system partition on the disk")
 
 
 class Guest:
@@ -40,10 +56,15 @@ class Guest:
         self.monitor: socket.socket | None = None
         self.count = 0
 
-    def start(self) -> None:
+    def start(self, system: bool = True) -> None:
+        drive = "file=disk-qemu.vmdk,if=ide,index=0,snapshot=on"
+        if not system:
+            broken = self.work / "disk-broken.img"
+            without_system(self.image / "disk-qemu", broken)
+            drive = f"file={broken.as_posix()},if=ide,index=0,format=raw,snapshot=on"
         args = [
             QEMU, "-accel", "tcg", "-cpu", "max", "-machine", "pc", "-smp", "4", "-m", "2G",
-            "-drive", "file=disk-qemu.vmdk,if=ide,index=0,snapshot=on",
+            "-drive", drive,
             "-drive", f"file={self.journal.as_posix()},if=ide,index=1,format=raw,cache=writethrough",
             "-netdev", "user,id=net0", "-device", "virtio-net-pci,netdev=net0",
             "-object", "rng-builtin,id=rng0", "-device", "virtio-rng-pci,rng=rng0",

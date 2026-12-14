@@ -96,10 +96,6 @@ static void replay_once(void)
 static void *replayer(void *arg)
 {
     (void)arg;
-    struct sched_param sp;
-    memset(&sp, 0, sizeof sp);
-    sp.sched_priority = 62;
-    pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp);
     for (;;) {
         struct _pulse p;
         if (MsgReceivePulse(chid, &p, sizeof p, NULL) != 0 || p.code != PULSE_REPLAY) {
@@ -141,7 +137,7 @@ static int rcm_text(char *buf, int cap)
 
 int main(int argc, char **argv)
 {
-    int uid = 0, opt;
+    int uid = BX_UID_RCM, opt;
     while ((opt = getopt(argc, argv, "d:u:")) != -1) {
         if (opt == 'd') directory = optarg;
         else if (opt == 'u') uid = atoi(optarg);
@@ -149,15 +145,26 @@ int main(int argc, char **argv)
     chid = ChannelCreate(_NTO_CHF_PRIVATE);
     coid = ConnectAttach(0, 0, chid, _NTO_SIDE_CHANNEL, 0);
     pthread_t thread;
-    if (chid == -1 || coid == -1 || pthread_create(&thread, NULL, replayer, NULL) != 0) {
+    pthread_attr_t attr;
+    struct sched_param sp;
+    memset(&sp, 0, sizeof sp);
+    sp.sched_priority = 62;
+    pthread_attr_init(&attr);
+    pthread_attr_setinheritsched(&attr, PTHREAD_EXPLICIT_SCHED);
+    pthread_attr_setschedpolicy(&attr, SCHED_FIFO);
+    pthread_attr_setschedparam(&attr, &sp);
+    if (chid == -1 || coid == -1 || pthread_create(&thread, &attr, replayer, NULL) != 0) {
         perror("rcmsim: replay thread");
         return 1;
     }
-    if (rm_init() != 0 || rm_add(PATH_RCM, 0660, rcm_text, rcm_devctl) != 0) {
+    if (rm_init() != 0 || rm_add(PATH_RCM, 0660, BX_UID_TECH, rcm_text, rcm_devctl) != 0) {
         perror("rcmsim: attach");
         return 1;
     }
-    (void)uid; /* the replay thread needs the priority ability, so no lock here */
+    /* The replay thread already has its priority; nothing else is needed. */
+    if (setgid(BX_GID_TRIGGER) != 0 || (uid != 0 && setuid((uid_t)uid) != 0)) {
+        perror("rcmsim: drop privileges");
+    }
     rm_run();
     return 0;
 }

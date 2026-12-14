@@ -15,6 +15,17 @@
 #define PATH_GNSS "/dev/gnss"
 #define PATH_RCM "/dev/rcm"
 
+/* One user per program. Paths are owned by the group of the program that may
+ * command them, so file permissions say the same thing the security policy
+ * enforces. */
+#define BX_UID_ECALL 700
+#define BX_UID_RCM 701
+#define BX_UID_GNSS 702
+#define BX_UID_MODEM 703
+#define BX_UID_IVI 710
+#define BX_UID_TECH 720
+#define BX_GID_TRIGGER 750 /* the crash sensor and the technician */
+
 #define BX_BLOCK_SAMPLES 100 /* 10 ms at 10 kHz */
 
 /* rcmsim to ecalld: one block of accelerometer samples in 0.01 g. The CRC

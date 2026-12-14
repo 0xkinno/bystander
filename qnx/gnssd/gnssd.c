@@ -63,7 +63,7 @@ static void advance(void)
 int main(int argc, char **argv)
 {
     const char *file = "/proc/boot/track.csv";
-    int uid = 0, opt;
+    int uid = BX_UID_GNSS, opt;
     while ((opt = getopt(argc, argv, "f:u:")) != -1) {
         if (opt == 'f') file = optarg;
         else if (opt == 'u') uid = atoi(optarg);
@@ -81,7 +81,7 @@ int main(int argc, char **argv)
     if (n_fixes < 3) {
         fprintf(stderr, "gnssd: no track in %s; position will be reported untrusted\n", file);
     }
-    if (rm_init() != 0 || rm_add(PATH_GNSS, 0664, gnss_text, gnss_devctl) != 0) {
+    if (rm_init() != 0 || rm_add(PATH_GNSS, 0660, BX_UID_ECALL, gnss_text, gnss_devctl) != 0) {
         perror("gnssd: attach");
         return 1;
     }

@@ -17,7 +17,9 @@ typedef int (*rm_text_fn)(char *buf, int cap);
 typedef void (*rm_tick_fn)(void);
 
 int rm_init(void);
-int rm_add(const char *path, mode_t mode, rm_text_fn text, rm_devctl_fn devctl);
+/* gid owns the path. With a security policy on the image, secpol_resmgr_attach
+ * also applies the policy's mount_point rules to it. */
+int rm_add(const char *path, mode_t mode, gid_t gid, rm_text_fn text, rm_devctl_fn devctl);
 int rm_every(int period_ms, int priority, rm_tick_fn tick);
 void rm_run(void); /* never returns */
 

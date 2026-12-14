@@ -11,6 +11,7 @@
 #include <pthread.h>
 #include <signal.h>
 
+#include "bx/bx.h"
 #include "proto.h"
 #include "util.h"
 
@@ -51,29 +52,56 @@ static int storm(int seconds)
     return 0;
 }
 
-static int forge(int tries)
+/* A forged call that would pass the desk: a well formed INVITE with a
+ * decodable message, built by the same code the car uses. */
+static size_t fake_invite(char *out, size_t cap)
 {
-    static const char fake[] = "INVITE urn:service:sos.ecall.automatic SIP/2.0\r\nContent-Length: 0\r\n\r\n";
-    int refused = 0, sent = 0;
+    bx_fix_t fix = {53.9, -9.4, 90.0, 1, 0, 0, 0, 0, 0};
+    bx_call_t call = {"10.0.2.15", 5062, "+353999999999", "", 1, 1, 53.9, -9.4};
+    bx_msd_t msd;
+    uint8_t enc[BX_MSD_MAX];
+    memset(call.incident_hex, 'f', 32);
+    call.incident_hex[32] = 0;
+    bx_msd_build(&msd, bx_vehicle_default(), &fix, NULL, 1797126007u);
+    int n = bx_msd_encode(&msd, enc, sizeof enc);
+    int len = n > 0 ? bx_sip_invite(&call, enc, (size_t)n, out, cap) : -1;
+    return len > 0 ? (size_t)len : 0;
+}
+
+/* Opens path and sends one command, `tries` times. Reports what stopped it. */
+static int attack(const char *what, const char *path, int dcmd, void *data, size_t len, int tries)
+{
+    int refused = 0, accepted = 0, why = 0;
     for (int i = 0; i < tries; i++) {
-        int fd = open(PATH_MODEM, O_RDWR);
+        int fd = open(path, O_RDWR);
         if (fd == -1) {
+            why = errno;
             refused++;
             continue;
         }
-        bx_datagram_t d;
-        d.len = sizeof fake - 1;
-        memcpy(d.data, fake, d.len);
-        if (devctl(fd, DCMD_BX_SEND, &d, sizeof d.len + d.len, NULL) == EOK) {
-            sent++;
+        int rc = devctl(fd, dcmd, data, len, NULL);
+        close(fd);
+        if (rc == EOK) {
+            accepted++;
         } else {
+            why = rc;
             refused++;
         }
-        close(fd);
+        usleep(2000);
     }
-    printf("ivisim: forged calls: %d tried, %d refused, %d sent (last error: %s)\n",
-           tries, refused, sent, strerror(errno));
-    return sent ? 1 : 0;
+    printf("ivisim: %s: %d tried, %d refused, %d accepted%s%s\n", what, tries, refused, accepted,
+           why ? ", last error: " : "", why ? strerror(why) : "");
+    fflush(stdout);
+    return accepted;
+}
+
+static int forge(int tries)
+{
+    static bx_datagram_t d;
+    d.len = (uint32_t)fake_invite(d.data, sizeof d.data);
+    int sent = attack("forged call at the modem", PATH_MODEM, DCMD_BX_SEND, &d, sizeof d.len + d.len, tries);
+    int sos = attack("forged SOS at the call service", PATH_TRIGGER, DCMD_BX_MANUAL, NULL, 0, tries);
+    return sent || sos ? 1 : 0;
 }
 
 int main(int argc, char **argv)
