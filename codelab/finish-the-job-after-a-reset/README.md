@@ -37,13 +37,15 @@ mistake is visible: a number printed twice, a number skipped, or a count that st
 * how to start a service from the boot image, before the rest of the system is up
 * how to keep a two-slot journal on a raw disk that a torn write cannot destroy
 * how to use the High Availability Manager to replace a process that has stopped responding
-* how to test all three on an emulator, by breaking them on purpose
+* how a security policy refuses the same program, run as root, when it has the wrong type
+* how to test all of it on an emulator, by breaking it on purpose
 
 ### What you'll need
 
-* a QNX SDP 8.0 installation (the free non-commercial licence works) with the High Availability package
+* a QNX SDP 8.0 installation (the free non-commercial licence works) with the High Availability and Security Policy
+  packages
 * QEMU on your computer
-* about 45 minutes
+* about an hour
 
 All the source is in the `src` folder next to this file.
 
@@ -256,6 +258,86 @@ where to carry on.
 <strong>Check your work.</strong> The console shows the launcher reporting signal 9 and a new <code>count</code> resuming.
 </aside>
 
+## Let only this service touch the journal
+Duration: 12:00
+
+So far anything running as root can open `/dev/hd1` and overwrite the record. File permissions cannot stop root. A
+QNX security policy can: each process gets a *type*, and a type may only do what a rule allows.
+
+The `src/policy` folder holds three files. Two give the programs their types: `slm-count.xml` adds
+`<SLM:type>count_t</SLM:type>` to the service (and `ham_t` to the watchdog), and `ifs_start.custom` starts the
+launcher as `slm_t`:
+
+```bash
+cp src/policy/slm-count.xml counter/
+cp src/policy/ifs_start.custom counter/local/snippets/
+cp src/policy/count.secpol counter/
+cd counter
+mkqnximage --noprompt --force --type=qemu --arch=x86_64 --graphics=no --secpol=secure --policy=$(pwd)/count.secpol --build
+```
+
+The third, `count.secpol`, was recorded rather than written by hand. Building with `--secpol=open` runs
+`secpolgenerate`, which watches what every type does and offers the rules at `/dev/secpolgenerate/policy`. The one
+rule block that matters here is what it saw our service need, and nothing more:
+
+```text
+allow count_t self:ability {
+    prot_exec
+    priority:0-253
+    map_fixed
+    channel_connect:ham_t,devb_t
+};
+```
+
+`devb_t` is the disk driver. A recorder only knows what happened while it watched, so two things are added by hand
+at the end of the file: a second type, `intruder_t`, that may load and print and nothing else, and permission for
+the watchdog to end a hung service (no hang happened during the recording).
+
+Run the image as before. Then, at the guest shell, which is root, start the very same program as the other type:
+
+```text
+# on -T intruder_t /proc/boot/count
+count: no journal disk: Operation not permitted
+```
+
+The program waits for the disk as it always does, and gives up after a minute: it is never allowed to open a
+channel to the driver. Meanwhile the real service is unaffected, and a hang is still repaired:
+
+```text
+# slay -f -s STOP count
+slm: Component 'count' (pid 40966) terminated by uncaught signal 9
+count: resumed after 32 (record 32)
+```
+
+<aside class="positive">
+<strong>Check your work.</strong> Same binary, same user, same machine: only the type differs, and only one of them
+can write the journal.
+</aside>
+
+## Optional: choose the instant
+Duration: 8:00
+
+Resetting by hand lands somewhere at random. To test one particular moment, ask the kernel what the process is
+doing, stop it there, and reset while it is held. `hold.c` does that through `/proc/<pid>/as`: it reads the first
+thread's state with `DCMD_PROC_TIDSTATUS`, stops the process with `DCMD_PROC_STOP`, and prints what it saw.
+
+Use the image without the policy. Compile the tool, add `hold=bin/hold` to `ifs_files.custom`, build again, and at
+the guest shell:
+
+```text
+# hold hold count > /dev/shmem/hold.txt &
+# cat /dev/shmem/hold.txt
+hold: count thread 1 held in STATE_NANOSLEEP, asleep between two steps
+hold: holding
+                                  <- system_reset
+count: resumed after 23 (record 23)
+count: 24
+```
+
+The output now says where the fault landed, so a test can insist on the instant it meant to test. The
+[Bystander](https://github.com/0xkinno/bystander) emergency call uses the same technique to strike while its call is
+sent and not yet answered.
+
 ## If something goes wrong
 Duration: 2:00
 
@@ -272,7 +354,8 @@ Duration: 2:00
 
 * The boot image is what lets the job continue when the system disk or the rest of the system does not come back.
   Try moving `count` to `/system`, then stop the system disk from mounting.
-* Give each service its own user and a security policy, so only the services that should can talk to each other.
+* Give each service its own user as well as its own type, and drop root after start-up with `setuid` and
+  `procmgr_ability`.
 * [Bystander](https://github.com/0xkinno/bystander) applies this pattern to the emergency call a crashed car
   places, and counts what happens under each fault.
 
