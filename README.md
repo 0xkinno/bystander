@@ -186,6 +186,33 @@ desk:         200 OK, MSD acknowledged
 sensor:       0 blocks, 0 refused
 ```
 
+## The codelab
+
+**[Make a QNX 8.0 service finish its job after a warm reset](https://bystander-nine.vercel.app/codelab)** teaches the
+pattern behind Bystander on a job small enough to check by eye: counting to 120. A repeated, skipped or restarted
+number shows at once, and then you break the service on purpose.
+
+![The codelab rendered with claat: the security policy step](docs/img/codelab.png)
+
+| Step | What you break | What you see |
+|---|---|---|
+| Put it in the boot image | nothing yet | the service starts from the IFS, before the rest of the system |
+| Reset it in the middle | `system_reset` mid-count | it resumes from a two-slot journal on a raw disk |
+| Cut a write short | 16 bytes of a record, then stop | the older slot is used, nothing is skipped |
+| Replace it when it hangs | `slay -s STOP` | the High Availability Manager kills it, SLM restarts it, it resumes |
+| Let only this service touch the journal | the same binary, run as root, under another type | `Operation not permitted` |
+| Optional: choose the instant | a reset while the kernel reports the thread's state | the fault lands where the test says it did |
+
+It stands alone: a QNX SDP 8.0 installation with the High Availability and Security Policy packages, QEMU and about
+an hour. Every expected output was recorded on a guest. It is offered upstream as a
+[pull request to qnx/codelabs](https://github.com/qnx/codelabs/pull/161), and rendered with `claat`, the tool that repository builds with:
+
+```bash
+claat export -f html -o docs codelab/finish-the-job-after-a-reset/README.md
+```
+
+Source: [the Markdown](codelab/finish-the-job-after-a-reset/README.md) and [src/](codelab/finish-the-job-after-a-reset/src).
+
 ## Measured
 
 Every number is recounted from the result files by `python tools/check_claims.py`. No QNX timing is published.
