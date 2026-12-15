@@ -71,6 +71,7 @@ function codelab() {
     const html = []
     let list = []
     let para = []
+    let aside = false
     const flush = () => {
       if (para.length) html.push(`<p>${inline(para.join(' '))}</p>`)
       if (list.length) html.push(`<ul class="plain">${list.map((x) => `<li>${inline(x)}</li>`).join('')}</ul>`)
@@ -89,7 +90,10 @@ function codelab() {
         html.push(`<h3 class="h3">${inline(line.slice(4))}</h3>`)
       } else if (line.startsWith('<aside') || line.startsWith('</aside')) {
         flush()
+        aside = line.startsWith('<aside')
         html.push(line) // the only raw HTML the codelab uses, written in the repository
+      } else if (aside) {
+        html.push(line)
       } else if (line.startsWith('|')) {
         flush()
         const rows = [line]
