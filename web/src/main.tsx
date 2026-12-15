@@ -76,7 +76,7 @@ function App() {
       <footer className="foot">
         <div className="wrap">
           <p className="brand"><Mark />Bystander</p>
-          <p><a href="https://github.com/0xkinno/bystander">Repository</a> · Apache-2.0 · Built for the QNX 8.0 hackathon, Automotive and Mobility.</p>
+          <p><a href="https://github.com/0xkinno/bystander">Repository</a> · <a href="https://youtu.be/TZe-fPY598Q">Demo video</a> · Apache-2.0 · Built for the QNX 8.0 hackathon, Automotive and Mobility.</p>
           <p className="dim">Replays on this site run the core code in your browser. Crash recordings are NHTSA data; position, network and desk are stand-ins. See <Link to="/evidence">Evidence</Link>.</p>
         </div>
       </footer>

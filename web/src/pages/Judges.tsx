@@ -20,7 +20,7 @@ export default function Judges({ onTour }: { onTour: () => void }) {
       <Label>For judges</Label>
       <h1 className="page">Three ways in</h1>
       <div className="promises">
-        <article className="card glow"><h2 className="h3">60 seconds</h2><ol><li><button className="linkbtn" onClick={onTour}>Watch the call</button>, the guided tour.</li><li>See one crash become one incident across a reset.</li></ol></article>
+        <article className="card glow"><h2 className="h3">60 seconds</h2><ol><li><button className="linkbtn" onClick={onTour}>Watch the call</button>, the guided tour.</li><li>See one crash become one incident across a reset.</li><li>Or watch the <a href="https://youtu.be/TZe-fPY598Q">2:50 demo video</a>.</li></ol></article>
         <article className="card glow"><h2 className="h3">3 minutes</h2><ol><li>Open the <Link to="/lab">Crash lab</Link>.</li><li>Drag the reset anywhere on the time axis.</li><li>Switch the journal off and watch the call disappear.</li><li>Set the reset to 0 ms to see the case this design cannot save.</li></ol></article>
         <article className="card glow"><h2 className="h3">10 minutes</h2><ol><li>Clone the repository.</li><li>Run the core tests on any computer; no QNX licence needed.</li><li>Read <a href={`${REPO}/core/src/journal.c`}>journal.c</a>, then <a href={`${REPO}/core/src/fsm.c`}>fsm.c</a>.</li></ol></article>
       </div>

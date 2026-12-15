@@ -16,19 +16,29 @@ Automotive & Mobility
 Best use of QNX-specific Technologies · Best Codelab
 
 ## Inspiration
-A driver alone leaves a rural road at night and cannot reach a phone. The car has to make the call, on a computer the
-same crash has just disturbed. A call that exists only in memory when the restart comes is a call that never happens.
+Picture a road in County Mayo at twenty to two in the morning. A driver leaves it, strikes a pole, and her phone is under the seat. Nobody saw it. The only thing that knows is the car.
+
+Then we asked what the car's computer does in the half second after the crash. The same impact that should trigger the call can reset that computer, and a call that exists only in memory when the restart comes never happens. Europe will require cars to place this call on modern networks from 1 January 2027, so the question is practical, not hypothetical. We wanted a design where the answer is "it finishes the same call", and we wanted to prove it by taking parts away, not by describing it.
 
 ## What it does
-Bystander notices the crash, writes the call to disk, calls 112 with the standard eCall data (RFC 8147), and after a
-reset finishes the same call: one crash, one incident. The call-taker sees position, heading, vehicle and, when it was
-measured, the speed change and an injury estimate that informs triage only. They decide what to send.
+Bystander is the emergency call for a crashed car.
+
+- It notices the crash, **writes the call to disk first**, then calls 112 with the standard eCall data (RFC 8147).
+- After a reset it **comes back first, reads its journal and finishes the same call**: one crash, one incident.
+- The call-taker sees position, heading, vehicle and, when it was measured, the speed change. They choose what to send. **No model makes that call.**
+- A forged call from the infotainment software is refused by the kernel, not by our code.
+- The live site lets anyone drag a reset onto a real crash recording, switch the journal off, and watch the call disappear.
+
+The demo film walks through all of it with a driver (Aoife), a call-taker (Declan) and a technician (Ruth).
 
 ## How we built it
-Six C services on QNX 8.0: resource managers and message passing along the call path, services in the boot image
-started by the System Launch and Monitor service, a High Availability Manager heartbeat, a two-slot checksummed
-journal on a raw disk, one user per program and an enforced security policy. The portable core also runs in the
-browser as WebAssembly. A Python stand-in plays the 112 desk.
+- **Six C services on QNX 8.0**: a crash trigger, a call service (`ecalld`), a modem and position stand-in, a technician tool and a deliberately hostile infotainment program.
+- **QNX features doing real work**: resource managers and message passing at the sender's priority along the call path, services in the boot image started by the System Launch and Monitor service, a High Availability Manager heartbeat, an enforced security policy with one type per program, raw block access with `fsync` for the journal, and kernel trace events to read back the order of what happened.
+- **A two-slot, checksummed journal** on its own raw disk, so a torn write leaves the previous record intact.
+- **A portable core** in C that also runs in the browser as WebAssembly, so anyone can replay a crash without a QNX licence.
+- **A Python stand-in** plays the 112 desk over real SIP messages.
+- **A test bench** that boots a fresh QNX 8.0 guest under QEMU for every run and injects faults by the state the kernel reports. Pass rules were written down before the first run.
+- **The site** is React and TypeScript. The film was made with Playwright, Blender and ffmpeg, from our own 3D car.
 
 ## Evidence of QNX use
 - Services in the boot image, started by SLM: with the system file system wiped or the start-up hung, the call was
@@ -51,20 +61,32 @@ the pass rules written down before the first run.
 No QNX timing is published. The rows that fail are the designs with a part removed.
 
 ## Challenges we ran into
-The drafted security policy broke the network and left the watchdog unable to end a hung service; the priority cap
-was silently lost to shell quoting; a drafted policy from one layout did not fit another. Each is written up in
-docs/FINDINGS.md.
+- **Our first security policy broke the network** and left the watchdog unable to end a hung service. Confinement and recovery pull against each other, and the policy had to be rewritten until both held.
+- **The priority cap was silently lost to shell quoting.** The run looked fine and the cap was not there. We now check for the effect, not the command.
+- **Timing luck is a poor way to inject a fault.** We stopped guessing and used the thread state the kernel reports to place the fault at the worst instant: service held, call out, unanswered.
+- **A policy drafted for one boot layout did not fit another.**
+- **Honest reporting.** The QNX licence does not allow published timings, so we publish pass and fail counts only, and we label what is a stand-in.
 
-## Accomplishments we are proud of
-Faults are placed by the state the kernel reports, not by timing luck. Every design claim has a row where the part is
-removed and the failure is published.
+Each is written up in `docs/FINDINGS.md`.
+
+## Accomplishments that we're proud of
+- **Every claim has a row where the part is removed.** With the journal: 10 of 10 resets ended in one incident. Without it: 0 of 42.
+- **The boot image brings the call back** with the system disk wiped or the start-up hung, 10 of 10 each. Started the ordinary way with the same journal: 0 of 10 each.
+- **200 forged calls refused** by the security policy with the file permissions opened. Without the policy, 200 accepted.
+- **379 counted runs** on a real QNX 8.0 guest, each in a fresh emulator, and 0 crash calls from 169 recorded driving events and 62.4 minutes of recorded driving.
+- **A codelab** that teaches any developer to make a QNX service finish its job after a reset, offered upstream as a pull request to qnx/codelabs.
 
 ## What we learned
-Write before you act; a watchdog needs permission to kill; and a refusal is only real once you have tried the forgery
-with the permissions opened.
+- **Write before you act.** The order of two steps is the whole design.
+- **A watchdog needs permission to kill.** Security and recovery must be designed together.
+- **A refusal is only real once you have tried the forgery with the permissions opened.** Otherwise the file permissions were doing the work.
+- **State the limits first.** It runs on an emulator, not yet in a car. Sensor, modem, position and desk are stand-ins. Saying so made every other number easier to trust.
 
-## What's next
-Vehicle hardware, a real IMS modem and voice channel, eCall conformance testing, and QNX OS for Safety.
+## What's next for Bystander
+- Run it on vehicle hardware with a real IMS modem and voice channel.
+- eCall conformance testing against the published standards.
+- Move the safety-relevant services to QNX OS for Safety.
+- Get the codelab merged, so the next developer starts from our mistakes, not their own.
 
 ## Built with
 c · qnx · qnx-neutrino · python · webassembly · react · typescript · sip
@@ -73,7 +95,7 @@ c · qnx · qnx-neutrino · python · webassembly · react · typescript · sip
 - Repository: https://github.com/0xkinno/bystander
 - Live site: https://bystander-nine.vercel.app
 - Codelab (bonus): https://github.com/qnx/codelabs/pull/161 (pull request to qnx/codelabs; rendered at https://bystander-nine.vercel.app/codelab)
-- Video: added with the submission
+- Video (2:50): https://youtu.be/TZe-fPY598Q
 
 ## Build instructions, in short
 QNX SDP 8.0 with the High Availability and Security Policy packages, target x86_64 on QEMU. `make -C qnx`, then

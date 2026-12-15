@@ -6,6 +6,7 @@
 ![guest runs](https://img.shields.io/badge/QNX%20guest%20runs-379%20counted-15110E)
 ![C tests](https://img.shields.io/badge/C%20tests-21-15110E)
 [![live site](https://img.shields.io/badge/live%20site-open-8C3A14)](https://bystander-nine.vercel.app)
+[![demo video](https://img.shields.io/badge/demo%20video-2%3A50-8C3A14)](https://youtu.be/TZe-fPY598Q)
 
 When a car crashes on an empty road at night, Bystander makes sure the car itself calls 112 with where it is and how
 hard it hit, even when the crash has just reset the car's computer.
@@ -27,7 +28,7 @@ hard it hit, even when the crash has just reset the car's computer.
 - **Nothing else calls.** <!--=noncrash.calls-->0<!--/--> calls from <!--=noncrash.recorded-->169<!--/--> recorded driving events,
   <!--=noncrash.minutes-->62.4<!--/--> minutes of recorded driving and <!--=noncrash.synthetic-->13<!--/--> generated jolts.
 
-[Live site](https://bystander-nine.vercel.app) · [codelab](https://bystander-nine.vercel.app/codelab) · [codelab pull request](https://github.com/qnx/codelabs/pull/161) ·
+[Demo video, 2:50](https://youtu.be/TZe-fPY598Q) · [Live site](https://bystander-nine.vercel.app) · [codelab](https://bystander-nine.vercel.app/codelab) · [codelab pull request](https://github.com/qnx/codelabs/pull/161) ·
 [evidence](evidence) · [claims checker](tools/check_claims.py): `python tools/check_claims.py`
 
 ## Three numbers
